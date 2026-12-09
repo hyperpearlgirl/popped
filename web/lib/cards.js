@@ -96,6 +96,7 @@ export function cardContents(recap) {
       [y.type.name, ''],
       ['Avg Tomatometer', y.scores.tomatometer != null ? `${y.scores.tomatometer}%` : '—'],
       ['Avg audience score', y.scores.audienceScore != null ? `${y.scores.audienceScore}%` : '—'],
+      ...(y.badges.length ? [['Badges', y.badges.map((b) => b.label).join(' · ')]] : []),
     ],
     note: y.type.text,
   });

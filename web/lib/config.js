@@ -33,8 +33,7 @@ export const THRESHOLDS = {
   bookFilms: 4,
   subtitledFilms: 5,
   privateRentals: 1,
-  burbankViewings: 5,
-  kipsBayViewings: 4,
+  burbankViewings: 5,           // Burbank Trinity badge: viewings across the three
   homeTheaterPct: 0.70,
   summerPct: 0.50,              // must be over this
   familyRatedPct: 0.60,
@@ -51,6 +50,9 @@ export const BURBANK_THEATERS = [
 export const KIPS_BAY_THEATER = 'AMC Kips Bay 15';
 
 export const NOLAN = 'Christopher Nolan';
+
+// "Saw The Odyssey" badge (Christopher Nolan, US release July 17, 2026).
+export const ODYSSEY = { tmdbId: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
 
 // Fall 2026 AMC & Focus Features Passport.
 export const PASSPORT = {

@@ -5,6 +5,7 @@ import { recapPeriod } from './dates.js';
 import { buildEntries } from './tickets.js';
 import { overview, monthsAndDays, makingTheMost, theaterStats, faves, genreStats, specialShowings, averageScores } from './stats.js';
 import { pickType } from './types.js';
+import { earnedBadges } from './badges.js';
 
 export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, theaterIndex = new Map(), today }) {
   const period = recapPeriod(settings.recapYear ?? RECAP_YEAR, settings.period);
@@ -28,7 +29,7 @@ export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, 
       faves: faves(entries),
       genres: genreStats(entries),
       special: specialShowings(entries),
-      yourType: { type, scores: averageScores(entries), allTypes: all },
+      yourType: { type, scores: averageScores(entries), allTypes: all, badges: earnedBadges({ entries }) },
     },
     entries,
   };

@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 26 tests passed as of Dec 8, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 27 tests passed as of Dec 8, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -32,7 +32,8 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/tickets.js` | Merges ticket rows into viewings, and viewings into per-movie entries. |
 | `web/lib/match.js` | Matches viewings to films and to the Screen Unseen list. |
 | `web/lib/stats.js` | The stats for each card. |
-| `web/lib/types.js` | The 17 moviegoer types and the Ya Basic fallback. |
+| `web/lib/types.js` | The 15 moviegoer types and the Ya Basic fallback. |
+| `web/lib/badges.js` | The 4 badges on card 8. |
 | `web/lib/cards.js` | **Placeholder** card content and image drawing. The owner's designs replace `drawCard()`. |
 | `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
@@ -49,7 +50,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 
 **Done and tested with sample data:**
 - Stats for all 8 cards
-- All 17 types
+- All 15 types and the 4 badges
 - Title cleaning and ticket merging
 - Film and Screen Unseen matching
 - Megathread parser
@@ -100,9 +101,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## Open decisions (the code uses the default shown)
 
-- **History-only films:** counted as Drama, like Biography. Not confirmed.
-- **"Badge" types:** Nolan, No Plebians, Burbank Holy Trinity, Thanks for the memories, and I Want That Giftcard score near 1, so they rarely beat other types. The suggested fix is letting them win whenever someone qualifies. Not decided; the code uses plain ratio scoring.
-- **Spelling:** "No Plebians, thanks" is kept as the owner wrote it; the dictionary spelling is "Plebeians."
+- **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
 - **Accessibility Rocks!:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
@@ -127,15 +126,17 @@ The review screen has a "What was read from each file" section that shows the ra
 7. The Way Nolan Intended (3+ screenings of any Nolan films)
 8. Better than the Book
 9. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
-10. No Plebians, thanks
-11. Burbank Holy Trinity (all three Burbank theaters, plus 5+ Burbank viewings)
-12. Thanks for the memories (4+ at Kips Bay)
-13. There's No Place Like Home
-14. HAGS
-15. Keeping it Clean
-16. Accessibility Rocks!
-17. I Want That Giftcard
-18. Ya Basic (fallback)
+10. No Plebeians, thanks
+11. There's No Place Like Home
+12. HAGS
+13. Keeping it Clean
+14. Accessibility Rocks!
+15. I Want That Giftcard
+16. Ya Basic (fallback)
+
+**Badges on card 8** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), Saw The Odyssey (TMDB 1368337), Saw 4+ films in one week (any week, anyone), Went to the Kips Bay AMC before it closed (any visit). Burbank Holy Trinity and Thanks for the memories are no longer types.
+
+**History-only films** count as Drama (confirmed Dec 9). **Spelling:** "No Plebeians, thanks" (Dec 9).
 
 **I Want That Giftcard** requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It checks all of the user's tickets, not just the recap period, so Werwulf counts in the December–November recap too. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
 
