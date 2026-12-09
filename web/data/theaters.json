@@ -2,38 +2,3078 @@
   "credit": "© OpenStreetMap contributors",
   "theaters": [
     {
+      "name": "AMC",
+      "lat": 33.74582,
+      "lon": -84.35643,
+      "source": "osm"
+    },
+    {
+      "name": "AMC 16 Galleria at Tyler",
+      "lat": 33.91283,
+      "lon": -117.45758,
+      "source": "osm"
+    },
+    {
+      "name": "AMC 309 Cinema 9",
+      "lat": 40.20723,
+      "lon": -75.22547,
+      "source": "osm"
+    },
+    {
+      "name": "AMC 34th Street 14",
+      "lat": 40.75242,
+      "lon": -73.99445,
+      "source": "osm"
+    },
+    {
+      "name": "AMC 9 + CO 10",
+      "lat": 39.72963,
+      "lon": -104.93897,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Academy 8",
+      "lat": 39.00007,
+      "lon": -76.90839,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Albuquerque 12 + IMAX",
+      "lat": 35.02132,
+      "lon": -106.71116,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Alderwood Mall 16",
+      "lat": 47.82743,
+      "lon": -122.27549,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Altamonte Mall 18",
+      "lat": 28.66653,
+      "lon": -81.38122,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Americana at Brand 18",
+      "lat": 34.14313,
+      "lon": -118.25707,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Anaheim GardenWalk 6",
+      "lat": 33.80588,
+      "lon": -117.91239,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Annapolis Mall 11",
+      "lat": 38.9882,
+      "lon": -76.54538,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Antioch 8",
+      "lat": 36.05088,
+      "lon": -86.65169,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Apple Blossom 12",
+      "lat": 39.1599,
+      "lon": -78.16268,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Arapahoe Crossing 16",
+      "lat": 39.59616,
+      "lon": -104.79755,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Ardmore 8",
+      "lat": 34.18965,
+      "lon": -97.15671,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Arizona Center 24",
+      "lat": 33.45373,
+      "lon": -112.06932,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Arrowhead 14",
+      "lat": 33.64283,
+      "lon": -112.22574,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Assembly Row 12",
+      "lat": 42.39495,
+      "lon": -71.07973,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Atlantic Times Square 14",
+      "lat": 34.06747,
+      "lon": -118.13358,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Aventura 24",
+      "lat": 25.95578,
+      "lon": -80.14158,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Avenue 16",
+      "lat": 28.24185,
+      "lon": -80.72514,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Avenue Forsyth 12",
+      "lat": 34.15546,
+      "lon": -84.17748,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Aviation 12",
+      "lat": 40.62084,
+      "lon": -74.24527,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bakersfield 6",
+      "lat": 35.36926,
+      "lon": -119.04831,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Barrett Commons 24",
+      "lat": 34.01564,
+      "lon": -84.57118,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Barrywoods 24",
+      "lat": 39.24304,
+      "lon": -94.65607,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Barton Creek Square 14",
+      "lat": 30.25781,
+      "lon": -97.80815,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Baton Rouge 16",
+      "lat": 30.44001,
+      "lon": -91.01054,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bay Plaza Cinema 13",
+      "lat": 40.86704,
+      "lon": -73.82517,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bay Street 16",
+      "lat": 37.8329,
+      "lon": -122.29206,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bay Terrace 6",
+      "lat": 40.77899,
+      "lon": -73.77891,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bellevue 12",
+      "lat": 36.08182,
+      "lon": -86.94822,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Birchwood 10",
+      "lat": 43.0352,
+      "lon": -82.45284,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bowles Crossing 12",
+      "lat": 39.61116,
+      "lon": -105.08568,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Bradenton 20",
+      "lat": 27.4494,
+      "lon": -82.53186,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Braintree 10",
+      "lat": 42.21836,
+      "lon": -71.03297,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Brentwood 14",
+      "lat": 37.9458,
+      "lon": -121.74079,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Brick Plaza 10",
+      "lat": 40.05718,
+      "lon": -74.13986,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Brighton 12",
+      "lat": 39.98264,
+      "lon": -104.8234,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Broadstreet 7",
+      "lat": 39.9775,
+      "lon": -75.15848,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Broadway 4",
+      "lat": 34.01482,
+      "lon": -118.4949,
+      "source": "osm"
+    },
+    {
       "name": "AMC Burbank 16",
       "lat": 34.1815,
       "lon": -118.3124,
+      "source": "manual",
       "aliases": [
         "Burbank 16"
       ]
     },
     {
       "name": "AMC Burbank Town Center 6",
-      "lat": null,
-      "lon": null,
+      "lat": 34.18481,
+      "lon": -118.31532,
+      "source": "osm",
       "aliases": [
         "Burbank Town Center 6"
       ]
     },
     {
       "name": "AMC Burbank Town Center 8",
-      "lat": null,
-      "lon": null,
+      "lat": 34.18366,
+      "lon": -118.31214,
+      "source": "osm",
       "aliases": [
         "Burbank Town Center 8"
       ]
     },
     {
+      "name": "AMC Burleson 14",
+      "lat": 32.57636,
+      "lon": -97.32435,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Burlington Cinema 10",
+      "lat": 42.48157,
+      "lon": -71.21907,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Camp Creek 14",
+      "lat": 33.65811,
+      "lon": -84.51065,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Carolina Pavilion 22",
+      "lat": 35.1084,
+      "lon": -80.8745,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Castle Rock 12",
+      "lat": 39.4018,
+      "lon": -104.87981,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Castleton Square 14",
+      "lat": 39.9079,
+      "lon": -86.064,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Causeway 13",
+      "lat": 42.36538,
+      "lon": -71.0619,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Center Valley 16",
+      "lat": 40.56067,
+      "lon": -75.40901,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Centerpoint 11",
+      "lat": 33.423,
+      "lon": -111.94151,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Century City 15",
+      "lat": 34.05742,
+      "lon": -118.4186,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Champaign 13",
+      "lat": 40.14752,
+      "lon": -88.26019,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Chapel Hills 13",
+      "lat": 38.94744,
+      "lon": -104.79369,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Chattanooga 18",
+      "lat": 35.00234,
+      "lon": -85.224,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Chenal 9",
+      "lat": 34.76846,
+      "lon": -92.45988,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Chicago Ridge 6",
+      "lat": 41.71503,
+      "lon": -87.78377,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Chula Vista 10",
+      "lat": 32.62982,
+      "lon": -117.08513,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Cicero 14",
+      "lat": 41.84868,
+      "lon": -87.74267,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Cinemas 6",
+      "lat": 41.45749,
+      "lon": -81.85899,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Cinemas 8",
+      "lat": 41.42692,
+      "lon": -81.73769,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic",
+      "lat": 41.95386,
+      "lon": -91.71407,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic 12",
+      "lat": 35.73514,
+      "lon": -86.94323,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Albany 16",
+      "lat": 31.62182,
+      "lon": -84.20711,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Artesia 2",
+      "lat": 32.84254,
+      "lon": -104.4019,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Battlefield 10",
+      "lat": 34.95416,
+      "lon": -85.24614,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bethlehem 12",
+      "lat": 33.94302,
+      "lon": -83.73943,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Big Rapids 4",
+      "lat": 43.69648,
+      "lon": -85.48149,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Billings 10",
+      "lat": 45.76898,
+      "lon": -108.5795,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bismarck 8",
+      "lat": 46.83643,
+      "lon": -100.77791,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bloomfield 8",
+      "lat": 41.83129,
+      "lon": -72.73542,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bloomington 12",
+      "lat": 39.16194,
+      "lon": -86.57182,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bloomsburg 11",
+      "lat": 41.00975,
+      "lon": -76.42378,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Bluefield 8",
+      "lat": 37.29769,
+      "lon": -81.17174,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Boerne 11",
+      "lat": 29.7587,
+      "lon": -98.70434,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bradley Square 12",
+      "lat": 35.20684,
+      "lon": -84.84729,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Brazos 14",
+      "lat": 29.05051,
+      "lon": -95.45894,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Cartersville 12",
+      "lat": 34.19455,
+      "lon": -84.79576,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Central City 10",
+      "lat": 34.47479,
+      "lon": -93.06246,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Cherry Blossom 14",
+      "lat": 44.73325,
+      "lon": -85.65001,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Cobblestone 9",
+      "lat": 41.61652,
+      "lon": -93.73423,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Colorado Springs 10",
+      "lat": 38.81005,
+      "lon": -104.75678,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Columbia 10",
+      "lat": 34.02079,
+      "lon": -80.95385,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Columbus Park 15",
+      "lat": 32.54903,
+      "lon": -84.94191,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Corvallis 12",
+      "lat": 44.58773,
+      "lon": -123.24894,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Crawfordsville 8",
+      "lat": 40.02023,
+      "lon": -86.9016,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Crossroads 16",
+      "lat": 35.3934,
+      "lon": -97.49023,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Dakota Square 9",
+      "lat": 48.20573,
+      "lon": -101.3119,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Decatur 12",
+      "lat": 34.57197,
+      "lon": -87.01818,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Dothan 6",
+      "lat": 31.25133,
+      "lon": -85.42938,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Dothan Pavilion 12",
+      "lat": 31.26878,
+      "lon": -85.45024,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Dublin 8",
+      "lat": 32.54501,
+      "lon": -82.95126,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Dubuque 14",
+      "lat": 42.52467,
+      "lon": -90.73852,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC East Pointe 12",
+      "lat": 31.74049,
+      "lon": -106.32828,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Eastgate 6",
+      "lat": 38.881,
+      "lon": -90.11856,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Farmington 4",
+      "lat": 37.79242,
+      "lon": -90.44104,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Fashion Square 10",
+      "lat": 43.47316,
+      "lon": -83.97051,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Foothills 12",
+      "lat": 35.74659,
+      "lon": -83.99602,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Forney 12",
+      "lat": 32.74809,
+      "lon": -96.44582,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Fort Collins 10",
+      "lat": 40.53619,
+      "lon": -105.08147,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Fort Moore 10",
+      "lat": 32.35859,
+      "lon": -84.96314,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Hamilton 8",
+      "lat": 39.42393,
+      "lon": -84.59655,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Hampden 8",
+      "lat": 40.23518,
+      "lon": -76.97002,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Harbison 14",
+      "lat": 34.0756,
+      "lon": -81.16142,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Harlan 4",
+      "lat": 36.81418,
+      "lon": -83.31403,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Harrison 8",
+      "lat": 36.24974,
+      "lon": -93.11551,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Havelock 6",
+      "lat": 34.85592,
+      "lon": -76.89306,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Hobart 12",
+      "lat": 41.46815,
+      "lon": -87.3051,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Illinois Centre 8",
+      "lat": 37.75073,
+      "lon": -88.97937,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Jacksonville 16",
+      "lat": 34.76355,
+      "lon": -77.37804,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Johnson Creek 12",
+      "lat": 43.08121,
+      "lon": -88.76615,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Jubilee Square 12",
+      "lat": 30.65307,
+      "lon": -87.90301,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic LaGrange 10",
+      "lat": 33.03673,
+      "lon": -85.03076,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Lake 3",
+      "lat": 48.10675,
+      "lon": -98.86643,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Lincolnton 8",
+      "lat": 35.50066,
+      "lon": -81.24064,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Logan Valley 8",
+      "lat": 40.46995,
+      "lon": -78.41084,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Londonderry 10",
+      "lat": 42.86176,
+      "lon": -71.35578,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Lorna Ridge 10",
+      "lat": 33.39171,
+      "lon": -86.79368,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Ludington 8",
+      "lat": 43.95341,
+      "lon": -86.37576,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Madison 10",
+      "lat": 36.29538,
+      "lon": -86.69507,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Madisonville 8",
+      "lat": 37.3176,
+      "lon": -87.47537,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Manitowoc",
+      "lat": 44.06858,
+      "lon": -87.70484,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Marion 12",
+      "lat": 40.57154,
+      "lon": -85.68306,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Middlesboro 4",
+      "lat": 36.61989,
+      "lon": -83.7067,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Missoula 12",
+      "lat": 46.8873,
+      "lon": -114.04341,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Morgantown 12",
+      "lat": 39.62687,
+      "lon": -79.99921,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Morris 10",
+      "lat": 41.38605,
+      "lon": -88.4286,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Mount Lebanon 6",
+      "lat": 40.35713,
+      "lon": -80.05213,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Mount Vernon 8",
+      "lat": 38.32056,
+      "lon": -88.9586,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Myrtle Beach 12",
+      "lat": 33.79312,
+      "lon": -78.76755,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Nacogdoches 6",
+      "lat": 31.63865,
+      "lon": -94.65541,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC New Smyrna 12",
+      "lat": 29.00959,
+      "lon": -80.91884,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Normal 14",
+      "lat": 40.53794,
+      "lon": -88.9901,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic North Platte 6",
+      "lat": 41.12466,
+      "lon": -100.76029,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Oakwood 12",
+      "lat": 44.77522,
+      "lon": -91.44078,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Ohio Valley Mall 11",
+      "lat": 40.06953,
+      "lon": -80.86953,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Peachtree 8",
+      "lat": 32.51073,
+      "lon": -84.93773,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Pensacola 10",
+      "lat": 30.53041,
+      "lon": -87.26617,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Pensacola 18",
+      "lat": 30.48565,
+      "lon": -87.26221,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Peru Mall 8",
+      "lat": 41.35509,
+      "lon": -89.12716,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Plaza 8",
+      "lat": 42.26719,
+      "lon": -84.43053,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Ponca City 4",
+      "lat": 36.73766,
+      "lon": -97.07341,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Poplar Bluff 8",
+      "lat": 36.73309,
+      "lon": -90.44457,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Pottsgrove 12",
+      "lat": 40.26862,
+      "lon": -75.65894,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Prattville 12",
+      "lat": 32.46191,
+      "lon": -86.39934,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Quincy 6",
+      "lat": 39.93404,
+      "lon": -91.36262,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Richmond 11",
+      "lat": 39.8297,
+      "lon": -84.83621,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Rio Grande 10",
+      "lat": 26.36366,
+      "lon": -98.79197,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Ritz 13",
+      "lat": 32.53972,
+      "lon": -84.96824,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Riverstone 15",
+      "lat": 34.25037,
+      "lon": -84.4806,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Sauk Valley 8",
+      "lat": 41.81794,
+      "lon": -89.64866,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Savannah 10",
+      "lat": 32.01071,
+      "lon": -81.10608,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Savannah 11",
+      "lat": 31.98697,
+      "lon": -81.17203,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Selinsgrove 12",
+      "lat": 40.82522,
+      "lon": -76.85038,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC South Hills Village 10",
+      "lat": 40.34344,
+      "lon": -80.05392,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Springfield 12",
+      "lat": 39.75465,
+      "lon": -89.72727,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Statesboro 12",
+      "lat": 32.43416,
+      "lon": -81.7635,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Steubenville 6",
+      "lat": 40.36555,
+      "lon": -80.6724,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Sunnyland 10",
+      "lat": 40.69135,
+      "lon": -89.48181,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Terre Haute 12",
+      "lat": 39.42704,
+      "lon": -87.4251,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Tifton 6",
+      "lat": 31.45901,
+      "lon": -83.52736,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Tiger 13",
+      "lat": 32.61197,
+      "lon": -85.40325,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Towne Crossing 8",
+      "lat": 36.17224,
+      "lon": -82.83828,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Uniontown 6",
+      "lat": 39.90778,
+      "lon": -79.74675,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Village Mall 6",
+      "lat": 40.17232,
+      "lon": -87.62765,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Walnut Square 12",
+      "lat": 34.75609,
+      "lon": -84.93355,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC West Melbourne 12",
+      "lat": 28.0417,
+      "lon": -80.66278,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Wharf 15",
+      "lat": 30.29237,
+      "lon": -87.62879,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Woodbridge 5",
+      "lat": 33.67718,
+      "lon": -117.80008,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Clearview Palace 12",
+      "lat": 30.00239,
+      "lon": -90.18293,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Clifton Commons 16",
+      "lat": 40.82893,
+      "lon": -74.14028,
+      "source": "osm"
+    },
+    {
+      "name": "AMC College Square 12",
+      "lat": 36.21962,
+      "lon": -83.26151,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Colonial 18",
+      "lat": 33.96913,
+      "lon": -84.01934,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Columbia 14",
+      "lat": 39.21738,
+      "lon": -76.86338,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Concord Mills 24",
+      "lat": 35.37033,
+      "lon": -80.72598,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Conyers Crossing 16",
+      "lat": 33.64934,
+      "lon": -83.99508,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Coon Rapids 16",
+      "lat": 45.15278,
+      "lon": -93.27805,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Covina 17",
+      "lat": 34.10506,
+      "lon": -117.90534,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Crestwood 18",
+      "lat": 41.65161,
+      "lon": -87.74423,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Creve Coeur 12",
+      "lat": 38.67479,
+      "lon": -90.41098,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dartmouth Mall 11",
+      "lat": 41.64268,
+      "lon": -70.99282,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Deer Valley 17",
+      "lat": 33.66617,
+      "lon": -112.12405,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Deerbrook 24",
+      "lat": 30.00986,
+      "lon": -95.27165,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Del Amo 18",
+      "lat": 33.83397,
+      "lon": -118.34773,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Desert Ridge 18",
+      "lat": 33.67574,
+      "lon": -111.97079,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Desert Star 15",
+      "lat": 43.57191,
+      "lon": -89.7758,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Destin Commons 14",
+      "lat": 30.39221,
+      "lon": -86.42365,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In 600 North Michigan 9",
+      "lat": 41.89266,
+      "lon": -87.62523,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Anderson Towne Center 9",
+      "lat": 39.07679,
+      "lon": -84.34985,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Berkshire 8",
+      "lat": 40.34977,
+      "lon": -75.96703,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Block 37",
+      "lat": 41.88368,
+      "lon": -87.62827,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Bridgewater 7",
+      "lat": 40.58673,
+      "lon": -74.61937,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Cherry Creek 8",
+      "lat": 39.71606,
+      "lon": -104.95286,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Cinema Topanga 12",
+      "lat": 34.18882,
+      "lon": -118.60399,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Clearfork 8",
+      "lat": 32.70884,
+      "lon": -97.40216,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Easton 30",
+      "lat": 40.05116,
+      "lon": -82.91528,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Esplanade 14",
+      "lat": 33.50813,
+      "lon": -112.02761,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Essex Green 9",
+      "lat": 40.79345,
+      "lon": -74.25685,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Fashion District 8",
+      "lat": 39.95225,
+      "lon": -75.15769,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Fullerton 20",
+      "lat": 33.86185,
+      "lon": -117.92052,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Holly Springs 9",
+      "lat": 35.66709,
+      "lon": -78.84367,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Huntington Square 12",
+      "lat": 40.83903,
+      "lon": -73.3151,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Kabuki 8",
+      "lat": 37.7851,
+      "lon": -122.43259,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Levittown 10",
+      "lat": 40.72819,
+      "lon": -73.50287,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Manhattan 13",
+      "lat": 39.17779,
+      "lon": -96.55895,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-in Marina 6",
+      "lat": 33.9874,
+      "lon": -118.44102,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Menlo Park 12",
+      "lat": 40.54777,
+      "lon": -74.3363,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-in Montclair Place 12",
+      "lat": 34.08679,
+      "lon": -117.69146,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN North Point Mall 12",
+      "lat": 34.04808,
+      "lon": -84.29644,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Northbrook Court 14",
+      "lat": 42.14964,
+      "lon": -87.81681,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Ontario Mills 30",
+      "lat": 34.07456,
+      "lon": -117.55258,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Prairiefire 17",
+      "lat": 38.88255,
+      "lon": -94.65144,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Progress Ridge 13",
+      "lat": 45.43064,
+      "lon": -122.83187,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Rosemont 12",
+      "lat": 41.98004,
+      "lon": -87.86754,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Shops at Riverside 9",
+      "lat": 40.90511,
+      "lon": -74.02973,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-In Southgate 9",
+      "lat": 46.84429,
+      "lon": -114.0283,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Staten Island 11",
+      "lat": 40.58122,
+      "lon": -74.16683,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Sunnyvale 12",
+      "lat": 37.37386,
+      "lon": -122.03082,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Tech Ridge 10",
+      "lat": 30.40867,
+      "lon": -97.67144,
+      "source": "osm"
+    },
+    {
+      "name": "AMC DINE-IN Thoroughbred 20",
+      "lat": 35.943,
+      "lon": -86.8239,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dine-in Yorktown 18",
+      "lat": 41.84014,
+      "lon": -88.00183,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Disney Springs 24",
+      "lat": 28.36974,
+      "lon": -81.52043,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dover Movies 14",
+      "lat": 39.1954,
+      "lon": -75.54028,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Dublin Village 18",
+      "lat": 40.10543,
+      "lon": -83.0978,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Eastchase 9",
+      "lat": 32.75712,
+      "lon": -97.17104,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Eastridge 15",
+      "lat": 37.32362,
+      "lon": -121.81419,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Eden Prairie Mall 18",
+      "lat": 44.85444,
+      "lon": -93.42621,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Edinburg 18",
+      "lat": 26.27303,
+      "lon": -98.1562,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Edwardsville 12",
+      "lat": 38.78348,
+      "lon": -89.95575,
+      "source": "osm"
+    },
+    {
+      "name": "AMC El Paso 16",
+      "lat": 31.89448,
+      "lon": -106.43734,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Elmwood Palace 20",
+      "lat": 29.96223,
+      "lon": -90.19168,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Empire 25",
+      "lat": 40.75671,
+      "lon": -73.98926,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Esquire 7",
+      "lat": 38.63422,
+      "lon": -90.31669,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Evanston 12",
+      "lat": 42.04897,
+      "lon": -87.68439,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Evansville 16",
+      "lat": 37.97283,
+      "lon": -87.64378,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fairgrounds 10",
+      "lat": 40.37935,
+      "lon": -75.93066,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fallbrook 7",
+      "lat": 34.192,
+      "lon": -118.62575,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fashion Valley 18",
+      "lat": 32.76729,
+      "lon": -117.16653,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fayetteville 14",
+      "lat": 35.07947,
+      "lon": -78.96832,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Festival Plaza 16",
+      "lat": 32.34092,
+      "lon": -86.17754,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fiesta Square 16",
+      "lat": 36.10803,
+      "lon": -94.14922,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Firewheel 18",
+      "lat": 32.95044,
+      "lon": -96.61395,
+      "source": "osm"
+    },
+    {
+      "name": "AMC First Colony 24",
+      "lat": 29.58693,
+      "lon": -95.62717,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fitchburg 18",
+      "lat": 43.01434,
+      "lon": -89.46622,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Flatiron Crossing 14",
+      "lat": 39.93018,
+      "lon": -105.13542,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fleming Island 12",
+      "lat": 30.09836,
+      "lon": -81.71489,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Florence 12",
+      "lat": 34.83439,
+      "lon": -87.63676,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Foothills 15",
+      "lat": 32.34143,
+      "lon": -111.01563,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Ford City 14",
+      "lat": 41.75356,
+      "lon": -87.73338,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Forum 30",
+      "lat": 42.62203,
+      "lon": -83.06006,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fountains 18",
+      "lat": 29.64122,
+      "lon": -95.5844,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Framingham 16",
+      "lat": 42.30318,
+      "lon": -71.39087,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Fresh Meadows",
+      "lat": 40.7411,
+      "lon": -73.7838,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Galaxy 16",
+      "lat": 31.52486,
+      "lon": -97.15969,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Garden State 16",
+      "lat": 40.91552,
+      "lon": -74.07699,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Glen Cove 6",
+      "lat": 40.86611,
+      "lon": -73.6315,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Glendora 12",
+      "lat": 34.11707,
+      "lon": -117.8363,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Governor's Square 10",
+      "lat": 36.58934,
+      "lon": -87.28604,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Grand Prairie 18",
+      "lat": 40.78307,
+      "lon": -89.67675,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Grand Rapids 18",
+      "lat": 43.01853,
+      "lon": -85.68616,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Grapevine Mills 30",
+      "lat": 32.96665,
+      "lon": -97.04466,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Grove City 14",
+      "lat": 39.87405,
+      "lon": -83.03767,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Gulf Pointe 30",
+      "lat": 29.6049,
+      "lon": -95.21283,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hammond Palace 10",
+      "lat": 30.48154,
+      "lon": -90.46397,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hampton Towne Centre 24",
+      "lat": 37.06186,
+      "lon": -76.42333,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hawthorn 12",
+      "lat": 42.24397,
+      "lon": -87.94947,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Headquarters 10",
+      "lat": 40.80064,
+      "lon": -74.48079,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hialeah 12",
+      "lat": 25.86519,
+      "lon": -80.29782,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hickory 15",
+      "lat": 35.69963,
+      "lon": -81.30451,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Highland 12",
+      "lat": 36.1315,
+      "lon": -85.50603,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Highland Village 12",
+      "lat": 33.07532,
+      "lon": -97.08576,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Highlands Ranch 24",
+      "lat": 39.55995,
+      "lon": -104.99172,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Highwoods 20",
+      "lat": 28.13056,
+      "lon": -82.37062,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hiram 14",
+      "lat": 33.88373,
+      "lon": -84.73957,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hoffman Center 22",
+      "lat": 38.80237,
+      "lon": -77.07047,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Houma Palace 10",
+      "lat": 29.64069,
+      "lon": -90.75727,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Houston 8",
+      "lat": 29.76178,
+      "lon": -95.3669,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Hulen Stadium 10",
+      "lat": 32.66043,
+      "lon": -97.40491,
+      "source": "osm"
+    },
+    {
+      "name": "AMC IMAX & AMC Star Cinemas",
+      "lat": 41.24233,
+      "lon": -95.89561,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Independence Commons 20",
+      "lat": 39.0503,
+      "lon": -94.3532,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Indian Mound 9",
+      "lat": 40.03207,
+      "lon": -82.44748,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Indianapolis 17",
+      "lat": 39.7017,
+      "lon": -86.15232,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Irving Mall 14",
+      "lat": 32.84113,
+      "lon": -96.99559,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Jefferson Point 18",
+      "lat": 41.07305,
+      "lon": -85.19931,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Jersey Gardens 20",
+      "lat": 40.65953,
+      "lon": -74.16827,
+      "source": "osm"
+    },
+    {
+      "name": "AMC John R. 15",
+      "lat": 42.53104,
+      "lon": -83.11104,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Johnson City 14",
+      "lat": 36.33315,
+      "lon": -82.37664,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Katy Mills 20",
+      "lat": 29.77248,
+      "lon": -95.8097,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Kennewick 12",
+      "lat": 46.22452,
+      "lon": -119.23244,
+      "source": "osm"
+    },
+    {
       "name": "AMC Kips Bay 15",
-      "lat": null,
-      "lon": null,
+      "lat": 40.74291,
+      "lon": -73.97678,
+      "source": "osm",
       "aliases": [
         "Kips Bay 15",
         "AMC Kips Bay"
       ],
       "closed": "2026"
+    },
+    {
+      "name": "AMC Kitsap",
+      "lat": 47.65457,
+      "lon": -122.69478,
+      "source": "osm"
+    },
+    {
+      "name": "AMC La Mirada 7",
+      "lat": 33.89703,
+      "lon": -118.00553,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lake In The Hills 12",
+      "lat": 42.18026,
+      "lon": -88.33349,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lake Square 12",
+      "lat": 28.82603,
+      "lon": -81.78436,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lake Worth 14",
+      "lat": 32.80395,
+      "lon": -97.43016,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lakeline 9",
+      "lat": 30.47053,
+      "lon": -97.80762,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Landmark 8",
+      "lat": 41.05456,
+      "lon": -73.53732,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lee Branch",
+      "lat": 33.40523,
+      "lon": -86.66689,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Legends 14",
+      "lat": 39.12678,
+      "lon": -94.82581,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lexington Park 6",
+      "lat": 38.26773,
+      "lon": -76.45892,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews 19th St. East 6",
+      "lat": 40.73859,
+      "lon": -73.9897,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews 84th Street 6",
+      "lat": 40.78679,
+      "lon": -73.97743,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Cascade Mall 14",
+      "lat": 48.46364,
+      "lon": -122.3393,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Cherry Hill 24",
+      "lat": 39.93629,
+      "lon": -75.02807,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Danbury 16",
+      "lat": 41.41612,
+      "lon": -73.41534,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Factoria 8",
+      "lat": 47.57901,
+      "lon": -122.17035,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Georgetown 14",
+      "lat": 38.90274,
+      "lon": -77.06171,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Lakewood Town Center 12",
+      "lat": 47.16258,
+      "lon": -122.51241,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Layton Hills 9",
+      "lat": 41.0818,
+      "lon": -111.97907,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Lincoln Square 13",
+      "lat": 40.77501,
+      "lon": -73.98175,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Metreon 16",
+      "lat": 37.78446,
+      "lon": -122.40371,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Orpheum 7",
+      "lat": 40.77944,
+      "lon": -73.95408,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Port Chester 14",
+      "lat": 40.99991,
+      "lon": -73.6632,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Theatres - Boston Common 19",
+      "lat": 42.35323,
+      "lon": -71.06409,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Vestal Town Square 9",
+      "lat": 42.09767,
+      "lon": -76.01068,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Loews Village 7",
+      "lat": 40.73152,
+      "lon": -73.98875,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Lynnhaven 18",
+      "lat": 36.81581,
+      "lon": -76.07293,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Magic Johnson Harlem 9",
+      "lat": 40.80972,
+      "lon": -73.95179,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Majestic 12",
+      "lat": 35.05301,
+      "lon": -85.31131,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Majestic 6",
+      "lat": 41.05436,
+      "lon": -73.54119,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mall of Louisiana 15",
+      "lat": 30.38575,
+      "lon": -91.08437,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Manteca 16",
+      "lat": 37.78082,
+      "lon": -121.22724,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Marina Pacifica 12",
+      "lat": 33.75935,
+      "lon": -118.1143,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Market Fair 15",
+      "lat": 35.06914,
+      "lon": -78.97004,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Market Square 10",
+      "lat": 41.94725,
+      "lon": -88.72057,
+      "source": "osm"
+    },
+    {
+      "name": "AMC MarketFair 10",
+      "lat": 40.31553,
+      "lon": -74.66194,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Marketplatz 10",
+      "lat": 34.14864,
+      "lon": -86.84007,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Marlton 8",
+      "lat": 39.90499,
+      "lon": -74.93537,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Marple 10",
+      "lat": 39.93828,
+      "lon": -75.35831,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Marquis 16",
+      "lat": 41.22877,
+      "lon": -73.18377,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mayfair Mall 18",
+      "lat": 43.06466,
+      "lon": -88.04382,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mercado 20",
+      "lat": 37.38928,
+      "lon": -121.98288,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Merchants Crossing 16",
+      "lat": 26.68567,
+      "lon": -81.90428,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mesa Grand 14",
+      "lat": 33.38417,
+      "lon": -111.80212,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mesquite 30",
+      "lat": 32.78867,
+      "lon": -96.62725,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Methuen 20",
+      "lat": 42.74448,
+      "lon": -71.1573,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Metropark Square 10",
+      "lat": 30.19441,
+      "lon": -95.45128,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mission Valley 20",
+      "lat": 32.76759,
+      "lon": -117.14831,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mobile 16",
+      "lat": 30.67297,
+      "lon": -88.22161,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Monmouth Mall 15",
+      "lat": 40.28733,
+      "lon": -74.05354,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Montebello 10",
+      "lat": 34.03402,
+      "lon": -118.09276,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Montgomery 16",
+      "lat": 39.0248,
+      "lon": -77.14746,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Mountainside 10",
+      "lat": 40.68352,
+      "lon": -74.33542,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Movie Theatres",
+      "lat": 42.44565,
+      "lon": -96.35281,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Muncie 12",
+      "lat": 40.22576,
+      "lon": -85.37626,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Murfreesboro 16",
+      "lat": 35.84337,
+      "lon": -86.43796,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Naperville 16",
+      "lat": 41.71294,
+      "lon": -88.20924,
+      "source": "osm"
+    },
+    {
+      "name": "AMC NCG",
+      "lat": 33.87908,
+      "lon": -84.01532,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Neshaminy 24",
+      "lat": 40.14023,
+      "lon": -74.95395,
+      "source": "osm"
+    },
+    {
+      "name": "AMC New Brunswick 18",
+      "lat": 40.48907,
+      "lon": -74.41541,
+      "source": "osm"
+    },
+    {
+      "name": "AMC NewCity 14",
+      "lat": 41.90843,
+      "lon": -87.64659,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Newpark 12",
+      "lat": 37.52724,
+      "lon": -122.00142,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Newport 11",
+      "lat": 40.72665,
+      "lon": -74.03811,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Niles 12",
+      "lat": 42.04978,
+      "lon": -87.83879,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Norridge 6 Cinemas",
+      "lat": 41.96245,
+      "lon": -87.8106,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Northlake 14",
+      "lat": 35.35351,
+      "lon": -80.8503,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Northpark 15",
+      "lat": 32.86867,
+      "lon": -96.77373,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Northridge 10",
+      "lat": 34.24022,
+      "lon": -118.55741,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Northrock 14",
+      "lat": 37.7403,
+      "lon": -97.24107,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Norwalk 20",
+      "lat": 33.91358,
+      "lon": -118.07118,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Oak Tree 6",
+      "lat": 47.70184,
+      "lon": -122.3425,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Oakbrook Center 12",
+      "lat": 41.85236,
+      "lon": -87.95279,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Oakbrook Center 4",
+      "lat": 41.85022,
+      "lon": -87.95241,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Oakview Plaza 24",
+      "lat": 41.22522,
+      "lon": -96.12992,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Orange 30",
+      "lat": 33.78259,
+      "lon": -117.89339,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Orange Park 24",
+      "lat": 30.18533,
+      "lon": -81.73631,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Orchard 12",
+      "lat": 39.96223,
+      "lon": -104.99436,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Otay Ranch 12",
+      "lat": 32.62594,
+      "lon": -116.96619,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Owings Mills 17",
+      "lat": 39.40634,
+      "lon": -76.78496,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Pacific Place 11",
+      "lat": 47.61315,
+      "lon": -122.33553,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Painter's Crossing 9",
+      "lat": 39.88258,
+      "lon": -75.55003,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Palace Theatre",
+      "lat": 32.75548,
+      "lon": -97.33006,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Palisades 21",
+      "lat": 41.09807,
+      "lon": -73.95639,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Palm Promenade 24",
+      "lat": 32.57885,
+      "lon": -117.03677,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Park Place 16",
+      "lat": 35.80349,
+      "lon": -78.80894,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Park Terrace 6",
+      "lat": 35.17299,
+      "lon": -80.85011,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Parkway Pointe",
+      "lat": 33.87903,
+      "lon": -84.45645,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Patton Creek 15 IMAX",
+      "lat": 33.37226,
+      "lon": -86.81461,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Pembroke Lakes 9",
+      "lat": 26.0107,
+      "lon": -80.30764,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Penn Square 10",
+      "lat": 35.52536,
+      "lon": -97.54355,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Perry Crossing 18",
+      "lat": 39.71089,
+      "lon": -86.36081,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Philadelphia Mills 14",
+      "lat": 40.08385,
+      "lon": -74.96101,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Pine Ridge 11",
+      "lat": 42.9121,
+      "lon": -112.47217,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Plainville 20",
+      "lat": 41.67433,
+      "lon": -72.84512,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Plaza Bonita 14",
+      "lat": 32.65358,
+      "lon": -117.06542,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Plymouth Meeting Mall 12",
+      "lat": 40.11454,
+      "lon": -75.27918,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Pompano Beach 18",
+      "lat": 26.26042,
+      "lon": -80.10124,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Potomac Mills",
+      "lat": 38.64254,
+      "lon": -77.29738,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Poway 10",
+      "lat": 32.9546,
+      "lon": -117.03966,
+      "source": "osm"
+    },
+    {
+      "name": "AMC PRIME Provo 12",
+      "lat": 40.29959,
+      "lon": -111.66044,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Puente Hills 20",
+      "lat": 33.99468,
+      "lon": -117.92635,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Quarry Cinemas 14",
+      "lat": 41.77667,
+      "lon": -87.85896,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rainbow Promenade 10",
+      "lat": 36.20275,
+      "lon": -115.24339,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rapid City 10",
+      "lat": 44.10341,
+      "lon": -103.21783,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Regency 24",
+      "lat": 30.327,
+      "lon": -81.55485,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Ridgefield Park 12",
+      "lat": 40.84916,
+      "lon": -74.01255,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rio Cinemas 18",
+      "lat": 39.11589,
+      "lon": -77.19767,
+      "source": "osm"
+    },
+    {
+      "name": "AMC River East 21",
+      "lat": 41.89141,
+      "lon": -87.61876,
+      "source": "osm"
+    },
+    {
+      "name": "AMC River Park Square 20",
+      "lat": 47.65963,
+      "lon": -117.42355,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rivercenter 11 with Alamo IMAX",
+      "lat": 29.42464,
+      "lon": -98.48495,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rivertowne 12",
+      "lat": 38.80637,
+      "lon": -76.98047,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Riverview 14 GDX",
+      "lat": 27.84859,
+      "lon": -82.34842,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Robinson Crossing 6",
+      "lat": 35.23487,
+      "lon": -97.48856,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rockaway 16",
+      "lat": 40.90969,
+      "lon": -74.55806,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rockford 16",
+      "lat": 42.27055,
+      "lon": -88.95317,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rolling Hills 20",
+      "lat": 33.79247,
+      "lon": -118.3285,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Roosevelt Collection 16",
+      "lat": 41.86967,
+      "lon": -87.63276,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Roosevelt Field",
+      "lat": 40.73969,
+      "lon": -73.61492,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Rosedale 16",
+      "lat": 45.01312,
+      "lon": -93.1689,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Royale 6",
+      "lat": 41.12708,
+      "lon": -73.38467,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Salina 10",
+      "lat": 38.80101,
+      "lon": -97.60909,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Santa Anita 16",
+      "lat": 34.13543,
+      "lon": -118.04867,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Santa Monica 7",
+      "lat": 34.01668,
+      "lon": -118.49763,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Sarasota 12",
+      "lat": 27.23345,
+      "lon": -82.49276,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Saratoga 14",
+      "lat": 37.2886,
+      "lon": -121.98998,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Saratoga Springs 11",
+      "lat": 43.08338,
+      "lon": -73.7873,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Schererville 12",
+      "lat": 41.49607,
+      "lon": -87.47547,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Schereville 16",
+      "lat": 41.49909,
+      "lon": -87.47589,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Security Square 8",
+      "lat": 39.30754,
+      "lon": -76.75083,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Shiloh 14",
+      "lat": 45.75138,
+      "lon": -108.6132,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Shirlington 7",
+      "lat": 38.84131,
+      "lon": -77.08911,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Shore 8",
+      "lat": 40.87282,
+      "lon": -73.42815,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace 8",
+      "lat": 39.76389,
+      "lon": -89.60848,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace Galewood 14",
+      "lat": 41.9159,
+      "lon": -87.7646,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace Inver Grove 16",
+      "lat": 44.86849,
+      "lon": -93.05892,
+      "source": "osm"
+    },
+    {
+      "name": "AMC ShowPlace Machesney Park 14",
+      "lat": 42.37133,
+      "lon": -89.00444,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace Michigan City 14",
+      "lat": 41.67344,
+      "lon": -86.88746,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace New Lenox 14",
+      "lat": 41.5164,
+      "lon": -87.99113,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Showplace Traders Point 12",
+      "lat": 39.91431,
+      "lon": -86.26554,
+      "source": "osm"
+    },
+    {
+      "name": "AMC South Barrington 24",
+      "lat": 42.06994,
+      "lon": -88.1486,
+      "source": "osm"
+    },
+    {
+      "name": "AMC South Bay Center 12",
+      "lat": 42.32571,
+      "lon": -71.06217,
+      "source": "osm"
+    },
+    {
+      "name": "AMC South Bay Galleria 16",
+      "lat": 33.87181,
+      "lon": -118.35581,
+      "source": "osm"
+    },
+    {
+      "name": "AMC South Bend 16",
+      "lat": 41.63317,
+      "lon": -86.25596,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southcenter 16",
+      "lat": 47.45819,
+      "lon": -122.25859,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southdale 16",
+      "lat": 44.87948,
+      "lon": -93.32589,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southlake 24",
+      "lat": 33.56323,
+      "lon": -84.32931,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southlands Stadium 16",
+      "lat": 39.60665,
+      "lon": -104.70886,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southpoint 17",
+      "lat": 35.90523,
+      "lon": -78.94571,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Southroads 20",
+      "lat": 36.1065,
+      "lon": -95.91933,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Spring 10",
+      "lat": 30.05726,
+      "lon": -95.43847,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Springfield 11",
+      "lat": 37.15479,
+      "lon": -93.23024,
+      "source": "osm"
+    },
+    {
+      "name": "AMC St. Charles Town Center 9",
+      "lat": 38.62015,
+      "lon": -76.92816,
+      "source": "osm"
+    },
+    {
+      "name": "AMC St. Lucie West 14",
+      "lat": 27.31501,
+      "lon": -80.41172,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Star Great Lakes Crossing 25",
+      "lat": 42.70289,
+      "lon": -83.29521,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Star Holland 8",
+      "lat": 42.8077,
+      "lon": -86.0847,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Starplex",
+      "lat": 27.73642,
+      "lon": -97.43626,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Starplex Columbus 10",
+      "lat": 39.98258,
+      "lon": -83.14926,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Stillwater 10",
+      "lat": 36.13962,
+      "lon": -97.04997,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Stonebriar 24",
+      "lat": 33.09896,
+      "lon": -96.81093,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Stones River 9",
+      "lat": 35.84812,
+      "lon": -86.41765,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Stony Brook 17",
+      "lat": 40.8754,
+      "lon": -73.12682,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Stonybrook 20 + IMAX",
+      "lat": 38.21042,
+      "lon": -85.59634,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Streets Of St Charles 8",
+      "lat": 38.76525,
+      "lon": -90.49284,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Streets Of Woodfield 20",
+      "lat": 42.03964,
+      "lon": -88.0347,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Sugarloaf Mills 18",
+      "lat": 33.98139,
+      "lon": -84.07742,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Sundial 12",
+      "lat": 27.77455,
+      "lon": -82.6348,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Sunrise 8",
+      "lat": 26.17769,
+      "lon": -80.26917,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Sunset Place 24",
+      "lat": 25.70497,
+      "lon": -80.2863,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Superstition East 12",
+      "lat": 33.37978,
+      "lon": -111.59857,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Tallahassee Mall 20",
+      "lat": 30.47583,
+      "lon": -84.28861,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Tamiami  18",
+      "lat": 25.7477,
+      "lon": -80.38966,
+      "source": "osm"
+    },
+    {
+      "name": "AMC The Grove 14",
+      "lat": 34.07155,
+      "lon": -118.3584,
+      "source": "osm"
+    },
+    {
+      "name": "AMC The Parks At Arlington 18",
+      "lat": 32.67883,
+      "lon": -97.12769,
+      "source": "osm"
+    },
+    {
+      "name": "AMC The Regency 20",
+      "lat": 27.94323,
+      "lon": -82.32414,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Theaters West Jordan 12",
+      "lat": 40.5847,
+      "lon": -111.93581,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Theatre - Kent Station",
+      "lat": 47.38476,
+      "lon": -122.23407,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Theatres - Livonia 20",
+      "lat": 42.42842,
+      "lon": -83.4306,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Theatres La Jolla 12",
+      "lat": 32.86492,
+      "lon": -117.23209,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Thousand Oaks 14",
+      "lat": 34.1818,
+      "lon": -118.88567,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Town Center 20",
+      "lat": 38.91584,
+      "lon": -94.64831,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Town Square 18",
+      "lat": 36.06823,
+      "lon": -115.1786,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Tustin 14",
+      "lat": 33.69658,
+      "lon": -117.82909,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Tyngsboro 12",
+      "lat": 42.69665,
+      "lon": -71.44351,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Tysons Corner 16",
+      "lat": 38.91769,
+      "lon": -77.21867,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Universal CityWalk 19",
+      "lat": 34.13697,
+      "lon": -118.35255,
+      "source": "osm"
+    },
+    {
+      "name": "AMC University Place 8",
+      "lat": 37.7363,
+      "lon": -89.18878,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Valley Bend 18",
+      "lat": 34.67321,
+      "lon": -86.54434,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Vancouver Mall 23",
+      "lat": 45.65897,
+      "lon": -122.58262,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Vestavia Hills 10",
+      "lat": 33.44684,
+      "lon": -86.79346,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Veterans 24",
+      "lat": 28.03297,
+      "lon": -82.54309,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Victoria Gardens",
+      "lat": 34.11274,
+      "lon": -117.53017,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Village Crossing 18",
+      "lat": 42.00967,
+      "lon": -87.76504,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Village on the Parkway",
+      "lat": 32.95033,
+      "lon": -96.82058,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Voorhees 16",
+      "lat": 39.84677,
+      "lon": -74.9794,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Ward Parkway 14",
+      "lat": 38.97095,
+      "lon": -94.60626,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Washington Square 12",
+      "lat": 39.77873,
+      "lon": -85.98365,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Waterfront 22",
+      "lat": 40.40656,
+      "lon": -79.9184,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Wayne 14",
+      "lat": 40.88814,
+      "lon": -74.25056,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Webster 12",
+      "lat": 43.20189,
+      "lon": -77.49391,
+      "source": "osm"
+    },
+    {
+      "name": "AMC West End Pointe 8",
+      "lat": 35.47953,
+      "lon": -97.755,
+      "source": "osm"
+    },
+    {
+      "name": "AMC West Oaks 14",
+      "lat": 28.55619,
+      "lon": -81.51495,
+      "source": "osm"
+    },
+    {
+      "name": "AMC West Shore 14",
+      "lat": 27.94673,
+      "lon": -82.5268,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Westbank Palace 16",
+      "lat": 29.89894,
+      "lon": -90.06047,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Westgate 20",
+      "lat": 33.53548,
+      "lon": -112.26137,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Westminster Promenade 24 & IMAX Theatre",
+      "lat": 39.8892,
+      "lon": -105.07067,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Westmoreland 15",
+      "lat": 40.29737,
+      "lon": -79.50509,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Weston 8",
+      "lat": 26.10462,
+      "lon": -80.36123,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Westroads 14",
+      "lat": 41.2676,
+      "lon": -96.06903,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Wheaton Mall 9",
+      "lat": 39.03539,
+      "lon": -77.0521,
+      "source": "osm"
+    },
+    {
+      "name": "AMC White Marsh 16",
+      "lat": 39.37067,
+      "lon": -76.46453,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Willowbrook 24",
+      "lat": 29.95338,
+      "lon": -95.54102,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Woodhaven 10",
+      "lat": 40.07431,
+      "lon": -74.96814,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Woodinville",
+      "lat": 47.75594,
+      "lon": -122.15424,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Woodlands Square 20",
+      "lat": 28.05221,
+      "lon": -82.70036,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Worldgate 9",
+      "lat": 38.95728,
+      "lon": -77.40056,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Yorktown 15",
+      "lat": 29.86362,
+      "lon": -95.64848,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Yulee 10",
+      "lat": 30.62354,
+      "lon": -81.54646,
+      "source": "osm"
     }
   ]
 }
