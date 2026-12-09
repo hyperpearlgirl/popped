@@ -116,7 +116,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 **"Seen with company"** appears only in the It's Better with Friends text now; the review-screen checkbox stays for that type.
 
-**Design direction (Dec 9):** Design C on the canvas is the working version (her hand edits, Design B fonts, darker text colors for contrast, weekday buckets filled from the bottom). Design B's gradients + the owner's Canva graphics + Design A's map style in her colors; her cover as is. Site address undecided (maybe popped.fyi; don't show yet). Badge placement undecided.
+**Design direction (Dec 9):** Design C on the canvas is the working version (her hand edits, Design B's colors and glows, Fraunces titles and wordmark, Syne for title accents, weekday buckets filled from the bottom). Saved cards are PNG or GIF only, never video; card 8 still vs. GIF undecided. Design B's gradients + the owner's Canva graphics + Design A's map style in her colors; her cover as is. Site address undecided (maybe popped.fyi; don't show yet). Badge placement undecided.
 
 **Type order**, which also breaks ties:
 1. A-List Legend
