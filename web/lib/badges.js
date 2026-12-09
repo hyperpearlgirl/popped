@@ -2,9 +2,11 @@
 // every badge earned is shown. Labels are the owner's wording.
 
 import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY } from './config.js';
-import { theaterKey } from './geo.js';
+import { theaterKey, findTheater } from './geo.js';
 import { normalizeTitle } from './text.js';
 import { weekCounts } from './stats.js';
+
+const HOME_STATES = ['CA', 'NY'];
 
 function isOdyssey(film) {
   if (!film) return false;
@@ -36,6 +38,19 @@ export const BADGES = [
     // Any A-List week (Friday–Thursday), even once. Not limited to A-List members.
     earned({ entries }) {
       return [...weekCounts(entries).values()].some((n) => n >= 4);
+    },
+  },
+  {
+    id: 'out-of-state',
+    // DRAFT label. The owner's rule: saw a movie in any state other than California or New York.
+    label: 'Saw a movie outside CA and NY',
+    // Needs the theater's state from theaters.json; theaters it can't place don't count.
+    earned({ entries, theaterIndex }) {
+      if (!theaterIndex) return false;
+      return entries.some((e) => {
+        const state = findTheater(theaterIndex, e.theater)?.state;
+        return state && !HOME_STATES.includes(state);
+      });
     },
   },
   {

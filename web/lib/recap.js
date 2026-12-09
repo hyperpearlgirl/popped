@@ -29,7 +29,7 @@ export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, 
       faves: faves(entries),
       genres: genreStats(entries),
       special: specialShowings(entries),
-      yourType: { type, scores: averageScores(entries), allTypes: all, badges: earnedBadges({ entries }) },
+      yourType: { type, scores: averageScores(entries), allTypes: all, badges: earnedBadges({ entries, theaterIndex }) },
     },
     entries,
   };
