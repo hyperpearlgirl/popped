@@ -18,8 +18,10 @@ Status: planning done except card designs and the open decisions at the end. Not
 
 ## Time period and weeks
 
-- Default: calendar year 2026. The recap year is one setting in the code, so the app can be reused for 2027.
-- Checkbox: "Include December 2025" (December of the year before the recap year).
+- Two recap periods, picked on the review screen:
+  - **January through December 2026** (calendar year). Default.
+  - **December 2025 through November 2026** (Dec 1 of the year before through Nov 30).
+- The recap year is one setting in the code, so the app can be reused for 2027.
 - All weekly stats use AMC's A-List week: **Friday through Thursday.** Weeks that cross the start or end of the period count only the tickets inside the period.
 - Tickets dated after today are left out (shown on the review screen as "upcoming," not counted).
 
@@ -76,7 +78,7 @@ Each row also has:
 - **Don't include:** removes it from all stats.
 - **Not accurate:** opens the same options as an unmatched movie (below). Corrections made this way stay on the user's device and are never reported, including ones entered by hand.
 
-Global settings at the top: A-List checkbox, "Include December 2025" checkbox, and the under-12 note if it applies.
+Global settings at the top: A-List checkbox, the recap period choice, and the under-12 note if it applies.
 
 Unmatched movies are sorted to the top with their options open:
 
@@ -105,7 +107,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 ### 2. Heat Map
 
-- **Heat-map graphic:** a calendar grid with one square per day, in rows of A-List weeks (Friday–Thursday), shaded by number of movies that day. Covers the recap period (plus December 2025 if checked).
+- **Heat-map graphic:** a calendar grid with one square per day, in rows of A-List weeks (Friday–Thursday), shaded by number of movies that day. Covers the recap period the user picked.
 - Busiest month
 - Favorite day of the week
 
@@ -360,6 +362,8 @@ Work that doesn't depend on card designs comes first.
 2. **Types that can't score much above 1.** The pick goes to the biggest ratio over the threshold. The Way Nolan Intended, No Plebians, Burbank Holy Trinity, and Thanks for the memories start at 1 and only grow with repeat visits; I Want That Giftcard scores 1 or 1.33. Users who qualify for these will almost always get a different type instead. Options: let these win whenever they qualify (in table order), or raise their scores. **(default: no change)**
 3. **Accessibility Rocks! threshold.** **(default: 3+ viewings)**
 4. **Spelling:** "Plebians" or "Plebeians" (the dictionary spelling)? **(default: as written)**
+5. **Werwulf in the December–November period.** Werwulf opens Dec 25, after that period ends, so those users always get a $50 text, even if they saw Werwulf. Options: check Werwulf against all tickets for the Giftcard type only, or keep it as is. **(default: as is)**
+6. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
 
 ### Decided
 

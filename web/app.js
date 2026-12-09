@@ -1,7 +1,7 @@
 // Popped app: upload → review → recap.
 
 import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES, SITE_ADDRESS } from './lib/config.js';
-import { todayLocal, parseLooseDate, MONTH_NAMES } from './lib/dates.js';
+import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } from './lib/dates.js';
 import { parseAmcLines } from './lib/parsers/amc.js';
 import { mergeTickets, detectAList } from './lib/tickets.js';
 import { buildFilmIndex, matchViewing, findFilmByTitle } from './lib/match.js';
@@ -36,7 +36,7 @@ const state = {
   rows: [],          // raw ticket rows from uploads
   edits: {},         // per viewing: exclude, notAccurate, withCompany, specialType, skipDetails, searchTitle
   manualFilms: {},   // per viewing: film record the user typed in
-  settings: { includePrevDecember: false, aList: false, aListTouched: false },
+  settings: { period: 'calendar', aList: false, aListTouched: false },
   readLog: [],       // what OCR/PDF read, for checking the parser
 };
 let data = null;     // films, screen unseen, theaters, brands
@@ -143,20 +143,29 @@ function renderReadLog() {
 }
 
 // ---------- review ----------
+// DRAFT copy for the two recap period choices. The owner will replace this wording.
+function periodLabel(mode) {
+  return mode === 'decToNov'
+    ? `December ${RECAP_YEAR - 1} through November ${RECAP_YEAR}`
+    : `January through December ${RECAP_YEAR}`;
+}
+
 const STATUS_ORDER = { 'not found': 0, 'unseen unknown': 0, matched: 1, 'entered by you': 1 };
 
 function renderReview() {
   const list = $('#review-list');
-  const period = state.settings.includePrevDecember ? `${RECAP_YEAR - 1}-12-01` : `${RECAP_YEAR}-01-01`;
-  const inPeriod = viewings.filter((v) => v.date >= period && v.date <= `${RECAP_YEAR}-12-31`);
+  const period = recapPeriod(RECAP_YEAR, state.settings.period);
+  const inPeriod = viewings.filter((v) => v.date >= period.start && v.date <= period.end);
   const counted = inPeriod.filter((v) => !v.upcoming && !v.refunded && !state.edits[v.key]?.exclude);
   const movies = counted.reduce((n, v) => n + v.parts.length, 0);
 
-  $('#review-summary').textContent = `${movies} ${movies === 1 ? 'movie' : 'movies'} in ${state.settings.includePrevDecember ? `Dec ${RECAP_YEAR - 1}–` : ''}${RECAP_YEAR}.`;
+  $('#review-summary').textContent = `${movies} ${movies === 1 ? 'movie' : 'movies'} in ${periodLabel(period.mode)}.`;
   $('#low-count').hidden = movies >= MIN_MOVIES_FOR_BEST_RESULTS;
   $('#alist').checked = state.settings.aList;
-  $('#prev-dec').checked = state.settings.includePrevDecember;
-  $('#prev-dec-label').textContent = `Include December ${RECAP_YEAR - 1}`;
+  for (const mode of PERIOD_MODES) {
+    document.querySelector(`input[name=period][value=${mode}]`).checked = period.mode === mode;
+    $(`#period-${mode}-label`).textContent = periodLabel(mode);
+  }
 
   const sorted = [...inPeriod].sort((a, b) => {
     const sa = problem(a) ? 0 : 1;
@@ -403,7 +412,9 @@ async function init() {
   pick.addEventListener('change', () => handleFiles([...pick.files]).finally(() => { pick.value = ''; }));
   $('#more-files').addEventListener('change', (ev) => handleFiles([...ev.target.files]).finally(() => { ev.target.value = ''; }));
   $('#alist').addEventListener('change', async (ev) => { state.settings.aList = ev.target.checked; state.settings.aListTouched = true; await persist(); });
-  $('#prev-dec').addEventListener('change', async (ev) => { state.settings.includePrevDecember = ev.target.checked; await persist(); renderReview(); });
+  for (const input of document.querySelectorAll('input[name=period]')) {
+    input.addEventListener('change', async (ev) => { state.settings.period = ev.target.value; await persist(); renderReview(); });
+  }
   $('#generate').addEventListener('click', generate);
   $('#back').addEventListener('click', () => show('review'));
   $('#start-over').addEventListener('click', async () => {

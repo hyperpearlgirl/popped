@@ -37,7 +37,11 @@
       <p id="low-count" class="note small" hidden>Popped works best with at least 12 movies. You can still make your recap.</p>
       <div class="settings">
         <label><input id="alist" type="checkbox"> I'm an A-List member</label>
-        <label><input id="prev-dec" type="checkbox"> <span id="prev-dec-label"></span></label>
+        <fieldset class="period">
+          <legend>Recap period</legend>
+          <label><input type="radio" name="period" value="calendar"> <span id="period-calendar-label"></span></label>
+          <label><input type="radio" name="period" value="decToNov"> <span id="period-decToNov-label"></span></label>
+        </fieldset>
       </div>
       <div class="actions">
         <label class="upload small-btn">
