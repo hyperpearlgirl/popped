@@ -10,9 +10,18 @@ export function milesBetween(a, b) {
 }
 
 // Ticket theater names vary ("AMC Burbank 16", "Burbank 16", "AMC BURBANK 16").
-// Compare with "amc" and "theatre(s)" removed.
+// Compare with "amc" and "theatre(s)" removed, plus the brand words AMC has dropped or added
+// over the years when they lead the name ("AMC Loews Lincoln Square 13", "AMC CLASSIC
+// Kennewick 12", "AMC Showplace New Lenox 14", "AMC Star Holland 8").
+const LEADING_BRAND_WORDS = /^(?:(?:classic|loews|showplace|star)\s+)+/;
+
 export function theaterKey(name) {
-  return normalizeName(name).replace(/\bamc\b/g, '').replace(/\b(theatres?|theaters?|cinemas?|dine in)\b/g, '').replace(/\s+/g, ' ').trim();
+  return normalizeName(name)
+    .replace(/\bamc\b/g, '')
+    .replace(/\b(theatres?|theaters?|cinemas?|dine in)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(LEADING_BRAND_WORDS, '');
 }
 
 export function buildTheaterIndex(theaters) {

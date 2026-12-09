@@ -42,3 +42,14 @@ test('OpenStreetMap entries without a real theater name are skipped', async () =
   ] });
   assert.deepEqual(got.map((t) => t.name), ['AMC CLASSIC Bismarck 8']);
 });
+
+test('theater names match across old brand words, but neighbors stay separate', async () => {
+  const { theaterKey } = await import('../web/lib/geo.js');
+  assert.equal(theaterKey('AMC Loews Theatres - Boston Common 19'), theaterKey('AMC Boston Common 19'));
+  assert.equal(theaterKey('AMC CLASSIC Kennewick 12'), theaterKey('AMC Kennewick 12'));
+  assert.equal(theaterKey('AMC Showplace New Lenox 14'), theaterKey('AMC New Lenox 14'));
+  assert.equal(theaterKey('AMC Star Holland 8'), theaterKey('AMC Holland 8'));
+  assert.equal(theaterKey('AMC Desert Star 15'), 'desert star 15');
+  assert.notEqual(theaterKey('AMC Burbank Town Center 6'), theaterKey('AMC Burbank Town Center 8'));
+  assert.notEqual(theaterKey('AMC Burbank 16'), theaterKey('AMC Burbank Town Center 8'));
+});
