@@ -142,7 +142,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 **Removed:** Fancy Pants.
 
-**Theater locations** come from AMC's own list (`data/amc-theaters-list.csv`, 554 theaters, March 2024, MIT License via github.com/stiles/locations), then OpenStreetMap fills gaps (41 added on Dec 9, 595 total), then `data/theaters-manual.json` wins. All three Burbank theaters and Kips Bay have coordinates. Built by `scripts/build-theaters.mjs` (`SKIP_OSM=1` to leave OpenStreetMap out).
+**Theater locations** come from AMC's own list (`data/amc-theaters-list.csv`, 554 theaters, March 2024, MIT License via github.com/stiles/locations), then OpenStreetMap fills gaps, matched by name only, never by distance, since the Burbank AMCs are ~0.1 mi apart, then `data/theaters-manual.json` wins. All three Burbank theaters and Kips Bay have coordinates. Built by `scripts/build-theaters.mjs` (`SKIP_OSM=1` to leave OpenStreetMap out).
 
 **Film data build** covers the 80 most popular US releases per month (`FILMS_PER_MONTH` in `scripts/build-data.mjs`), plus Screen Unseen and manual films. Other films come from live lookups. Slow steps stop after 3 hours so the run still saves.
 

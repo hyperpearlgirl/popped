@@ -17,15 +17,15 @@ test('theater sources merge: AMC list first, OpenStreetMap fills gaps, hand edit
   const osm = [
     { name: 'AMC DINE-IN Burbank 16', lat: 34.1818, lon: -118.3117, source: 'osm' }, // same theater, other name
     { name: 'AMC Brand New 10', lat: 36.1, lon: -115.1, source: 'osm' },             // not in the list
-    { name: 'AMC Burbank 30', lat: 34.1880, lon: -118.3117, source: 'osm' },         // old name, 0.45 mi away
+    { name: 'AMC Burbank Town Center 8', lat: 34.18329, lon: -118.31202, source: 'osm' }, // 0.1 mi from Burbank 16, a different theater
   ];
   const manual = [
     { name: 'AMC Kips Bay 15', aliases: ['Kips Bay 15'], closed: '2026' },
     { name: 'AMC Hand Added 4', lat: 40, lon: -74 },
   ];
   const { theaters, osmAdded } = mergeTheaters({ list, osm, manual });
-  assert.equal(osmAdded, 1);
-  assert.deepEqual(theaters.map((t) => t.name), ['AMC Brand New 10', 'AMC Burbank 16', 'AMC Hand Added 4', 'AMC Kips Bay 15']);
+  assert.equal(osmAdded, 2);
+  assert.deepEqual(theaters.map((t) => t.name), ['AMC Brand New 10', 'AMC Burbank 16', 'AMC Burbank Town Center 8', 'AMC Hand Added 4', 'AMC Kips Bay 15']);
   const kips = theaters.find((t) => t.name === 'AMC Kips Bay 15');
   assert.equal(kips.lat, 40.74297);
   assert.equal(kips.closed, '2026');
