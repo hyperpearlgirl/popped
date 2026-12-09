@@ -1,5 +1,5 @@
 # Run by hand (Actions → Build theater locations → Run workflow). Rebuilds the AMC
-# theater coordinates from OpenStreetMap and opens a pull request.
+# theater coordinates (AMC list + OpenStreetMap + hand fixes) and opens a pull request.
 name: Build theater locations
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: theaters/update
-          title: "Theater locations from OpenStreetMap"
+          title: "Rebuild theater locations"
           commit-message: "Rebuild theater locations"
-          body: "Rebuilt from OpenStreetMap plus data/theaters-manual.json. Check the run log for theaters still missing coordinates."
+          body: "Rebuilt from the AMC list (data/amc-theaters-list.csv), OpenStreetMap, and data/theaters-manual.json. The run log says how many theaters OpenStreetMap added and which are still missing coordinates."
           add-paths: web/data/theaters.json

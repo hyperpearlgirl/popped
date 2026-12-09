@@ -286,7 +286,13 @@ Films not in the data file (re-releases, older films) are looked up on TMDB from
 
 ### Theater locations
 
-A file of AMC theater coordinates built once from OpenStreetMap (credit required), with gaps filled by hand. Must include the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), since types depend on them.
+A file of AMC theater coordinates, built from three sources in order:
+
+1. **AMC's own theater list** (554 US theaters with coordinates, collected from amctheatres.com on March 17, 2024), from [github.com/stiles/locations](https://github.com/stiles/locations) under the MIT License. Saved as `data/amc-theaters-list.csv`.
+2. **OpenStreetMap** adds AMCs the list doesn't have, such as theaters opened since 2024 (credit required if any are used).
+3. **Hand fixes** in `data/theaters-manual.json` win over both.
+
+It includes the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), since types depend on them.
 
 ### Screen Unseen list
 
@@ -321,7 +327,7 @@ Everything is saved in the user's browser (IndexedDB): extracted tickets, correc
 
 - Not affiliated with AMC Theatres.
 - "This product uses the TMDB API but is not endorsed or certified by TMDB." (Check TMDB's attribution rules for logo use when building the footer.)
-- "© OpenStreetMap contributors" for theater locations.
+- Theater list from AMC via Matt Stiles' locations project (MIT License), and "© OpenStreetMap contributors" for any locations from OpenStreetMap.
 - "Screen Unseen list compiled by u/AKnightOfTheNew on r/AMCsAList."
 
 ---
