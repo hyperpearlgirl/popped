@@ -42,6 +42,7 @@ These apply everywhere unless a card says otherwise.
 
 ## Inputs
 
+- **The AMC website's ticket history page** (amctheatres.com, My AMC → Tickets, "Past year" or a single year), main route. It lists 10 past tickets per page, with upcoming tickets repeated at the top of each page. Users either save each page (.htm/.html, read exactly, including each ticket's ID) or print each page to PDF (read with pdf.js). Each ticket shows title, theater, date, and time only: no ticket count, A-List, or Entourage labels. Reader: `web/lib/parsers/amc-web.js` (built from the owner's real pages, Dec 9, 2026).
 - **Screenshots** of AMC ticket history (phone app list view, website grid view). OCR with Tesseract.js, loaded only when an image is uploaded. Before OCR, convert to grayscale, shrink to a set width, and crop out poster thumbnails where their position is predictable, to speed up OCR and reduce poster-text errors.
 - **PDFs** with real text, read with pdf.js.
 - Each upload source is a separate module (one per chain and per layout), so other chains (Regal, etc.) can be added later.
@@ -61,7 +62,7 @@ These apply everywhere unless a card says otherwise.
 
 ## Ticket rules
 
-- **With company:** a viewing with 2+ tickets on one order, or one labeled "Entourage." ("Entourage" only appears when others are on the order, never solo.) Friends who bought their own tickets separately can't be detected. When rows are merged, the viewing is "with company" if any merged row qualifies.
+- **With company:** a viewing with 2+ tickets, or one labeled "Entourage." On the website's ticket page each ticket is listed separately, so two entries for the same showing count as 2 tickets (saved pages: two different ticket IDs; PDFs: repeated in the same file). The website doesn't show Entourage, so for other cases users tick "seen with company" on the review screen. Earlier wording: 2+ tickets on one order, or one labeled "Entourage." ("Entourage" only appears when others are on the order, never solo.) Friends who bought their own tickets separately can't be detected. When rows are merged, the viewing is "with company" if any merged row qualifies.
 - **A-List:** checkbox for A-List members. Auto-checked if "A-List" or "Entourage" appears on any ticket; user can uncheck. A-List Classic (1 movie a week, AMC Classic theaters only) is not supported; those members should leave the box unchecked.
 - **Special screenings:** detected from words in the ticket title: Q&A, Early Access, Fan Event, Fan Faves, Sneak Peek, Marathon, Double Feature, Screen Unseen, Scream Unseen, Private rental, and TV episodes (title contains "Episode" or "Season"). Users can also tick a "Special screening" box and pick a type from the same list, or "Other."
 - **TV episode tickets** **(default):** kept in ticket-based stats, skipped for film details, and not reported as missing.

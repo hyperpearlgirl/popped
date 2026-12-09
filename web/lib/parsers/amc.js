@@ -6,6 +6,7 @@
 // layout-specific reader for the app list view and the website grid view here.
 
 import { parseLooseDate, parseTime, yearGuesser } from '../dates.js';
+import { looksLikeAmcWebLines, parseAmcWebLines } from './amc-web.js';
 
 const SEPARATORS = /\s*[·•|]\s*|\s{3,}/;
 
@@ -56,6 +57,9 @@ function cleanTheater(s) {
 
 // lines: array of strings. Returns raw ticket rows.
 export function parseAmcLines(lines, { today, source = 'upload' } = {}) {
+  // The website's ticket history page (printed to PDF) has its own reader.
+  if (looksLikeAmcWebLines(lines)) return parseAmcWebLines(lines, { source });
+
   const guessYear = yearGuesser(today);
   const segments = lines.flatMap((l) => String(l).split(SEPARATORS)).map((s) => s.trim()).filter(Boolean);
 

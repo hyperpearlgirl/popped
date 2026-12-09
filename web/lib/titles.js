@@ -33,6 +33,9 @@ const SPECIAL_TAGS = [
   ['TV episode', /\b(?:episode|season|ep\.?)\s*\d+\b|\bS\d+\s*E\d+\b/i],
 ];
 
+// Special screenings whose ticket title may describe the event after the film's name.
+const EVENT_TYPES = ['Q&A', 'Fan Event', 'Sneak Peek', 'Fan Faves'];
+
 const ACCESS_TAGS = {
   openCaption: /\bopen\s+caption(?:ed|s)?\b|\(oc\)/i,
   sensory: /\bsensory[-\s]friendly(?:\s+films?)?\b/i,
@@ -66,6 +69,17 @@ export function parseTicketTitle(raw) {
   tags.sensory = take(ACCESS_TAGS.sensory);
   tags.subtitled = take(LANGUAGE_TAGS.subtitled);
   tags.dubbed = take(LANGUAGE_TAGS.dubbed);
+
+  // Event wording after the film's name: "Exit 8 Special Q&A with Director Genki Kawamura" → "Exit 8".
+  if (tags.special.some((t) => EVENT_TYPES.includes(t))) title = title.replace(/\s+(?:special\b.*|with\s+.*)$/i, ' ');
+  // Anniversary re-releases: "Mars Attacks! - 30th Anniversary" → "Mars Attacks!".
+  title = title.replace(/\s*[-–—:]?\s*\b\d+(?:st|nd|rd|th)\s+anniversary(?:\s+(?:re-?release|edition|screening))?\b/gi, ' ');
+  // "AMC Screen Unseen: August 10": the film is unknown; it's matched by date instead.
+  if (tags.special.includes('Screen Unseen') || tags.special.includes('Scream Unseen')) {
+    title = /^\s*(?:amc\b)?[\s:,-]*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:,?\s*\d{4})?)?\s*$/i.test(title)
+      ? (tags.special.includes('Scream Unseen') ? 'Scream Unseen' : 'Screen Unseen')
+      : title;
+  }
 
   title = title
     .replace(LANGUAGE_NAMES, ' ')

@@ -14,8 +14,13 @@ export function viewingKey(t) {
 }
 
 // Same movie + theater + showtime = one viewing. Rows repeated across overlapping
-// screenshots merge here. Ticket counts take the largest seen (not the sum), because
-// a repeated row and a second order can't be told apart.
+// screenshots or pages merge here.
+// Ticket count:
+//   - Rows with a ticketId (saved web pages): each different ID is a ticket, so two
+//     entries for one showing count as 2, and the same ticket saved twice counts once.
+//   - Other rows: within one file, repeated rows for one showing are separate tickets
+//     (the website lists each ticket on its own); across files, take the largest count,
+//     since the same ticket can show up in two overlapping files.
 export function mergeTickets(rows, today) {
   const map = new Map();
   for (const r of rows) {
@@ -38,9 +43,18 @@ export function mergeTickets(rows, today) {
         entourage: !!r.entourage,
         refunded: !!r.refunded,
         sources: [r.source ?? 'upload'],
+        _ids: new Set(r.ticketId ? [r.ticketId] : []),
+        _perSource: new Map(r.ticketId ? [] : [[r.source ?? 'upload', r.ticketCount ?? 1]]),
       });
     } else {
-      prev.ticketCount = Math.max(prev.ticketCount, r.ticketCount ?? 1);
+      if (r.ticketId) prev._ids.add(r.ticketId);
+      else {
+        const s = r.source ?? 'upload';
+        // Within one file, a repeated row with no count is a second ticket; a stated count is taken as is.
+        const add = r.ticketCount ?? 1;
+        prev._perSource.set(s, prev._perSource.has(s) ? prev._perSource.get(s) + add : add);
+      }
+      prev.ticketCount = Math.max(prev._ids.size, ...prev._perSource.values(), 1);
       prev.aList ||= !!r.aList;
       prev.entourage ||= !!r.entourage;
       prev.refunded ||= !!r.refunded;
@@ -48,6 +62,7 @@ export function mergeTickets(rows, today) {
     }
   }
   return [...map.values()]
+    .map(({ _ids, _perSource, ...v }) => ({ ...v, ticketCount: Math.max(v.ticketCount, _ids.size, ...(_perSource.size ? _perSource.values() : [1])) }))
     .map((v) => ({
       ...v,
       withCompany: v.ticketCount >= 2 || v.entourage,

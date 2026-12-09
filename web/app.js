@@ -3,6 +3,7 @@
 import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES, SITE_ADDRESS } from './lib/config.js';
 import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } from './lib/dates.js';
 import { parseAmcLines } from './lib/parsers/amc.js';
+import { looksLikeAmcWebHtml, parseAmcWebHtml, rowsToLines } from './lib/parsers/amc-web.js';
 import { mergeTickets, detectAList } from './lib/tickets.js';
 import { buildFilmIndex, matchViewing, findFilmByTitle } from './lib/match.js';
 import { buildTheaterIndex } from './lib/geo.js';
@@ -108,7 +109,14 @@ async function handleFiles(files) {
     log.append(line);
     try {
       let lines;
-      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+      let rows = null;
+      if (file.type === 'text/html' || /\.html?$/i.test(file.name)) {
+        // A saved copy of the AMC website's ticket history page.
+        const html = await file.text();
+        if (!looksLikeAmcWebHtml(html)) throw new Error("this doesn't look like the AMC ticket history page");
+        rows = parseAmcWebHtml(html, { source: file.name });
+        lines = rowsToLines(rows);
+      } else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
         const { readPdf } = await import('./lib/pdf.js');
         lines = await readPdf(file);
       } else {
@@ -117,7 +125,7 @@ async function handleFiles(files) {
           onProgress: (m) => { if (m.status === 'recognizing text') line.textContent = `${file.name}: reading… ${Math.round(m.progress * 100)}%`; },
         });
       }
-      const rows = parseAmcLines(lines, { today, source: file.name });
+      rows ??= parseAmcLines(lines, { today, source: file.name });
       state.rows.push(...rows);
       state.readLog.push({ file: file.name, lines, found: rows.length });
       line.textContent = `${file.name}: found ${rows.length} ${rows.length === 1 ? 'ticket' : 'tickets'}`;

@@ -4895,7 +4895,12 @@
       "state": "CA",
       "lat": 34.13703,
       "lon": -118.35261,
-      "source": "amc-list"
+      "source": "amc-list",
+      "aliases": [
+        "AMC Universal CityWalk 19",
+        "Universal Cinema",
+        "Universal Cinema - an AMC Theatre"
+      ]
     }
   ]
 }

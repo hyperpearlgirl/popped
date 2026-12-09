@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 30 tests passed as of Dec 8, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 33 tests passed as of Dec 8, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -66,8 +66,10 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 
 Expect fixes on their first real runs.
 
-**First draft, needs real samples:**
-- The AMC ticket reader (`parsers/amc.js`)
+**AMC website ticket page reader (Dec 9, 2026):** `web/lib/parsers/amc-web.js` reads the owner's real saved pages (.htm) and PDFs of amctheatres.com/my-amc/tickets: 35 past viewings from either format, 31 matched to the film data, the rest are a TV event, a re-release, and two small films left to live lookups. Two entries for one showing = 2 tickets = with company. The page has no Entourage or A-List info, so those are ticked by hand on the review screen. Her real files stay out of the repo; `test/fixtures/amc-web-tickets.html` is made up in the same markup.
+
+**First draft, still needs samples:**
+- The generic screenshot reader (`parsers/amc.js`) for the AMC app
 - OCR cropping
 
 The review screen has a "What was read from each file" section that shows the raw OCR text, which is useful for tuning the reader.
@@ -85,16 +87,12 @@ The review screen has a "What was read from each file" section that shows the ra
    - ~~Put a TMDB browser key in `config.js`~~ Done Dec 8 (same key as the secret; swap in a separate one if it gets misused)
    - Run "Build film data" ("Build theater locations" is optional now; it only adds newer theaters from OpenStreetMap)
    - Set up the Apps Script
-2. Send **sample screenshots** of the AMC app list view and the website grid view, ideally covering:
-   - A 2-ticket order and an Entourage order
-   - An A-List ticket and a Screen Unseen ticket
-   - A special screening and a refunded ticket, if she has any
-3. Send a **sample PDF**, and say where users get their PDFs.
+2. ~~Send sample pages~~ Done Dec 9: saved pages and PDFs of the website's ticket history. App screenshots only if the app route is still wanted.
 4. Send the **card designs**, following SPEC.md's "Still open" notes.
 
 ## Suggested next tasks, in order
 
-1. Tune `parsers/amc.js` (and OCR cropping) against the owner's real screenshots. Add their OCR text as test fixtures.
+1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
 2. Settle the Tomatometer source (OMDb's limit hit at 100 calls).
 3. Build the theater map.
 4. Swap in the owner's designs in `cards.js`, keeping `cardContents()` as the content list.

@@ -16,12 +16,13 @@
   <main>
     <section id="start">
       <h2>Your <span id="year"></span> at the movies</h2>
-      <p>Upload screenshots of your AMC ticket history (from the app or the website) or PDFs of your orders.</p>
-      <p class="muted small">Everything is read on your phone. Your tickets never leave your device.</p>
+      <!-- DRAFT copy: the owner will rewrite. -->
+      <p>Upload your AMC ticket history from amctheatres.com (My AMC → Tickets): save each page, or print it to PDF. Screenshots from the AMC app work too.</p>
+      <p class="muted small">Everything is read on your device. Your tickets never leave it.</p>
       <p id="data-note" class="note small" hidden>Film data hasn't been built yet, so movies won't match until the first weekly data update runs.</p>
       <label class="upload">
-        <input id="files" type="file" accept="image/*,application/pdf" multiple>
-        <span>Choose screenshots or PDFs</span>
+        <input id="files" type="file" accept="image/*,application/pdf,.htm,.html,text/html" multiple>
+        <span>Choose files</span>
       </label>
     </section>
 
@@ -48,7 +49,7 @@
       </div>
       <div class="actions">
         <label class="upload small-btn">
-          <input id="more-files" type="file" accept="image/*,application/pdf" multiple>
+          <input id="more-files" type="file" accept="image/*,application/pdf,.htm,.html,text/html" multiple>
           <span>Add more</span>
         </label>
         <button id="generate" class="primary">Generate</button>

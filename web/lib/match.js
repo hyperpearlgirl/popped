@@ -60,11 +60,13 @@ export function findFilmByTitle(index, title, date) {
     const hit = bestByDate(exact, date);
     if (hit) return hit;
   }
-  // Ticket titles are sometimes shortened ("Mission: Impossible – The Final..."), or OCR
-  // drops a letter. Try a prefix match, then a close spelling match.
+  // Ticket titles are sometimes shortened ("Mission: Impossible – The Final..."), carry a
+  // franchise name TMDB leaves off ("Star Wars: The Mandalorian and Grogu" vs "The Mandalorian
+  // and Grogu"), or OCR drops a letter. Try a prefix or suffix match, then a close spelling match.
   const near = [];
   for (const [k, films] of index.byTitle) {
-    if (k.length >= 6 && (k.startsWith(key) || key.startsWith(k)) && Math.min(k.length, key.length) >= 0.6 * Math.max(k.length, key.length)) near.push(...films);
+    const fits = k.startsWith(key) || key.startsWith(k) || key.endsWith(' ' + k);
+    if (k.length >= 6 && fits && Math.min(k.length, key.length) >= 0.6 * Math.max(k.length, key.length)) near.push(...films);
     else if (similarity(k, key) >= 0.88) near.push(...films);
   }
   return bestByDate([...new Set(near)], date);
