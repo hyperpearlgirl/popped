@@ -79,7 +79,7 @@ The review screen has a "What was read from each file" section that shows the ra
    - Turn on Pages (source: GitHub Actions)
    - Allow Actions to create pull requests
    - Add the `TMDB_API_KEY` and `OMDB_API_KEY` secrets
-   - Put a separate TMDB browser key in `config.js`
+   - ~~Put a TMDB browser key in `config.js`~~ Done Dec 8 (same key as the secret; swap in a separate one if it gets misused)
    - Run "Build film data" and "Build theater locations"
    - Set up the Apps Script
 2. Send **sample screenshots** of the AMC app list view and the website grid view, ideally covering:
