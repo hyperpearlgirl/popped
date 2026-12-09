@@ -78,7 +78,7 @@ Each row also has:
 - **Don't include:** removes it from all stats.
 - **Not accurate:** opens the same options as an unmatched movie (below). Corrections made this way stay on the user's device and are never reported, including ones entered by hand.
 
-Global settings at the top: A-List checkbox, the recap period choice, and the under-12 note if it applies.
+Global settings at the top: an optional name field (for card 8), A-List checkbox, the recap period choice, and the under-12 note if it applies.
 
 Unmatched movies are sorted to the top with their options open:
 
@@ -105,19 +105,20 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - Number of different theaters
 - Percent of movies seen with company
 
-### 2. Heat Map
+### 2. Kernels of Truth
 
-- **Heat-map graphic:** a calendar grid with one square per day, in rows of A-List weeks (Friday–Thursday), shaded by number of movies that day. Covers the recap period the user picked.
-- Busiest month
-- Favorite day of the week
+- Busiest month, with its movie count ("October (9 movies)")
+- **Month grid:** 2×6, one square per month of the recap period in order. A month's square is bigger the more movies were seen that month.
+- Favorite day of the week, with its movie count ("Fridays (14)")
+- **Day-of-week grid:** one square per weekday, Friday first (A-List week order), shaded by the average movies on that weekday (movies ÷ how many of that weekday fell in the period, up to today).
 
-### 3. Making the most of it
+### 3. Got your fill?
 
 - Most movies in one week
 - Longest run of weeks in a row with at least one movie
 - A-List members only: number of weeks with 4+ movies (A-List allows up to 4 a week)
 
-### 4. Your theaters
+### 4. Hot Spots
 
 - **Map:** simple styled map (coastline, shaded city areas, major highways, theater labels), drawn in the browser from Natural Earth data (public domain, no credit needed). Not a street map. Centered on the user's top theater. Theaters more than 25 miles from it are left off, with a note like "+2 farther away."
 - Top 3 theaters with visit counts
@@ -126,7 +127,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - If the user attended only one theater, the card shows the "#1 Fan" graphic instead of the map and top 3.
 - Theaters missing from the coordinates file still count in stats, are left off the map, and are reported (theater name only).
 
-### 5. Your Faves
+### 5. Flavacol Profile
 
 - **Most-watched movie:** only movies seen 3+ times. Show #1; if tied, show up to 3, picking the most recently seen. Hidden if no movie qualifies.
 - **Top directors, actors, brands:**
@@ -137,22 +138,23 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
   - Brands: see brand list below.
   - A category with no one at 3+ films is hidden.
 
-### 6. Your genres
+### 6. Your Taste
 
 - Top genre with its line from the genre table: "[Line] ##% of your movies were [genre]."
 - Genre breakdown: percent of films in each genre, top 5 shown. A film can have several genres, so the percentages add up to more than 100%. A pie chart won't work; bars or a list will.
 - Per film (each film counts once), like the Faves categories.
 
-### 7. Special Showings (only if the user has any)
+### 7. Did you get your free refill? (only if the user has any)
 
 - Count of special screenings by type, including Screen Unseen and Scream Unseen
 - List of those screenings
 
-### 8. Your type
+### 8. [Name]'s 2026 Popped
 
-- Moviegoer type (see below)
+- The name comes from an optional field on the review screen. Without a name, the title is "Your 2026 Popped" (draft).
+- Moviegoer type name and text (see below)
 - Average Tomatometer and audience score, per film. Films without scores are left out of the averages.
-- Site address and credits
+- Credits stay in the site footer.
 
 ---
 
@@ -359,6 +361,8 @@ Work that doesn't depend on card designs comes first.
 
 ## Still open
 
+- **Design motif:** popcorn, popcorn kernels, and popcorn buckets.
+- **Fonts the owner likes:** Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans. All five are free Google Fonts under the SIL Open Font License, so they can be stored in the repo and used for any text, including text that changes. All have the characters the cards need (¿, ×, ·, accented letters). None has emoji or Japanese, so those need a backup font.
 - **Card designs** (the owner is making them). When sending: give the size (1080×1920 for Stories), use sample text for changing parts ("47 MOVIES," "[TOP THEATER]"), include a long-title example, list fonts and hex codes, and send background images separately.
 - Confirm the simple styled map look once designs exist.
 - Moviegoer type thresholds, to be adjusted after testing.

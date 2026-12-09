@@ -7,7 +7,7 @@ import { genreLine } from './genres.js';
 const pct = (x) => `${Math.round(x * 100)}%`;
 const shortDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
-// Returns the cards to show, in order, each as { id, title, rows: [[label, value]], heat?, note? }.
+// Returns the cards to show, in order, each as { id, title, rows: [[label, value]], months?, weekdays?, note? }.
 export function cardContents(recap) {
   const c = recap.cards;
   const out = [];
@@ -23,20 +23,22 @@ export function cardContents(recap) {
     ],
   });
 
+  const md = c.monthsAndDays;
   out.push({
-    id: 'heatmap',
-    title: 'Heat map',
-    heat: c.heatMap,
+    id: 'kernels',
+    title: 'Kernels of Truth',
+    months: md.months,
+    weekdays: md.weekdays,
     rows: [
-      ['Busiest month', c.heatMap.busiestMonth ? `${c.heatMap.busiestMonth.month} (${c.heatMap.busiestMonth.count})` : '—'],
-      ['Favorite day', c.heatMap.favoriteDay ? `${c.heatMap.favoriteDay.day} (${c.heatMap.favoriteDay.count})` : '—'],
+      ['Busiest month', md.busiestMonth ? `${md.busiestMonth.month} (${md.busiestMonth.count} movies)` : '—'],
+      ['Favorite day', md.favoriteDay ? `${md.favoriteDay.day}s (${md.favoriteDay.count})` : '—'],
     ],
   });
 
   const m = c.makingTheMost;
   out.push({
     id: 'most',
-    title: 'Making the most of it',
+    title: 'Got your fill?',
     rows: [
       ['Most movies in one week', m.mostInOneWeek ? String(m.mostInOneWeek.count) : '0'],
       ['Longest streak (weeks)', String(m.longestStreakWeeks)],
@@ -47,7 +49,7 @@ export function cardContents(recap) {
   const t = c.theaters;
   out.push({
     id: 'theaters',
-    title: t.oneTheater ? '#1 Fan' : 'Your theaters',
+    title: 'Hot Spots',
     rows: t.oneTheater
       ? [[t.home?.name ?? '', `${t.home?.visits ?? 0} visits`]]
       : [
@@ -55,7 +57,7 @@ export function cardContents(recap) {
           ...(t.farthest ? [['Farthest from home', `${t.farthest.name}, ${t.farthest.miles} mi`]] : []),
           ...(t.map?.fartherCount ? [['Off the map', `+${t.map.fartherCount} farther away`]] : []),
         ],
-    note: t.oneTheater ? '' : 'Map goes here (needs design).',
+    note: t.oneTheater ? '#1 Fan graphic goes here (needs design).' : 'Map goes here (needs design).',
   });
 
   const f = c.faves;
@@ -64,12 +66,12 @@ export function cardContents(recap) {
   for (const [label, list] of [['Directors', f.directors], ['Actors', f.actors], ['Brands', f.brands]]) {
     if (list.length) faveRows.push([label, list.map((x) => x.name).join(', ')]);
   }
-  out.push({ id: 'faves', title: 'Your faves', rows: faveRows.length ? faveRows : [['', 'Nothing hit 3 films yet']] });
+  out.push({ id: 'faves', title: 'Flavacol Profile', rows: faveRows.length ? faveRows : [['', 'Nothing hit 3 films yet']] });
 
   const g = c.genres;
   out.push({
     id: 'genres',
-    title: 'Your genres',
+    title: 'Your Taste',
     rows: g.breakdown.map((b) => [b.genre, pct(b.pct)]),
     note: g.top ? `${g.top.line} ${pct(g.top.pct)} of your movies were ${g.top.genre}.` : '',
   });
@@ -77,7 +79,7 @@ export function cardContents(recap) {
   if (c.special.show) {
     out.push({
       id: 'special',
-      title: 'Special showings',
+      title: 'Did you get your free refill?',
       rows: [
         ...c.special.byType.map((x) => [x.type, String(x.count)]),
         ...c.special.list.slice(0, 8).map((x) => [x.title, `${x.type} · ${shortDate(x.date)}`]),
@@ -88,7 +90,8 @@ export function cardContents(recap) {
   const y = c.yourType;
   out.push({
     id: 'type',
-    title: 'Your type',
+    // The owner's title is "[Name]'s 2026 Popped". DRAFT: the no-name version.
+    title: recap.name ? `${recap.name}'s ${recap.year} Popped` : `Your ${recap.year} Popped`,
     rows: [
       [y.type.name, ''],
       ['Avg Tomatometer', y.scores.tomatometer != null ? `${y.scores.tomatometer}%` : '—'],
@@ -133,17 +136,36 @@ export function drawCard(card, { siteAddress = '' } = {}) {
   for (const l of wrap(ctx, card.title, W - 160)) { ctx.fillText(l, 80, y); y += 104; }
   y += 40;
 
-  if (card.heat) {
-    const weeks = card.heat.weeks;
-    const size = Math.floor((W - 160) / weeks.length);
-    const max = card.heat.maxPerDay || 1;
-    weeks.forEach((wk, i) => wk.forEach((d, j) => {
-      if (d.count == null) return;
-      const a = d.count ? 0.25 + 0.75 * (d.count / max) : 0.08;
-      ctx.fillStyle = `rgba(255, 214, 10, ${a})`;
-      ctx.fillRect(80 + i * size, y + j * size, size - 2, size - 2);
-    }));
-    y += 7 * size + 60;
+  if (card.months) {
+    // 2×6 month grid; each month's square grows with its movie count.
+    const cell = Math.floor((W - 160) / 6);
+    ctx.textAlign = 'center';
+    card.months.forEach((m, i) => {
+      const cx = 80 + (i % 6) * cell + cell / 2;
+      const cy = y + Math.floor(i / 6) * (cell + 40) + cell / 2;
+      const side = m.count ? (0.3 + 0.7 * m.size) * (cell - 16) : 6;
+      ctx.fillStyle = '#ffd60a';
+      ctx.fillRect(cx - side / 2, cy - side / 2, side, side);
+      ctx.fillStyle = '#bbbbbb';
+      ctx.font = '28px system-ui, sans-serif';
+      ctx.fillText(m.month.slice(0, 3), cx, cy + cell / 2 + 4);
+    });
+    ctx.textAlign = 'left';
+    y += 2 * (cell + 40) + 20;
+  }
+  if (card.weekdays) {
+    // One square per weekday, shaded by average movies that day.
+    const cell = Math.floor((W - 160) / 7);
+    card.weekdays.forEach((d, i) => {
+      const x = 80 + i * cell;
+      ctx.fillStyle = `rgba(255, 214, 10, ${0.08 + 0.92 * d.shade})`;
+      ctx.fillRect(x + 4, y, cell - 8, cell - 8);
+      ctx.fillStyle = '#bbbbbb';
+      ctx.font = '28px system-ui, sans-serif';
+      ctx.fillText(d.day.slice(0, 3), x + cell / 2, y + cell + 4);
+    });
+    ctx.textAlign = 'left';
+    y += cell + 60;
   }
 
   for (const [label, value] of card.rows) {

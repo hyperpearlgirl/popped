@@ -36,7 +36,7 @@ const state = {
   rows: [],          // raw ticket rows from uploads
   edits: {},         // per viewing: exclude, notAccurate, withCompany, specialType, skipDetails, searchTitle
   manualFilms: {},   // per viewing: film record the user typed in
-  settings: { period: 'calendar', aList: false, aListTouched: false },
+  settings: { period: 'calendar', name: '', aList: false, aListTouched: false },
   readLog: [],       // what OCR/PDF read, for checking the parser
 };
 let data = null;     // films, screen unseen, theaters, brands
@@ -162,6 +162,7 @@ function renderReview() {
   $('#review-summary').textContent = `${movies} ${movies === 1 ? 'movie' : 'movies'} in ${periodLabel(period.mode)}.`;
   $('#low-count').hidden = movies >= MIN_MOVIES_FOR_BEST_RESULTS;
   $('#alist').checked = state.settings.aList;
+  if (document.activeElement !== $('#name')) $('#name').value = state.settings.name ?? '';
   for (const mode of PERIOD_MODES) {
     document.querySelector(`input[name=period][value=${mode}]`).checked = period.mode === mode;
     $(`#period-${mode}-label`).textContent = periodLabel(mode);
@@ -360,25 +361,30 @@ async function generate() {
 function cardPreview(card) {
   return h('section', { class: 'card' },
     h('h2', {}, card.title),
-    card.heat ? heatGrid(card.heat) : null,
+    card.months ? monthGrid(card.months) : null,
+    card.weekdays ? weekdayGrid(card.weekdays) : null,
     h('dl', {}, card.rows.flatMap(([k, val]) => [h('dt', {}, k), h('dd', {}, val)])),
     card.note ? h('p', { class: 'note' }, card.note) : null,
     h('button', { onclick: () => shareCards([card]) }, 'Save image'),
   );
 }
 
-function heatGrid(heat) {
-  const max = heat.maxPerDay || 1;
-  const grid = h('div', { class: 'heat', style: `grid-template-columns: repeat(${heat.weeks.length}, 1fr)` });
-  for (let day = 0; day < 7; day++) {
-    for (const wk of heat.weeks) {
-      const d = wk[day];
-      const level = d.count == null ? 'out' : d.count === 0 ? '0' : String(Math.min(4, Math.ceil((d.count / max) * 4)));
-      grid.append(h('span', { class: `cell l${level}`, title: d.count != null ? `${d.date}: ${d.count}` : '' }));
-    }
-  }
-  grid.style.gridAutoFlow = 'row';
-  return grid;
+// 2×6 grid; each month's square grows with its movie count.
+function monthGrid(months) {
+  return h('div', { class: 'month-grid' }, months.map((m) =>
+    h('div', { class: 'mg-cell', title: `${m.month} ${m.year}: ${m.count}` },
+      h('span', { class: 'mg-box', style: `width:${m.count ? 25 + 55 * m.size : 5}%` }),
+      h('span', { class: 'mg-label' }, m.month.slice(0, 3)),
+    )));
+}
+
+// One square per weekday, shaded by average movies that day.
+function weekdayGrid(days) {
+  return h('div', { class: 'day-grid' }, days.map((d) =>
+    h('div', { class: 'dg-cell', title: `${d.day}: ${d.count} movies, ${d.average.toFixed(2)} on average` },
+      h('span', { class: 'dg-box', style: `opacity:${0.12 + 0.88 * d.shade}` }),
+      h('span', { class: 'mg-label' }, d.day.slice(0, 3)),
+    )));
 }
 
 async function shareCards(cards) {
@@ -411,6 +417,7 @@ async function init() {
   const pick = $('#files');
   pick.addEventListener('change', () => handleFiles([...pick.files]).finally(() => { pick.value = ''; }));
   $('#more-files').addEventListener('change', (ev) => handleFiles([...ev.target.files]).finally(() => { ev.target.value = ''; }));
+  $('#name').addEventListener('input', async (ev) => { state.settings.name = ev.target.value; await persist(); });
   $('#alist').addEventListener('change', async (ev) => { state.settings.aList = ev.target.checked; state.settings.aListTouched = true; await persist(); });
   for (const input of document.querySelectorAll('input[name=period]')) {
     input.addEventListener('change', async (ev) => { state.settings.period = ev.target.value; await persist(); renderReview(); });

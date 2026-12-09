@@ -199,7 +199,7 @@ test('cards: overview, weeks, faves, special', () => {
   assert.equal(c.faves.mostWatched[0].times, 4);
   assert.equal(c.special.byType[0].type, 'Early Access');
   assert.equal(c.theaters.oneTheater, true);
-  assert.equal(c.heatMap.busiestMonth.month, 'June');
+  assert.equal(c.monthsAndDays.busiestMonth.month, 'June');
   assert.equal(r.lowCount, true);
   // Werwulf early access counts toward First in Line (1 of 3 films)
   const fil = c.yourType.allTypes.find((t) => t.name === 'First in Line');
@@ -247,4 +247,36 @@ test('Giftcard type counts Werwulf even outside a December-November recap', () =
   assert.ok(giftcard.qualifies);
   assert.match(giftcard.text, /Nosferatu blanket/);
   assert.equal(r.cards.overview.totalMovies, 3);
+});
+
+test('Kernels of Truth: 12 months in period order, weekday averages, name on the last card', async () => {
+  const rows = [
+    ['Elsinore', '2026-01-02'], // Friday
+    ['Elsinore', '2026-01-09'], // Friday
+    ['Elsinore', '2026-03-03'], // Tuesday
+    ['Elsinore', '2025-12-05'], // Friday, only in the Dec–Nov period
+  ];
+  const cal = recapFrom(rows, { settings: { name: '  Ana ' } });
+  const md = cal.cards.monthsAndDays;
+  assert.equal(md.months.length, 12);
+  assert.equal(md.months[0].month, 'January');
+  assert.equal(md.months[0].count, 2);
+  assert.equal(md.months[0].size, 1);
+  assert.equal(md.months[2].size, 0.5);
+  assert.equal(md.weekdays[0].day, 'Friday');
+  assert.equal(md.weekdays[0].count, 2);
+  assert.equal(md.weekdays[0].shade, 1);
+  assert.equal(md.weekdays.find((d) => d.day === 'Tuesday').count, 1);
+  assert.equal(md.favoriteDay.day, 'Friday');
+  assert.equal(cal.name, 'Ana');
+
+  const dn = recapFrom(rows, { settings: { period: 'decToNov' } }).cards.monthsAndDays;
+  assert.deepEqual(dn.months.map((m) => m.month.slice(0, 3)), ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
+  assert.equal(dn.months[0].year, 2025);
+
+  const { cardContents } = await import('../web/lib/cards.js');
+  const titles = (r) => cardContents(r).map((c) => c.title);
+  assert.equal(titles(cal).at(-1), "Ana's 2026 Popped");
+  assert.equal(titles(recapFrom(rows)).at(-1), 'Your 2026 Popped');
+  assert.deepEqual(titles(cal).slice(0, 6), ['Your 2026 Popped! 🍿', 'Kernels of Truth', 'Got your fill?', 'Hot Spots', 'Flavacol Profile', 'Your Taste']);
 });

@@ -63,9 +63,12 @@ input[type=text], input[type=number], input[type=date], select {
 .card dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
 .card dt { color: var(--muted); }
 .card dd { margin: 0; font-weight: 600; text-align: right; }
-.heat { display: grid; gap: 1px; margin: 8px 0 12px; }
-.heat .cell { aspect-ratio: 1; border-radius: 1px; background: var(--line); }
-.heat .lout { background: transparent; }
-.heat .l1 { background: #f5dc8a; } .heat .l2 { background: #f0c94a; } .heat .l3 { background: #e8b400; } .heat .l4 { background: #b58900; }
+.month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 8px 0 12px; }
+.day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 8px 0 12px; }
+.mg-cell, .dg-cell { min-width: 0; display: grid; justify-items: center; align-content: end; gap: 2px; }
+.mg-cell { aspect-ratio: 1 / 1.25; }
+.mg-box { aspect-ratio: 1; background: #e8b400; border-radius: 3px; }
+.dg-box { width: 100%; aspect-ratio: 1; background: #e8b400; border-radius: 3px; }
+.mg-label { font-size: 12px; color: var(--muted, #777); }
 footer { margin-top: 48px; padding-bottom: 32px; }
 footer p { margin: 4px 0; }

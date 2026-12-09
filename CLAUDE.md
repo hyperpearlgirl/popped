@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 25 tests passed as of Dec 8, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 26 tests passed as of Dec 8, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -108,7 +108,9 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## Decisions already made (all in SPEC.md)
 
-**Cards** (8, in order): Your 2026 Popped!, Heat map (real calendar grid), Making the most of it, Your theaters, Your faves, Your genres, Special showings, Your type.
+**Cards** (8, in order, titles are the owner's copy): Your 2026 Popped! 🍿, Kernels of Truth (2×6 month grid sized by movies, plus a weekday grid shaded by average movies per weekday), Got your fill?, Hot Spots, Flavacol Profile, Your Taste, Did you get your free refill?, [Name]'s 2026 Popped (name from an optional review-screen field; "Your 2026 Popped" without one is draft copy).
+
+**Design:** popcorn, kernels, and buckets as the motif. Fonts the owner likes: Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans (all OFL Google Fonts, fine to store in the repo; all have ¿ × ·; none has emoji or Japanese). Sarona (Creative Market) was considered; its Web license bans the font file in public source code, and it lacks ¿.
 
 **"Seen with company"** appears only on card 1 and in the It's Better with Friends text.
 
