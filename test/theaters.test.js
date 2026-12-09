@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { cleanTheaterName, theatersFromList, mergeTheaters } from '../scripts/lib/theaters.mjs';
+
+test('theater names lose the directions after a comma', () => {
+  assert.equal(cleanTheaterName('AMC Burbank 16, On First Between Magnolia and Orange Grove'), 'AMC Burbank 16');
+  assert.equal(cleanTheaterName('AMC Kips Bay 15'), 'AMC Kips Bay 15');
+});
+
+test('theater sources merge: AMC list first, OpenStreetMap fills gaps, hand edits win', () => {
+  const list = theatersFromList(
+    'theater_name,city,state,latitude,longitude\n' +
+    '"AMC Burbank 16, On First Between Magnolia and Orange Grove",Burbank,CA,34.181696,-118.311654\n' +
+    'AMC Kips Bay 15,New York,NY,40.742973,-73.977009\n',
+  );
+  const osm = [
+    { name: 'AMC DINE-IN Burbank 16', lat: 34.1818, lon: -118.3117, source: 'osm' }, // same theater, other name
+    { name: 'AMC Brand New 10', lat: 36.1, lon: -115.1, source: 'osm' },             // not in the list
+  ];
+  const manual = [
+    { name: 'AMC Kips Bay 15', aliases: ['Kips Bay 15'], closed: '2026' },
+    { name: 'AMC Hand Added 4', lat: 40, lon: -74 },
+  ];
+  const { theaters, osmAdded } = mergeTheaters({ list, osm, manual });
+  assert.equal(osmAdded, 1);
+  assert.deepEqual(theaters.map((t) => t.name), ['AMC Brand New 10', 'AMC Burbank 16', 'AMC Hand Added 4', 'AMC Kips Bay 15']);
+  const kips = theaters.find((t) => t.name === 'AMC Kips Bay 15');
+  assert.equal(kips.lat, 40.74297);
+  assert.equal(kips.closed, '2026');
+  assert.deepEqual(kips.aliases, ['Kips Bay 15']);
+  assert.equal(theaters.find((t) => t.name === 'AMC Burbank 16').source, 'amc-list');
+});

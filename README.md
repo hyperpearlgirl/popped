@@ -28,7 +28,7 @@ Everything happens in your browser. Your tickets never leave your device.
    - `OMDB_API_KEY`: from omdbapi.com/apikey.aspx (free tier is enough).
 4. **Get a second TMDB key for the browser** (for re-releases and older films) and put it in `web/lib/config.js` → `TMDB_BROWSER_KEY`. Anyone can see this one, so don't reuse the secret key.
 5. **Run the first data build:** Actions → Build film data → Run workflow. It takes a while the first time; after that it runs every Thursday.
-6. **Theater locations:** Actions → Build theater locations → Run workflow, then merge the pull request it opens.
+6. **Theater locations:** already built from AMC's theater list. To add newer theaters from OpenStreetMap, go to Actions → Build theater locations → Run workflow, then merge the pull request it opens.
 7. **Missing-movie reports:** follow [apps-script/README.md](apps-script/README.md).
 8. **Screen Unseen updates:** Issues → New issue → **Screen Unseen update**, paste the newest megathread post. A pull request with the new entries opens automatically.
 
@@ -42,5 +42,5 @@ The code is free for noncommercial use under the PolyForm Noncommercial License 
 
 - Not affiliated with AMC Theatres.
 - This product uses the TMDB API but is not endorsed or certified by TMDB.
-- Theater locations © OpenStreetMap contributors.
+- Theater list from AMC via [stiles/locations](https://github.com/stiles/locations) (MIT License; see `data/amc-theaters-list-LICENSE.txt`). Some locations © OpenStreetMap contributors.
 - Screen Unseen list compiled by u/AKnightOfTheNew on r/AMCsAList.

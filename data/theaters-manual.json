@@ -1,9 +1,9 @@
 {
-  "_note": "Theaters added or fixed by hand. These win over OpenStreetMap. Coordinates must be checked before relying on them for the map.",
+  "_note": "Theaters added or fixed by hand. These win over the AMC list and OpenStreetMap. Give lat and lon only to fix or add coordinates; leave them out to keep the list's.",
   "theaters": [
-    { "name": "AMC Burbank 16", "lat": 34.1815, "lon": -118.3124, "aliases": ["Burbank 16"], "needsCheck": false },
-    { "name": "AMC Burbank Town Center 6", "lat": null, "lon": null, "aliases": ["Burbank Town Center 6"], "needsCheck": true },
-    { "name": "AMC Burbank Town Center 8", "lat": null, "lon": null, "aliases": ["Burbank Town Center 8"], "needsCheck": true },
-    { "name": "AMC Kips Bay 15", "lat": null, "lon": null, "aliases": ["Kips Bay 15", "AMC Kips Bay"], "closed": "2026", "needsCheck": true }
+    { "name": "AMC Burbank 16", "aliases": ["Burbank 16"] },
+    { "name": "AMC Burbank Town Center 6", "aliases": ["Burbank Town Center 6"] },
+    { "name": "AMC Burbank Town Center 8", "aliases": ["Burbank Town Center 8"] },
+    { "name": "AMC Kips Bay 15", "aliases": ["Kips Bay 15", "AMC Kips Bay"], "closed": "2026" }
   ]
 }
