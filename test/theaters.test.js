@@ -17,6 +17,7 @@ test('theater sources merge: AMC list first, OpenStreetMap fills gaps, hand edit
   const osm = [
     { name: 'AMC DINE-IN Burbank 16', lat: 34.1818, lon: -118.3117, source: 'osm' }, // same theater, other name
     { name: 'AMC Brand New 10', lat: 36.1, lon: -115.1, source: 'osm' },             // not in the list
+    { name: 'AMC Burbank 30', lat: 34.1880, lon: -118.3117, source: 'osm' },         // old name, 0.45 mi away
   ];
   const manual = [
     { name: 'AMC Kips Bay 15', aliases: ['Kips Bay 15'], closed: '2026' },
@@ -30,4 +31,14 @@ test('theater sources merge: AMC list first, OpenStreetMap fills gaps, hand edit
   assert.equal(kips.closed, '2026');
   assert.deepEqual(kips.aliases, ['Kips Bay 15']);
   assert.equal(theaters.find((t) => t.name === 'AMC Burbank 16').source, 'amc-list');
+});
+
+test('OpenStreetMap entries without a real theater name are skipped', async () => {
+  const { theatersFromOsm } = await import('../scripts/lib/theaters.mjs');
+  const got = theatersFromOsm({ elements: [
+    { tags: { name: 'AMC Classic' }, lat: 41, lon: -91 },
+    { tags: { name: 'AMC Dine-In' }, lat: 33, lon: -84 },
+    { tags: { name: 'AMC CLASSIC Bismarck 8' }, lat: 46.8, lon: -100.8 },
+  ] });
+  assert.deepEqual(got.map((t) => t.name), ['AMC CLASSIC Bismarck 8']);
 });
