@@ -200,6 +200,7 @@ Rules:
 - **First in Line** is per film: films with at least one viewing that was early or on opening weekend, divided by all distinct films seen. Repeat viewings don't add to either number.
 - **Accessibility Rocks!:** viewings whose ticket title includes a Sensory Friendly or Open Caption tag (recorded during title cleaning). Each viewing counts.
 - **I Want That Giftcard:** based on the fall 2026 AMC & Focus Features Passport promo (3 films = $50, 4 films = $100 in Focus Features Shop rewards).
+  - **Uses all of the user's tickets,** not just the recap period, so Werwulf (Dec 25) counts for people who picked December through November. (Decided Dec 8, 2026.)
   - **Screen Unseen viewings don't count** toward this type (e.g., Sense and Sensibility was Screen Unseen #98 on Oct 5, 2026, and AMC didn't count it for the Passport). Those viewings still count as the film everywhere else.
   - **Qualifies only if** the user saw The Uprising (Sept 11, 2026), Sense and Sensibility (Oct 16, 2026; not the 1995 film), and Elsinore (Nov 20, 2026). Matched by TMDB ID. Anyone missing one of those three doesn't qualify.
   - **Score** = Passport films seen ÷ 3 (1 for three films, 1.33 with Werwulf).
@@ -362,8 +363,7 @@ Work that doesn't depend on card designs comes first.
 2. **Types that can't score much above 1.** The pick goes to the biggest ratio over the threshold. The Way Nolan Intended, No Plebians, Burbank Holy Trinity, and Thanks for the memories start at 1 and only grow with repeat visits; I Want That Giftcard scores 1 or 1.33. Users who qualify for these will almost always get a different type instead. Options: let these win whenever they qualify (in table order), or raise their scores. **(default: no change)**
 3. **Accessibility Rocks! threshold.** **(default: 3+ viewings)**
 4. **Spelling:** "Plebians" or "Plebeians" (the dictionary spelling)? **(default: as written)**
-5. **Werwulf in the December–November period.** Werwulf opens Dec 25, after that period ends, so those users always get a $50 text, even if they saw Werwulf. Options: check Werwulf against all tickets for the Giftcard type only, or keep it as is. **(default: as is)**
-6. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
+5. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
 
 ### Decided
 

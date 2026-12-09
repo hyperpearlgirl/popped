@@ -161,9 +161,10 @@ export const TYPES = [
   },
   {
     name: 'I Want That Giftcard',
-    compute({ entries, today }) {
+    compute({ entries, allEntries, today }) {
+      // Uses every ticket, not just the recap period (see recap.js).
       // Screen Unseen viewings didn't count toward the Passport.
-      const films = filmsSeen(entries.filter((e) => !e.unseen));
+      const films = filmsSeen((allEntries ?? entries).filter((e) => !e.unseen));
       if (!PASSPORT.required.every((cfg) => passportFilm(films, cfg))) return { score: 0 };
       const sawBonus = !!passportFilm(films, PASSPORT.bonus);
       if (sawBonus) {
