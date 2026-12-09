@@ -99,19 +99,23 @@ Order: 1 → 8. Every card can be saved or shared as an image (Web Share API on 
 
 Within a card, a section with nothing to show is hidden. A whole card is shown unless its rule says otherwise.
 
+### Cover (intro, before card 1)
+
+- The owner's own design, shown as is: "Your 2026 Popped" with the popcorn bucket character. Not personalized. Changes only for a new recap year.
+
 ### 1. Your 2026 Popped! 🍿
 
 - Total movies
 - Total hours watched (TMDB runtimes, rounded to whole hours)
 - Number of different theaters
-- Percent of movies seen with company
+- ("Seen with company" was dropped from this card on Dec 9, 2026.)
 
 ### 2. Kernels of Truth
 
 - Busiest month, with its movie count ("October (9 movies)")
 - **Month grid:** 2×6, one square per month of the recap period in order. A month's square is bigger the more movies were seen that month.
 - Favorite day of the week, with its movie count ("Fridays (14)")
-- **Day-of-week grid:** one square per weekday, Friday first (A-List week order), shaded by the average movies on that weekday (movies ÷ how many of that weekday fell in the period, up to today).
+- **Day-of-week grid:** one square per weekday, Monday first (the owner's design), each a popcorn bucket that looks fuller on busier days, shaded by the average movies on that weekday (movies ÷ how many of that weekday fell in the period, up to today).
 
 ### 3. Got your fill?
 
@@ -150,9 +154,9 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - Count of special screenings by type, including Screen Unseen and Scream Unseen
 - List of those screenings
 
-### 8. [Name]'s 2026 Popped
+### 8. [Name]'s Profile
 
-- The name comes from an optional field on the review screen. Without a name, the title is "Your 2026 Popped" (draft).
+- The name comes from an optional field on the review screen. Without a name, the title is "Your Profile" (draft).
 - Moviegoer type name and text (see below)
 - Average Tomatometer and audience score, per film. Films without scores are left out of the averages.
 - **Badges** (every one earned is shown; labels are the owner's wording):
@@ -366,6 +370,9 @@ Work that doesn't depend on card designs comes first.
 ## Still open
 
 - **Design motif:** popcorn, popcorn kernels, and popcorn buckets.
+- **Design direction (Dec 9, 2026):** the owner's cover design as is; for the cards, Design B's gradient look plus the owner's Canva graphics (popcorn bucket character, popcorn photos, kernel, bucket, icons, rosette, salt shaker); the map in Design A's style but in the new colors. Her palette: pink #FD9DC3, lavender #8E8DF3, royal blue #2438C8, cerulean #026BB4, mint #8EE0BE, cream #FFF3DB, navy #1B1240, red-orange #E8472B, orange #FFB86B. Headings in Fraunces, labels in IBM Plex Mono.
+- **Site address:** not chosen. The owner may buy popped.fyi; don't show it yet.
+- **Badges:** placement on the last card not decided.
 - **Fonts the owner likes:** Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans. All five are free Google Fonts under the SIL Open Font License, so they can be stored in the repo and used for any text, including text that changes. All have the characters the cards need (¿, ×, ·, accented letters). None has emoji or Japanese, so those need a backup font.
 - **Card designs** (the owner is making them). When sending: give the size (1080×1920 for Stories), use sample text for changing parts ("47 MOVIES," "[TOP THEATER]"), include a long-title example, list fonts and hex codes, and send background images separately.
 - Confirm the simple styled map look once designs exist.
@@ -387,5 +394,5 @@ Work that doesn't depend on card designs comes first.
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
 - **Fallback type:** "Ya Basic," with fixed text (see Moviegoer types). It no longer uses the top-genre line.
 - **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebeians thanks, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
-- **Seen with company** appears only on card 1 (and in the "It's Better with Friends" type text). Removed from Special Showings.
+- **Seen with company** now appears only in the "It's Better with Friends" type text (dropped from card 1 on Dec 9, 2026). It still matters for that type, so the review screen keeps its checkbox.
 - **Genres** have their own card (6), after Faves. Removed from card 2 and the Faves card.

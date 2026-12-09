@@ -108,11 +108,15 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## Decisions already made (all in SPEC.md)
 
-**Cards** (8, in order, titles are the owner's copy): Your 2026 Popped! 🍿, Kernels of Truth (2×6 month grid sized by movies, plus a weekday grid shaded by average movies per weekday), Got your fill?, Hot Spots, Flavacol Profile, Your Taste, Did you get your free refill?, [Name]'s 2026 Popped (name from an optional review-screen field; "Your 2026 Popped" without one is draft copy).
+**Cover:** the owner's own static design comes first (not personalized).
+
+**Cards** (8, in order, titles are the owner's copy): Your 2026 Popped! 🍿 (movies, hours, theaters; "seen with company" dropped Dec 9), Kernels of Truth (2×6 month grid sized by movies, plus a Monday-first weekday grid of buckets, fuller on busier days), Got your fill?, Hot Spots, Flavacol Profile, Your Taste, Did you get your free refill?, [Name]'s Profile (name from an optional review-screen field; "Your Profile" without one is draft copy).
 
 **Design:** popcorn, kernels, and buckets as the motif. Fonts the owner likes: Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans (all OFL Google Fonts, fine to store in the repo; all have ¿ × ·; none has emoji or Japanese). Sarona (Creative Market) was considered; its Web license bans the font file in public source code, and it lacks ¿.
 
-**"Seen with company"** appears only on card 1 and in the It's Better with Friends text.
+**"Seen with company"** appears only in the It's Better with Friends text now; the review-screen checkbox stays for that type.
+
+**Design direction (Dec 9):** Design B's gradients + the owner's Canva graphics + Design A's map style in her colors; her cover as is. Site address undecided (maybe popped.fyi; don't show yet). Badge placement undecided.
 
 **Type order**, which also breaks ties:
 1. A-List Legend

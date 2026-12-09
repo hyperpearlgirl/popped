@@ -56,8 +56,8 @@ export function overview(entries) {
 }
 
 // ---- Card 2: Kernels of Truth ----
-// Weekdays in A-List week order, Friday first.
-const WEEK_ORDER = [5, 6, 0, 1, 2, 3, 4];
+// Weekdays for the Kernels of Truth grid, Monday first (the owner's design).
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 // months: the 12 months of the recap period in order, each with its movie count and its size
 // relative to the busiest month (0–1), for the 2×6 month grid.

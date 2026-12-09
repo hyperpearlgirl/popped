@@ -19,7 +19,6 @@ export function cardContents(recap) {
       ['Movies', String(c.overview.totalMovies)],
       ['Hours watched', String(c.overview.totalHours)],
       ['Theaters', String(c.overview.theaterCount)],
-      ['Seen with company', pct(c.overview.withCompanyPct)],
     ],
   });
 
@@ -90,8 +89,8 @@ export function cardContents(recap) {
   const y = c.yourType;
   out.push({
     id: 'type',
-    // The owner's title is "[Name]'s 2026 Popped". DRAFT: the no-name version.
-    title: recap.name ? `${recap.name}'s ${recap.year} Popped` : `Your ${recap.year} Popped`,
+    // The owner's title is "[Name]'s Profile". DRAFT: the no-name version.
+    title: recap.name ? `${recap.name}'s Profile` : 'Your Profile',
     rows: [
       [y.type.name, ''],
       ['Avg Tomatometer', y.scores.tomatometer != null ? `${y.scores.tomatometer}%` : '—'],
