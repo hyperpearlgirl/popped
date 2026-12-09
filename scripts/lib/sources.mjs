@@ -17,14 +17,18 @@ function tmdbUrl(path, params, key) {
 
 // US theatrical and limited releases with a US release date in [from, to].
 // Asks one month at a time to stay under TMDB's 500-page limit.
-export async function discoverUsReleases(key, from, to, log = console.log) {
+// Returns the most popular US theatrical releases in each month from `from` to `to`.
+// `perMonth` caps how many per month (TMDB pages hold 20 each). Less popular films that
+// people do see are still found by the site's live TMDB lookup, just without scores.
+export async function discoverUsReleases(key, from, to, { perMonth = 80, log = console.log } = {}) {
   const ids = new Set();
   let monthStart = from;
   while (monthStart <= to) {
     const d = new Date(monthStart + 'T00:00:00Z');
     const monthEnd = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).toISOString().slice(0, 10);
     const end = monthEnd < to ? monthEnd : to;
-    for (let page = 1; page <= 500; page++) {
+    const maxPages = Math.ceil(perMonth / 20);
+    for (let page = 1; page <= maxPages; page++) {
       const data = await fetchJson(tmdbUrl('/discover/movie', {
         region: 'US',
         with_release_type: '2|3',
@@ -34,7 +38,8 @@ export async function discoverUsReleases(key, from, to, log = console.log) {
         sort_by: 'popularity.desc',
         page,
       }, key));
-      for (const m of data.results ?? []) ids.add(m.id);
+      const before = (page - 1) * 20;
+      for (const [i, m] of (data.results ?? []).entries()) if (before + i < perMonth) ids.add(m.id);
       if (page >= (data.total_pages ?? 1)) break;
     }
     log(`  ${monthStart.slice(0, 7)}: ${ids.size} films so far`);

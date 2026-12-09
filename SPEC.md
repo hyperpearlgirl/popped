@@ -271,7 +271,7 @@ A hand-edited override file fixes films where the data is missing or wrong.
 
 Builds one data file in the repo that browsers download. API keys used here are stored as GitHub secrets, never in public code. (The one exception is the browser's TMDB key, below.) Results are cached in the repo, so each run only fetches new or changed films (keeps OMDb within its free daily limit).
 
-For each US theatrical release from September 1 of the year before the recap year through December 31 of the recap year:
+For the 80 most popular US theatrical releases in each month (TMDB popularity), from September 1 of the year before the recap year through December 31 of the recap year, plus every film on the Screen Unseen list and in the manual additions file. Less popular films are found by the live lookup instead. The number per month is a setting in `scripts/build-data.mjs`. The slow steps (OMDb, Rotten Tomatoes) stop after 3 hours so the run can save; the next run continues.
 
 - **TMDB:** title, US release date, runtime, genres (backup), top 10 cast, directors, production companies, poster, original language, US rating (certification), and whether it has the "based on novel or book" keyword
 - **Wikidata:** US distributors
