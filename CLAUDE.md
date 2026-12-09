@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 33 tests passed as of Dec 8, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 35 tests passed as of Dec 9, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -56,7 +56,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 - Megathread parser
 - The full flow in a headless browser, from upload through review to recap, with no errors
 
-**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls, so most films have no Tomatometer yet; options are reading the Tomatometer from the Rotten Tomatoes pages instead, or letting OMDb fill ~100 per run (owner to decide).
+**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls. Decided Dec 9: the Tomatometer now comes from the Rotten Tomatoes pages the build already visits (OMDb is only a backup). Untested against the live site from my workspace; check the next build's "Rotten Tomatoes: N of M found" line and how many films have `tomatometer`.
 
 **Card designs:** two drafts on the Design canvas https://claude.ai/artifact/LTvWPMGRyyL4H4KHyPTwX9 (now public). Page "Design A": cream/butter/teal with drawn popcorn. Page "Design B (gradients)": Wrapped-style gradients (purple, pink, teal, blue; not yellow-led) with picture slots for the owner's Canva popcorn images. The owner said the main color should not be yellow and she'll make popcorn images in Canva.
 
@@ -93,7 +93,7 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Suggested next tasks, in order
 
 1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
-2. Settle the Tomatometer source (OMDb's limit hit at 100 calls).
+2. Confirm the Rotten Tomatoes Tomatometer step worked on the next data build.
 3. Build the theater map.
 4. Swap in the owner's designs in `cards.js`, keeping `cardContents()` as the content list.
 
@@ -149,6 +149,8 @@ The review screen has a "What was read from each file" section that shows the ra
 **Film data build** covers the 80 most popular US releases per month (`FILMS_PER_MONTH` in `scripts/build-data.mjs`), plus Screen Unseen and manual films. Other films come from live lookups. Slow steps stop after 3 hours so the run still saves.
 
 **Live TMDB lookups** are on, using a TMDB key that's visible in the site code.
+
+**Future tickets** (dated after today) are marked upcoming and left out of every stat; they count once their date passes (confirmed Dec 9).
 
 **Recap period:** users pick January–December (default) or December of the year before through November. Set by `settings.period` (`'calendar'` or `'decToNov'`), handled in `recapPeriod()` in `dates.js`.
 

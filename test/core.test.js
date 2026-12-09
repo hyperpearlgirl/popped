@@ -311,3 +311,13 @@ test('Kernels of Truth: 12 months in period order, weekday averages, name on the
   assert.equal(titles(recapFrom(rows)).at(-1), 'Your Profile');
   assert.deepEqual(titles(cal).slice(0, 6), ['Your 2026 Popped! 🍿', 'Kernels of Truth', 'Got your fill?', 'Hot Spots', 'Flavacol Profile', 'Your Taste']);
 });
+
+test('tickets dated after today are upcoming and left out of the recap', async () => {
+  const { mergeTickets } = await import('../web/lib/tickets.js');
+  const v = mergeTickets([
+    { rawTitle: 'Past Film', date: '2026-12-08', time: '7:00 PM', theater: 'AMC Burbank 16', source: 'a' },
+    { rawTitle: 'Future Film', date: '2026-12-16', time: '7:00 PM', theater: 'AMC Burbank 16', source: 'a' },
+  ], '2026-12-09');
+  assert.equal(v.find((x) => x.date === '2026-12-16').upcoming, true);
+  assert.equal(v.find((x) => x.date === '2026-12-08').upcoming, false);
+});

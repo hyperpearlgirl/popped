@@ -285,8 +285,8 @@ For the 80 most popular US theatrical releases in each month (TMDB popularity), 
 
 - **TMDB:** title, US release date, runtime, genres (backup), top 10 cast, directors, production companies, poster, original language, US rating (certification), and whether it has the "based on novel or book" keyword
 - **Wikidata:** US distributors
-- **OMDb:** Tomatometer
-- **Rotten Tomatoes (scraped):** audience score and genres. If scraping breaks, show the Tomatometer only and use TMDB genres until fixed.
+- **Rotten Tomatoes (scraped):** Tomatometer, audience score, and genres (Dec 9: the Tomatometer moved here from OMDb).
+- **OMDb:** backup Tomatometer when Rotten Tomatoes has none. If scraping breaks, use OMDb's Tomatometer and TMDB genres until fixed.
 - Brand matches from the list above
 - Plus: manual additions file, brand override file
 

@@ -98,7 +98,7 @@ export async function omdbTomatometer(key, imdbId) {
 
 // ---------- Rotten Tomatoes (audience score + genres) ----------
 // Best effort. Rotten Tomatoes has no public API, and its pages change. If this stops
-// working, the build keeps going with the Tomatometer from OMDb and TMDB genres.
+// working, the build keeps going with OMDb's Tomatometer (if any) and TMDB genres.
 function rtSlug(title) {
   return normalizeTitle(title).replace(/ /g, '_');
 }
@@ -127,12 +127,21 @@ export function parseRtPage(html) {
     html.match(/"audienceScore"\s*:\s*\{[^}]*?"score"\s*:\s*"?(\d{1,3})"?/)?.[1] ??
     html.match(/audiencescore="(\d{1,3})"/i)?.[1] ??
     null;
+  // Tomatometer: the page's own rating block (named "Tomatometer"), then the scorecard data.
+  const rating = ld?.aggregateRating;
+  const critics =
+    (rating && /tomatometer/i.test(rating.name ?? '') && rating.ratingValue != null ? String(rating.ratingValue) : null) ??
+    html.match(/"criticsScore"\s*:\s*\{[^}]*?"score"\s*:\s*"?(\d{1,3})"?/)?.[1] ??
+    html.match(/tomatometerscore="(\d{1,3})"/i)?.[1] ??
+    null;
   const genres = ld?.genre ? [].concat(ld.genre) : [];
-  if (!ld && audience == null) return null;
+  if (!ld && audience == null && critics == null) return null;
+  const pct = (v) => (v != null && /^\d{1,3}$/.test(String(v)) && Number(v) <= 100 ? Number(v) : null);
   return {
     name: ld?.name ?? null,
     year: ld?.dateCreated ? Number(String(ld.dateCreated).slice(0, 4)) : null,
-    audienceScore: audience != null ? Number(audience) : null,
+    tomatometer: pct(critics),
+    audienceScore: pct(audience),
     genres: mapRtGenres(genres),
     rawGenres: genres,
   };

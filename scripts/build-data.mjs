@@ -2,7 +2,7 @@
 //
 // Needs these environment variables (stored as GitHub secrets):
 //   TMDB_API_KEY   required
-//   OMDB_API_KEY   optional; without it there are no Tomatometer scores
+//   OMDB_API_KEY   optional; a backup Tomatometer source (Rotten Tomatoes pages come first)
 //   RT_SCRAPE=0    optional; turns off Rotten Tomatoes scraping
 //
 // Results are cached in data/cache/films.json so each run only fetches what's new
@@ -108,7 +108,7 @@ async function main() {
     console.log(`OMDb: ${calls} calls.`);
   } else console.log('OMDb: no key, skipping.');
 
-  // 4. Rotten Tomatoes audience score and genres (best effort).
+  // 4. Rotten Tomatoes Tomatometer, audience score and genres (best effort).
   if (RT_ON) {
     let ok = 0;
     let tried = 0;
@@ -116,8 +116,10 @@ async function main() {
     for (const id of ids) {
       const c = cache[id];
       if (!c?.film?.releaseDate || c.film.releaseDate > today) continue;
+      // Pages saved before the build read the Tomatometer get one more visit.
+      const stale = c.rt && !('tomatometer' in c.rt);
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.rtAt) < 6 : c.rtAt;
-      if (fresh) continue;
+      if (fresh && !stale) continue;
       if (outOfTime()) { console.warn('Rotten Tomatoes: out of time, stopping early. The next run continues.'); break; }
       tried++;
       try {
@@ -143,7 +145,9 @@ async function main() {
     if (!c?.film) continue;
     const f = { ...c.film, distributors: c.distributors ?? [] };
     f.brands = applyBrandOverride(matchBrands(brandList, f.companies, f.distributors), brandOverrides[id]);
-    if (c.tomatometer != null) f.tomatometer = c.tomatometer;
+    // Tomatometer: Rotten Tomatoes' own page first, OMDb as a backup.
+    const tomatometer = c.rt?.tomatometer ?? c.tomatometer;
+    if (tomatometer != null) f.tomatometer = tomatometer;
     if (c.rt?.audienceScore != null) f.audienceScore = c.rt.audienceScore;
     if (c.rt?.genres?.length) { f.genres = c.rt.genres; f.genreSource = 'rt'; }
     Object.assign(f, manual[id] ?? {});
