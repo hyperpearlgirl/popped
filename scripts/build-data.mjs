@@ -26,6 +26,12 @@ const today = new Date().toISOString().slice(0, 10);
 const ageDays = (iso) => (iso ? (now - Date.parse(iso)) / DAY : Infinity);
 const daysSinceRelease = (rd) => (rd ? (now - Date.parse(rd + 'T00:00:00Z')) / DAY : Infinity);
 
+// The workflow stops at 240 minutes. Stop the slow steps (OMDb, Rotten Tomatoes) before then
+// so the files still get written and committed; the next run picks up where this one stopped.
+const STARTED = Date.now();
+const BUDGET_MS = Number(process.env.BUILD_BUDGET_MINUTES || 180) * 60 * 1000;
+const outOfTime = () => Date.now() - STARTED > BUDGET_MS;
+
 async function main() {
   if (!TMDB_KEY) throw new Error('TMDB_API_KEY is not set.');
   const from = `${RECAP_YEAR - 1}-09-01`;
@@ -86,6 +92,7 @@ async function main() {
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.omdbAt) < 6 : c.omdbAt;
       if (fresh) continue;
       if (calls >= OMDB_DAILY_BUDGET) break;
+      if (outOfTime()) { console.warn('OMDb: out of time, stopping early. The next run continues.'); break; }
       try {
         c.tomatometer = await omdbTomatometer(OMDB_KEY, c.film.imdbId);
         c.omdbAt = new Date().toISOString();
@@ -108,6 +115,7 @@ async function main() {
       if (!c?.film?.releaseDate || c.film.releaseDate > today) continue;
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.rtAt) < 6 : c.rtAt;
       if (fresh) continue;
+      if (outOfTime()) { console.warn('Rotten Tomatoes: out of time, stopping early. The next run continues.'); break; }
       tried++;
       try {
         const rt = await rottenTomatoes(c.film.title, Number(c.film.releaseDate.slice(0, 4)));

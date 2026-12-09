@@ -32,7 +32,12 @@ jobs:
           git add web/data data/cache
           git diff --cached --quiet && echo "No changes." && exit 0
           git commit -m "Weekly film data update"
-          git push
+          # main may have moved while the build ran; put this commit on top and retry.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
   deploy:
     needs: build
     uses: ./.github/workflows/pages.yml
