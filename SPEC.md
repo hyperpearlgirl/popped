@@ -379,9 +379,9 @@ Work that doesn't depend on card designs comes first.
 
 - **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
-- **Card 2:** includes a real heat-map graphic.
+- **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
 - **Fallback type:** "Ya Basic," with fixed text (see Moviegoer types). It no longer uses the top-genre line.
 - **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebians thanks, Burbank Holy Trinity, Thanks for the memories, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
 - **Seen with company** appears only on card 1 (and in the "It's Better with Friends" type text). Removed from Special Showings.
-- **Genres** have their own card (6), after Faves. Removed from the Heat Map card and the Faves card.
+- **Genres** have their own card (6), after Faves. Removed from card 2 and the Faves card.
