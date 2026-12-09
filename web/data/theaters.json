@@ -2,6 +2,12 @@
   "credit": "Theater list from AMC via github.com/stiles/locations (MIT License). © OpenStreetMap contributors",
   "theaters": [
     {
+      "name": "AMC 16 Galleria at Tyler",
+      "lat": 33.91283,
+      "lon": -117.45758,
+      "source": "osm"
+    },
+    {
       "name": "AMC 19th St. East 6",
       "city": "New York",
       "state": "NY",
@@ -58,6 +64,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Albuquerque 12 + IMAX",
+      "lat": 35.02132,
+      "lon": -106.71116,
+      "source": "osm"
+    },
+    {
       "name": "AMC Alderwood Mall 16",
       "city": "Lynnwood",
       "state": "WA",
@@ -80,6 +92,12 @@
       "lat": 28.6672,
       "lon": -81.38008,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Americana at Brand 18",
+      "lat": 34.14313,
+      "lon": -118.25707,
+      "source": "osm"
     },
     {
       "name": "AMC Anaheim GardenWalk 6",
@@ -545,6 +563,24 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Cinemas 6",
+      "lat": 41.45749,
+      "lon": -81.85899,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Cinemas 8",
+      "lat": 41.42692,
+      "lon": -81.73769,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic 12",
+      "lat": 35.73514,
+      "lon": -86.94323,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Albany 16",
       "city": "Albany",
       "state": "GA",
@@ -693,6 +729,12 @@
       "lat": 35.20635,
       "lon": -84.84787,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Brazos 14",
+      "lat": 29.05051,
+      "lon": -95.45894,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Camp Hill 12",
@@ -2029,6 +2071,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Dine-In Easton 30",
+      "lat": 40.05116,
+      "lon": -82.91528,
+      "source": "osm"
+    },
+    {
       "name": "AMC DINE-IN Easton Town Center 30",
       "city": "Columbus",
       "state": "OH",
@@ -2163,6 +2211,12 @@
       "lat": 42.14956,
       "lon": -87.81683,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC DINE-IN Northbrook Court 14",
+      "lat": 42.14964,
+      "lon": -87.81681,
+      "source": "osm"
     },
     {
       "name": "AMC DINE-IN Ontario Mills 30",
@@ -2333,6 +2387,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Dover Movies 14",
+      "lat": 39.1954,
+      "lon": -75.54028,
+      "source": "osm"
+    },
+    {
       "name": "AMC Dublin Village 18",
       "city": "Dublin",
       "state": "OH",
@@ -2501,6 +2561,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Fiesta Square 16",
+      "lat": 36.10803,
+      "lon": -94.14922,
+      "source": "osm"
+    },
+    {
       "name": "AMC Fire Tower 12",
       "city": "Greenville",
       "state": "NC",
@@ -2621,6 +2687,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Garden State 16",
+      "lat": 40.91552,
+      "lon": -74.07699,
+      "source": "osm"
+    },
+    {
       "name": "AMC Garden State Plaza 16",
       "city": "Paramus",
       "state": "NJ",
@@ -2667,6 +2739,12 @@
       "lat": 32.96875,
       "lon": -97.03702,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Grapevine Mills 30",
+      "lat": 32.96665,
+      "lon": -97.04466,
+      "source": "osm"
     },
     {
       "name": "AMC Grove City 14",
@@ -2723,6 +2801,12 @@
       "lat": 42.24441,
       "lon": -87.94894,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Headquarters 10",
+      "lat": 40.80064,
+      "lon": -74.48079,
+      "source": "osm"
     },
     {
       "name": "AMC Headquarters Plaza 10",
@@ -2827,6 +2911,12 @@
       "lat": 32.6601,
       "lon": -97.40372,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Hulen Stadium 10",
+      "lat": 32.66043,
+      "lon": -97.40491,
+      "source": "osm"
     },
     {
       "name": "AMC Independence Commons 20",
@@ -3070,6 +3160,12 @@
       "source": "osm"
     },
     {
+      "name": "AMC Loews Lakewood Town Center 12",
+      "lat": 47.16258,
+      "lon": -122.51241,
+      "source": "osm"
+    },
+    {
       "name": "AMC Longview 10",
       "city": "Longview",
       "state": "TX",
@@ -3212,6 +3308,12 @@
       "lat": 40.31553,
       "lon": -74.66193,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Marketplatz 10",
+      "lat": 34.14864,
+      "lon": -86.84007,
+      "source": "osm"
     },
     {
       "name": "AMC Marlton 8",
@@ -3404,6 +3506,12 @@
       "lat": 37.52774,
       "lon": -122.00116,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Newport 11",
+      "lat": 40.72665,
+      "lon": -74.03811,
+      "source": "osm"
     },
     {
       "name": "AMC Newport Centre 11",
@@ -3628,12 +3736,24 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Patton Creek 15 IMAX",
+      "lat": 33.37226,
+      "lon": -86.81461,
+      "source": "osm"
+    },
+    {
       "name": "AMC Pembroke Lake 9",
       "city": "Pembroke Pines",
       "state": "FL",
       "lat": 26.00785,
       "lon": -80.30828,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Pembroke Lakes 9",
+      "lat": 26.0107,
+      "lon": -80.30764,
+      "source": "osm"
     },
     {
       "name": "AMC Penn Square 10",
@@ -3738,6 +3858,12 @@
       "lat": 38.64232,
       "lon": -77.29734,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC PRIME Provo 12",
+      "lat": 40.29959,
+      "lon": -111.66044,
+      "source": "osm"
     },
     {
       "name": "AMC Progress Ridge 13",
@@ -3876,6 +4002,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Riverview 14 GDX",
+      "lat": 27.84859,
+      "lon": -82.34842,
+      "source": "osm"
+    },
+    {
       "name": "AMC Robinson Crossing 6",
       "city": "Norman",
       "state": "OK",
@@ -3926,6 +4058,12 @@
       "lat": 45.01333,
       "lon": -93.16917,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Rosedale 16",
+      "lat": 45.01312,
+      "lon": -93.1689,
+      "source": "osm"
     },
     {
       "name": "AMC Royale 6",
@@ -3992,6 +4130,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Schereville 16",
+      "lat": 41.49909,
+      "lon": -87.47589,
+      "source": "osm"
+    },
+    {
       "name": "AMC Seattle 10",
       "city": "Seattle",
       "state": "WA",
@@ -4022,6 +4166,12 @@
       "lat": 40.8727,
       "lon": -73.42781,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Showplace Galewood 14",
+      "lat": 41.9159,
+      "lon": -87.7646,
+      "source": "osm"
     },
     {
       "name": "AMC Sikes Senter 10",
@@ -4104,6 +4254,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Southlands Stadium 16",
+      "lat": 39.60665,
+      "lon": -104.70886,
+      "source": "osm"
+    },
+    {
       "name": "AMC Southpoint 17",
       "city": "Durham",
       "state": "NC",
@@ -4152,6 +4308,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC St. Lucie West 14",
+      "lat": 27.31501,
+      "lon": -80.41172,
+      "source": "osm"
+    },
+    {
       "name": "AMC Star Gratiot 15",
       "city": "Clinton Twp",
       "state": "MI",
@@ -4166,6 +4328,18 @@
       "lat": 42.70204,
       "lon": -83.29389,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Star Great Lakes Crossing 25",
+      "lat": 42.70289,
+      "lon": -83.29521,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Starplex Columbus 10",
+      "lat": 39.98258,
+      "lon": -83.14926,
+      "source": "osm"
     },
     {
       "name": "AMC Stillwater 10",
@@ -4198,6 +4372,12 @@
       "lat": 38.21052,
       "lon": -85.59594,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Stonybrook 20 + IMAX",
+      "lat": 38.21042,
+      "lon": -85.59634,
+      "source": "osm"
     },
     {
       "name": "AMC Streets Of St Charles 8",
@@ -4280,6 +4460,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Tallahassee Mall 20",
+      "lat": 30.47583,
+      "lon": -84.28861,
+      "source": "osm"
+    },
+    {
       "name": "AMC Tamiami 18",
       "city": "Miami",
       "state": "FL",
@@ -4360,6 +4546,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Tustin 14",
+      "lat": 33.69658,
+      "lon": -117.82909,
+      "source": "osm"
+    },
+    {
       "name": "AMC Tustin 14 at The District",
       "city": "Tustin",
       "state": "CA",
@@ -4398,6 +4590,12 @@
       "lat": 38.92029,
       "lon": -77.21966,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Universal CityWalk 19",
+      "lat": 34.13697,
+      "lon": -118.35255,
+      "source": "osm"
     },
     {
       "name": "AMC University Place 8",
@@ -4590,6 +4788,12 @@
       "lat": 39.88969,
       "lon": -105.07226,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Westminster Promenade 24 & IMAX Theatre",
+      "lat": 39.8892,
+      "lon": -105.07067,
+      "source": "osm"
     },
     {
       "name": "AMC Weston 8",
