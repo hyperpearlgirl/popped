@@ -2,7 +2,7 @@
 // qualifies at a score of 1 or more (or above 1 where the rule says "over").
 // The highest score wins; ties go to the type listed first. Ya Basic is the fallback.
 
-import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, NOLAN, PASSPORT } from './config.js';
+import { THRESHOLDS as T, NOLAN, PASSPORT } from './config.js';
 import { openingWindow, daysBetween, monthOf } from './dates.js';
 import { theaterKey } from './geo.js';
 import { normalizeTitle } from './text.js';
@@ -103,27 +103,10 @@ export const TYPES = [
     },
   },
   {
-    name: 'No Plebians, thanks',
+    name: 'No Plebeians, thanks',
     compute({ entries }) {
       const n = new Set(entries.filter((e) => e.specialType === 'Private rental').map((e) => e.viewing.key)).size;
       return { score: n / T.privateRentals, text: `You rented out an entire theater ${n === 1 ? 'once' : `${n} times`}.` };
-    },
-  },
-  {
-    name: 'Burbank Holy Trinity',
-    compute({ entries }) {
-      const keys = BURBANK_THEATERS.map(theaterKey);
-      const at = entries.filter((e) => keys.includes(theaterKey(e.theater)));
-      const visited = new Set(at.map((e) => theaterKey(e.theater)));
-      if (visited.size < keys.length) return { score: 0 };
-      return { score: at.length / T.burbankViewings, text: `You've been to all three Burbank AMCs, ${at.length} times in all.` };
-    },
-  },
-  {
-    name: 'Thanks for the memories',
-    compute({ entries }) {
-      const n = entries.filter((e) => theaterKey(e.theater) === theaterKey(KIPS_BAY_THEATER)).length;
-      return { score: n / T.kipsBayViewings, text: `You went to AMC Kips Bay ${n} times before it closed.` };
     },
   },
   {

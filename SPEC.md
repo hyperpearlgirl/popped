@@ -154,6 +154,11 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - The name comes from an optional field on the review screen. Without a name, the title is "Your 2026 Popped" (draft).
 - Moviegoer type name and text (see below)
 - Average Tomatometer and audience score, per film. Films without scores are left out of the averages.
+- **Badges** (every one earned is shown; labels are the owner's wording):
+  - **Burbank Trinity:** at least one viewing at each of AMC Burbank 16, AMC Burbank Town Center 6, and AMC Burbank Town Center 8, and 5+ viewings across the three.
+  - **Saw The Odyssey:** any viewing of Christopher Nolan's The Odyssey (July 17, 2026; TMDB 1368337).
+  - **Saw 4+ films in one week:** 4+ movies in any A-List week (Friday–Thursday), even once. Anyone can earn it, A-List or not.
+  - **Went to the Kips Bay AMC before it closed:** any viewing at AMC Kips Bay 15.
 - Credits stay in the site footer.
 
 ---
@@ -173,9 +178,7 @@ Each type has a threshold. The app picks the type the user exceeds by the most (
 | The Way Nolan Intended | You saw # Christopher Nolan screenings. | 3+ viewings of Nolan films |
 | Better than the Book | You saw # movies based on books. | 4+ films based on a book |
 | ¿Dónde está la biblioteca? | You saw # movies with subtitles. | 5+ films seen in a language other than English |
-| No Plebians, thanks | You rented out an entire theater # times. | 1+ private theater rental |
-| Burbank Holy Trinity | You've been to all three Burbank AMCs, # times in all. | All three Burbank theaters, plus 5+ Burbank viewings |
-| Thanks for the memories | You went to AMC Kips Bay # times before it closed. | 4+ viewings at AMC Kips Bay 15 |
+| No Plebeians, thanks | You rented out an entire theater # times. | 1+ private theater rental |
 | There's No Place Like Home | You saw ##% of your movies at [theater]. | 70%+ at one theater |
 | HAGS | ##% of your movies were in May, June, July, and August. | Over 50% of viewings |
 | Keeping it Clean | ##% of your movies were rated G or PG. | 60%+ of viewings |
@@ -194,9 +197,8 @@ Rules:
   - English-language films with some foreign-language scenes don't count.
   - The override file can fix films where TMDB's language is wrong.
   - "Open Caption" showings are English captions, not translation, and don't count.
-- **No Plebians, thanks:** counts tickets marked as a private theater rental. Detected from the ticket text if AMC's history shows rentals (to be confirmed from samples); users can also pick "Private rental" as the special screening type on the review screen.
-- **Burbank Holy Trinity:** the user must have at least one viewing at each of AMC Burbank 16, AMC Burbank Town Center 6, and AMC Burbank Town Center 8, and 5+ viewings across those three in total. Score = Burbank viewings ÷ 5.
-- **Thanks for the memories:** AMC Kips Bay 15 (closed in 2026). Its coordinates are added to the theater file by hand if OpenStreetMap has removed it.
+- **No Plebeians, thanks:** counts tickets marked as a private theater rental. Detected from the ticket text if AMC's history shows rentals (to be confirmed from samples); users can also pick "Private rental" as the special screening type on the review screen.
+- **Burbank Holy Trinity** and **Thanks for the memories** are no longer types; they became badges on card 8 (Dec 9, 2026).
 - **HAGS:** viewings dated May 1 through August 31.
 - **Keeping it Clean:** uses the film's US rating (TMDB US certification; the Screen Unseen list's rating as a backup). Viewings of unrated films are left out of the percentage.
 - **First in Line** is per film: films with at least one viewing that was early or on opening weekend, divided by all distinct films seen. Repeat viewings don't add to either number.
@@ -249,7 +251,7 @@ Format: "[Line] ##% of your movies were [genre]." (Percent of films.)
 Not used:
 
 - **Biography:** tag ignored; those films count under their other genres (Drama if none).
-- **History:** tag ignored; those films count under their other genres. **(default: Drama if none, same as Biography; see decisions)**
+- **History:** tag ignored; those films count under their other genres, and Drama if none, same as Biography (decided Dec 9, 2026).
 - **TV Movie** (TMDB only): ignored.
 - **Rare Rotten Tomatoes genres** (Nature, Short, Stand-Up, Special Interest): ignored.
 - If a user's top genre is one of these, use their next genre.
@@ -294,7 +296,7 @@ A file of AMC theater coordinates, built from three sources in order:
 2. **OpenStreetMap** adds AMCs the list doesn't have, such as theaters opened since 2024 (credit required if any are used).
 3. **Hand fixes** in `data/theaters-manual.json` win over both.
 
-It includes the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), since types depend on them.
+It includes the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), since badges depend on them.
 
 ### Screen Unseen list
 
@@ -369,19 +371,19 @@ Work that doesn't depend on card designs comes first.
 
 ### Decisions needed (the code uses the default until decided)
 
-1. **History-only films:** Drama, like Biography? **(default: yes)**
-2. **Types that can't score much above 1.** The pick goes to the biggest ratio over the threshold. The Way Nolan Intended, No Plebians, Burbank Holy Trinity, and Thanks for the memories start at 1 and only grow with repeat visits; I Want That Giftcard scores 1 or 1.33. Users who qualify for these will almost always get a different type instead. Options: let these win whenever they qualify (in table order), or raise their scores. **(default: no change)**
-3. **Accessibility Rocks! threshold.** **(default: 3+ viewings)**
-4. **Spelling:** "Plebians" or "Plebeians" (the dictionary spelling)? **(default: as written)**
-5. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
+1. **Types that can't score much above 1.** The Way Nolan Intended, No Plebeians, and I Want That Giftcard still rarely win under ratio scoring. Burbank and Kips Bay moved to badges instead (Dec 9). **(default: no change for the rest)**
+2. **Accessibility Rocks! threshold.** **(default: 3+ viewings)**
+3. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
 
 ### Decided
 
+- **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
+- **Badges on card 8:** Burbank Trinity, Saw The Odyssey, Saw 4+ films in one week, Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
 - **Fallback type:** "Ya Basic," with fixed text (see Moviegoer types). It no longer uses the top-genre line.
-- **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebians thanks, Burbank Holy Trinity, Thanks for the memories, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
+- **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebeians thanks, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
 - **Seen with company** appears only on card 1 (and in the "It's Better with Friends" type text). Removed from Special Showings.
 - **Genres** have their own card (6), after Faves. Removed from card 2 and the Faves card.

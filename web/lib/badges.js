@@ -1,0 +1,52 @@
+// Badges shown on the last card, alongside the moviegoer type. Each badge is earned or not;
+// every badge earned is shown. Labels are the owner's wording.
+
+import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY } from './config.js';
+import { theaterKey } from './geo.js';
+import { normalizeTitle } from './text.js';
+import { weekCounts } from './stats.js';
+
+function isOdyssey(film) {
+  if (!film) return false;
+  if (film.id != null && Number(film.id) === ODYSSEY.tmdbId) return true;
+  return normalizeTitle(film.title) === normalizeTitle(ODYSSEY.title) && (film.releaseDate ?? '').slice(0, 4) === ODYSSEY.releaseDate.slice(0, 4);
+}
+
+export const BADGES = [
+  {
+    id: 'burbank',
+    label: 'Burbank Trinity',
+    // All three Burbank AMCs, and 5+ viewings across them.
+    earned({ entries }) {
+      const keys = BURBANK_THEATERS.map(theaterKey);
+      const at = entries.filter((e) => keys.includes(theaterKey(e.theater)));
+      return new Set(at.map((e) => theaterKey(e.theater))).size === keys.length && at.length >= T.burbankViewings;
+    },
+  },
+  {
+    id: 'odyssey',
+    label: 'Saw The Odyssey',
+    earned({ entries }) {
+      return entries.some((e) => isOdyssey(e.film));
+    },
+  },
+  {
+    id: 'four-in-a-week',
+    label: 'Saw 4+ films in one week',
+    // Any A-List week (Friday–Thursday), even once. Not limited to A-List members.
+    earned({ entries }) {
+      return [...weekCounts(entries).values()].some((n) => n >= 4);
+    },
+  },
+  {
+    id: 'kips-bay',
+    label: 'Went to the Kips Bay AMC before it closed',
+    earned({ entries }) {
+      return entries.some((e) => theaterKey(e.theater) === theaterKey(KIPS_BAY_THEATER));
+    },
+  },
+];
+
+export function earnedBadges(ctx) {
+  return BADGES.filter((b) => b.earned(ctx)).map(({ id, label }) => ({ id, label }));
+}

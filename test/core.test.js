@@ -157,7 +157,7 @@ test('Giftcard ignores Screen Unseen viewings', () => {
   assert.equal(g.qualifies, false);
 });
 
-test('Nolan counts all Nolan screenings; Burbank needs all three theaters', () => {
+test('Nolan counts all Nolan screenings; Burbank Trinity badge needs all three theaters', () => {
   const r = recapFrom([
     ['Interstellar IMAX 70mm', '2026-03-01', 'AMC Burbank 16'],
     ['Interstellar', '2026-03-08', 'AMC Burbank Town Center 6'],
@@ -167,8 +167,24 @@ test('Nolan counts all Nolan screenings; Burbank needs all three theaters', () =
   ]);
   const t = Object.fromEntries(r.cards.yourType.allTypes.map((x) => [x.name, x]));
   assert.equal(t['The Way Nolan Intended'].qualifies, true);
-  assert.equal(t['Burbank Holy Trinity'].qualifies, true);
-  assert.equal(t['Burbank Holy Trinity'].score, 1);
+  assert.equal(t['Burbank Holy Trinity'], undefined);
+  assert.deepEqual(r.cards.yourType.badges.map((b) => b.id), ['burbank']);
+});
+
+test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
+  const r = recapFrom([
+    ['Elsinore', '2026-11-20', 'AMC Kips Bay 15'], // Friday
+    ['Elsinore', '2026-11-21'],
+    ['Elsinore', '2026-11-22'],
+    ['Elsinore', '2026-11-26'],                    // Thursday, same A-List week
+  ]);
+  assert.deepEqual(r.cards.yourType.badges.map((b) => b.id), ['four-in-a-week', 'kips-bay']);
+  const none = recapFrom([['Elsinore', '2026-11-20'], ['Elsinore', '2026-11-27']]);
+  assert.deepEqual(none.cards.yourType.badges, []);
+  const { BADGES } = await import('../web/lib/badges.js');
+  const odyssey = BADGES.find((b) => b.id === 'odyssey');
+  assert.equal(odyssey.earned({ entries: [{ film: { id: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' } }] }), true);
+  assert.equal(odyssey.earned({ entries: [{ film: { id: 945801, title: "A Writer's Odyssey 2", releaseDate: '2025-10-01' } }] }), false);
 });
 
 test('subtitles type ignores dubbed showings', () => {
