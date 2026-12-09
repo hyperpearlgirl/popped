@@ -19,6 +19,9 @@ const TMDB_KEY = process.env.TMDB_API_KEY;
 const OMDB_KEY = process.env.OMDB_API_KEY;
 const RT_ON = process.env.RT_SCRAPE !== '0';
 const OMDB_DAILY_BUDGET = 900;
+// How many of each month's most popular US releases to include. Raise it to cover more films;
+// the first run after raising it takes longer.
+const FILMS_PER_MONTH = Number(process.env.FILMS_PER_MONTH || 80);
 
 const DAY = 86400000;
 const now = Date.now();
@@ -43,8 +46,8 @@ async function main() {
   const cache = await readJson('data/cache/films.json', {});
   const unseenRows = readUnseenCsv(await readText('data/screen-unseen.csv'));
 
-  console.log(`Finding US releases ${from} to ${to}…`);
-  const ids = new Set((await discoverUsReleases(TMDB_KEY, from, to)).map(String));
+  console.log(`Finding the ${FILMS_PER_MONTH} most popular US releases per month, ${from} to ${to}…`);
+  const ids = new Set((await discoverUsReleases(TMDB_KEY, from, to, { perMonth: FILMS_PER_MONTH })).map(String));
   // Also include films named in the Screen Unseen list and the manual file.
   for (const r of unseenRows) if (r.tmdb_id) ids.add(String(r.tmdb_id));
   for (const id of Object.keys(manual)) ids.add(String(id));
