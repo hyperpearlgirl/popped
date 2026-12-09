@@ -7,7 +7,7 @@ import { overview, heatMap, makingTheMost, theaterStats, faves, genreStats, spec
 import { pickType } from './types.js';
 
 export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, theaterIndex = new Map(), today }) {
-  const period = recapPeriod(settings.recapYear ?? RECAP_YEAR, !!settings.includePrevDecember);
+  const period = recapPeriod(settings.recapYear ?? RECAP_YEAR, settings.period);
   const entries = buildEntries(viewings, { edits, matches, period });
   const aList = !!settings.aList;
   const theaters = theaterStats(entries, theaterIndex);

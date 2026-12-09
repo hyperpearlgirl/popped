@@ -33,6 +33,8 @@ button.link { border: none; text-decoration: underline; padding: 8px 0; color: v
 .small-btn span { background: transparent; color: inherit; border-color: var(--line); }
 .actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin: 12px 0; }
 .settings { display: grid; gap: 6px; margin: 8px 0; }
+.period { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
+.period legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
 input[type=text], input[type=number], input[type=date], select {
   font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
   background: transparent; color: inherit; min-height: 40px; width: 100%;

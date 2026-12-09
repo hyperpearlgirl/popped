@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { aListWeekStart, openingWindow, parseLooseDate, parseTime, yearGuesser, weekday } from '../web/lib/dates.js';
+import { aListWeekStart, openingWindow, parseLooseDate, parseTime, yearGuesser, weekday, recapPeriod } from '../web/lib/dates.js';
 import { parseTicketTitle } from '../web/lib/titles.js';
 import { normalizeTitle, parseCsv, toCsv } from '../web/lib/text.js';
 import { mergeTickets, buildEntries, detectAList } from '../web/lib/tickets.js';
@@ -212,4 +212,25 @@ test('fallback is Ya Basic', () => {
     ['Interstellar', '2026-03-02', 'AMC B'],
   ]);
   assert.equal(r.cards.yourType.type.name, 'Ya Basic');
+});
+
+test('recap period: calendar year by default, or December through November', () => {
+  assert.deepEqual(recapPeriod(2026), { mode: 'calendar', start: '2026-01-01', end: '2026-12-31' });
+  assert.deepEqual(recapPeriod(2026, 'calendar'), { mode: 'calendar', start: '2026-01-01', end: '2026-12-31' });
+  assert.deepEqual(recapPeriod(2026, 'decToNov'), { mode: 'decToNov', start: '2025-12-01', end: '2026-11-30' });
+});
+
+test('recap period setting decides which tickets count', () => {
+  const rows = [
+    ['Elsinore', '2025-12-05'],
+    ['Elsinore', '2026-06-05'],
+    ['Elsinore', '2026-12-05'],
+    ['Elsinore', '2026-12-12'],
+  ];
+  assert.equal(recapFrom(rows).cards.overview.totalMovies, 3);
+  assert.equal(recapFrom(rows, { settings: { period: 'calendar' } }).cards.overview.totalMovies, 3);
+  const decToNov = recapFrom(rows, { settings: { period: 'decToNov' } });
+  assert.equal(decToNov.cards.overview.totalMovies, 2);
+  assert.equal(decToNov.period.start, '2025-12-01');
+  assert.equal(decToNov.period.end, '2026-11-30');
 });

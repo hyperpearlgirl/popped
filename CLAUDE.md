@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 19 tests passed at handoff.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 21 tests passed as of Dec 8, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -106,6 +106,8 @@ The review screen has a "What was read from each file" section that shows the ra
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
 - **Private rentals:** unknown whether AMC's history shows them. For now users can pick "Private rental" as the special screening type.
+- **Werwulf in the Dec–Nov period:** Werwulf (Dec 25) falls outside a Dec 2025–Nov 2026 recap, so those users always get a $50 Giftcard text. Not decided; the code leaves it as is.
+- **Recap period labels:** "January through December 2026" and "December 2025 through November 2026" are draft copy (`periodLabel()` in `app.js`).
 
 ## Decisions already made (all in SPEC.md)
 
@@ -138,6 +140,8 @@ The review screen has a "What was read from each file" section that shows the ra
 **Removed:** Fancy Pants.
 
 **Live TMDB lookups** are on, using a TMDB key that's visible in the site code.
+
+**Recap period:** users pick January–December (default) or December of the year before through November. Set by `settings.period` (`'calendar'` or `'decToNov'`), handled in `recapPeriod()` in `dates.js`.
 
 **Double features and marathons:** each film counts as a movie, and the ticket counts as one special screening.
 

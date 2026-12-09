@@ -58,11 +58,16 @@ export function todayLocal() {
   return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate());
 }
 
-export function recapPeriod(recapYear, includePrevDecember) {
-  return {
-    start: includePrevDecember ? ymd(recapYear - 1, 12, 1) : ymd(recapYear, 1, 1),
-    end: ymd(recapYear, 12, 31),
-  };
+// The two recap periods the user can pick on the review screen.
+//   'calendar': January 1 through December 31 of the recap year (the default).
+//   'decToNov': December 1 of the year before through November 30 of the recap year.
+export const PERIOD_MODES = ['calendar', 'decToNov'];
+
+export function recapPeriod(recapYear, mode = 'calendar') {
+  if (mode === 'decToNov') {
+    return { mode, start: ymd(recapYear - 1, 12, 1), end: ymd(recapYear, 11, 30) };
+  }
+  return { mode: 'calendar', start: ymd(recapYear, 1, 1), end: ymd(recapYear, 12, 31) };
 }
 
 // Parse the date formats seen on tickets and in the Screen Unseen posts:
