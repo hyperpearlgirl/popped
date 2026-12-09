@@ -11,7 +11,10 @@ export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, 
   const entries = buildEntries(viewings, { edits, matches, period });
   const aList = !!settings.aList;
   const theaters = theaterStats(entries, theaterIndex);
-  const { type, all } = pickType({ entries, aList, theaters, today });
+  // The Giftcard type looks at every ticket, not just the recap period, so Werwulf
+  // (Dec 25) still counts for people who picked December through November.
+  const allEntries = buildEntries(viewings, { edits, matches });
+  const { type, all } = pickType({ entries, allEntries, aList, theaters, today });
   return {
     period,
     year: settings.recapYear ?? RECAP_YEAR,

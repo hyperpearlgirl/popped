@@ -234,3 +234,17 @@ test('recap period setting decides which tickets count', () => {
   assert.equal(decToNov.period.start, '2025-12-01');
   assert.equal(decToNov.period.end, '2026-11-30');
 });
+
+test('Giftcard type counts Werwulf even outside a December-November recap', () => {
+  const rows = [
+    ['The Uprising', '2026-09-12', 'AMC Glendale 18'],
+    ['Sense and Sensibility', '2026-10-20', 'AMC Glendale 18'],
+    ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
+    ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
+  ];
+  const r = recapFrom(rows, { settings: { period: 'decToNov' } });
+  const giftcard = r.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  assert.ok(giftcard.qualifies);
+  assert.match(giftcard.text, /Nosferatu blanket/);
+  assert.equal(r.cards.overview.totalMovies, 3);
+});

@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 21 tests passed as of Dec 8, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 22 tests passed as of Dec 8, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -106,7 +106,6 @@ The review screen has a "What was read from each file" section that shows the ra
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
 - **Private rentals:** unknown whether AMC's history shows them. For now users can pick "Private rental" as the special screening type.
-- **Werwulf in the Dec–Nov period:** Werwulf (Dec 25) falls outside a Dec 2025–Nov 2026 recap, so those users always get a $50 Giftcard text. Not decided; the code leaves it as is.
 - **Recap period labels:** "January through December 2026" and "December 2025 through November 2026" are draft copy (`periodLabel()` in `app.js`).
 
 ## Decisions already made (all in SPEC.md)
@@ -135,7 +134,7 @@ The review screen has a "What was read from each file" section that shows the ra
 17. I Want That Giftcard
 18. Ya Basic (fallback)
 
-**I Want That Giftcard** requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
+**I Want That Giftcard** requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It checks all of the user's tickets, not just the recap period, so Werwulf counts in the December–November recap too. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
 
 **Removed:** Fancy Pants.
 
