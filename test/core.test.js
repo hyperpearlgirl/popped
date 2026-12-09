@@ -187,6 +187,20 @@ test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
   assert.equal(odyssey.earned({ entries: [{ film: { id: 945801, title: "A Writer's Odyssey 2", releaseDate: '2025-10-01' } }] }), false);
 });
 
+test('out-of-state badge: a theater outside CA and NY', () => {
+  const theaters = [
+    { name: 'AMC Burbank 16', state: 'CA', lat: 34.18, lon: -118.31 },
+    { name: 'AMC Kips Bay 15', state: 'NY', lat: 40.74, lon: -73.98 },
+    { name: 'AMC Rivercenter 11', state: 'TX', lat: 29.42, lon: -98.48 },
+  ];
+  const home = recapFrom([['Elsinore', '2026-11-20', 'AMC Burbank 16'], ['Elsinore', '2026-11-27', 'AMC Kips Bay 15']], { theaters });
+  assert.ok(!home.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+  const away = recapFrom([['Elsinore', '2026-11-20', 'AMC Rivercenter 11']], { theaters });
+  assert.ok(away.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+  const unknown = recapFrom([['Elsinore', '2026-11-20', 'AMC Somewhere 9']], { theaters });
+  assert.ok(!unknown.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+});
+
 test('subtitles type ignores dubbed showings', () => {
   const r = recapFrom([
     ['Spirited Away (Dubbed)', '2026-04-01'],

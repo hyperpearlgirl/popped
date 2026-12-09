@@ -158,6 +158,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
   - **Burbank Trinity:** at least one viewing at each of AMC Burbank 16, AMC Burbank Town Center 6, and AMC Burbank Town Center 8, and 5+ viewings across the three.
   - **Saw The Odyssey:** any viewing of Christopher Nolan's The Odyssey (July 17, 2026; TMDB 1368337).
   - **Saw 4+ films in one week:** 4+ movies in any A-List week (Friday–Thursday), even once. Anyone can earn it, A-List or not.
+  - **Saw a movie outside CA and NY** (draft label): any viewing at a theater in a state other than California or New York, using the theater's state from the theater file. Theaters it can't place don't count.
   - **Went to the Kips Bay AMC before it closed:** any viewing at AMC Kips Bay 15.
 - Credits stay in the site footer.
 
@@ -378,7 +379,7 @@ Work that doesn't depend on card designs comes first.
 ### Decided
 
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
-- **Badges on card 8:** Burbank Trinity, Saw The Odyssey, Saw 4+ films in one week, Went to the Kips Bay AMC before it closed (Dec 9, 2026).
+- **Badges on card 8:** Burbank Trinity, Saw The Odyssey, Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
