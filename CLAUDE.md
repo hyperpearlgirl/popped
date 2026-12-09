@@ -1,0 +1,144 @@
+# Popped: notes for Claude
+
+Read this before working on the repo. Update it when status or decisions change.
+
+## Instructions for Claude
+
+- Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
+- **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
+- The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 19 tests passed at handoff.
+- To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
+
+### How the owner likes answers
+
+- She's usually on her phone. Lead with the answer and keep replies short.
+- Plain language, no jargon. Never use "clean"/"cleanly" to mean neat or correct, "reads as," or "landed"/"lands" to mean understood.
+- End every answer with an estimated accuracy percentage.
+- She writes the user-facing copy herself. Use her wording exactly when she gives it, and mark anything you write as a draft.
+
+## What Popped is
+
+A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDFs of their ticket history. Everything runs in their browser (no server), and the app makes 8 stat cards they can save and share as 1080×1920 images. It's hosted free on GitHub Pages, and the backend jobs run as GitHub Actions. It isn't affiliated with AMC.
+
+## Repo layout
+
+| Path | What it does |
+| :--- | :--- |
+| `web/` | The site itself. Plain ES modules, no build step, served by GitHub Pages. |
+| `web/app.js` | The upload, review, and recap screens. |
+| `web/lib/config.js` | Recap year, type thresholds, Passport films, TMDB browser key, report URL. |
+| `web/lib/titles.js` | Cleans ticket titles and records format, special, subtitle, dub, and accessibility tags. |
+| `web/lib/tickets.js` | Merges ticket rows into viewings, and viewings into per-movie entries. |
+| `web/lib/match.js` | Matches viewings to films and to the Screen Unseen list. |
+| `web/lib/stats.js` | The stats for each card. |
+| `web/lib/types.js` | The 17 moviegoer types and the Ya Basic fallback. |
+| `web/lib/cards.js` | **Placeholder** card content and image drawing. The owner's designs replace `drawCard()`. |
+| `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
+| `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
+| `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
+| `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
+| `web/data/` | Files the site downloads: `films.json` (empty until the first build), `screen-unseen.json`, `theaters.json`, `brands.json`. |
+| `data/` | Hand-edited sources: `screen-unseen.csv` (#61–109), `brands.json`, `overrides/`, `theaters-manual.json`. |
+| `scripts/` | Data build (TMDB, Wikidata, OMDb, Rotten Tomatoes), Screen Unseen parser, theaters builder, reports-to-pull-request job. |
+| `apps-script/` | Google Apps Script for anonymous missing-movie reports, with setup steps. |
+| `.github/workflows/` | Tests, Pages deploy, weekly data build, Screen Unseen issue form, daily reports, theaters build. |
+| `LICENSE` | PolyForm Noncommercial 1.0.0 for code. Designs and copy are all rights reserved. Third-party data stays under its owners' terms. |
+
+## Status
+
+**Done and tested with sample data:**
+- Stats for all 8 cards
+- All 17 types
+- Title cleaning and ticket merging
+- Film and Screen Unseen matching
+- Megathread parser
+- The full flow in a headless browser, from upload through review to recap, with no errors
+
+**Written but never run against the real services** (my workspace couldn't reach them):
+- Weekly data build: TMDB discover and details, Wikidata distributors via SPARQL, OMDb Tomatometer, Rotten Tomatoes scraping (most likely to break)
+- Theaters builder (Overpass API)
+- Reports job
+- Live TMDB lookups
+
+Expect fixes on their first real runs.
+
+**First draft, needs real samples:**
+- The AMC ticket reader (`parsers/amc.js`)
+- OCR cropping
+
+The review screen has a "What was read from each file" section that shows the raw OCR text, which is useful for tuning the reader.
+
+**Placeholder until the owner's designs exist:**
+- Card visuals
+- The theater map: the plan is Natural Earth data drawn in the browser, centered on the home theater, 25-mile radius
+
+## What the owner still needs to do
+
+1. Finish the README setup checklist on GitHub:
+   - Turn on Pages (source: GitHub Actions)
+   - Allow Actions to create pull requests
+   - Add the `TMDB_API_KEY` and `OMDB_API_KEY` secrets
+   - Put a separate TMDB browser key in `config.js`
+   - Run "Build film data" and "Build theater locations"
+   - Set up the Apps Script
+2. Send **sample screenshots** of the AMC app list view and the website grid view, ideally covering:
+   - A 2-ticket order and an Entourage order
+   - An A-List ticket and a Screen Unseen ticket
+   - A special screening and a refunded ticket, if she has any
+3. Send a **sample PDF**, and say where users get their PDFs.
+4. Send the **card designs**, following SPEC.md's "Still open" notes.
+
+## Suggested next tasks, in order
+
+1. Tune `parsers/amc.js` (and OCR cropping) against the owner's real screenshots. Add their OCR text as test fixtures.
+2. Fix whatever breaks on the first real data build, and check the size of `films.json`.
+3. Fill in the missing theater coordinates: AMC Burbank Town Center 6 and 8, and AMC Kips Bay 15 (closed in 2026).
+4. Build the theater map.
+5. Swap in the owner's designs in `cards.js`, keeping `cardContents()` as the content list.
+
+## Open decisions (the code uses the default shown)
+
+- **History-only films:** counted as Drama, like Biography. Not confirmed.
+- **"Badge" types:** Nolan, No Plebians, Burbank Holy Trinity, Thanks for the memories, and I Want That Giftcard score near 1, so they rarely beat other types. The suggested fix is letting them win whenever someone qualifies. Not decided; the code uses plain ratio scoring.
+- **Spelling:** "No Plebians, thanks" is kept as the owner wrote it; the dictionary spelling is "Plebeians."
+- **Accessibility Rocks!:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
+- **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
+- **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
+- **Private rentals:** unknown whether AMC's history shows them. For now users can pick "Private rental" as the special screening type.
+
+## Decisions already made (all in SPEC.md)
+
+**Cards** (8, in order): Your 2026 Popped!, Heat map (real calendar grid), Making the most of it, Your theaters, Your faves, Your genres, Special showings, Your type.
+
+**"Seen with company"** appears only on card 1 and in the It's Better with Friends text.
+
+**Type order**, which also breaks ties:
+1. A-List Legend
+2. First in Line (per film)
+3. A24 Cult Member (10+ A24 screenings, repeats count)
+4. It's Better with Friends
+5. I Like What I Like
+6. The Gambler
+7. The Way Nolan Intended (3+ screenings of any Nolan films)
+8. Better than the Book
+9. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
+10. No Plebians, thanks
+11. Burbank Holy Trinity (all three Burbank theaters, plus 5+ Burbank viewings)
+12. Thanks for the memories (4+ at Kips Bay)
+13. There's No Place Like Home
+14. HAGS
+15. Keeping it Clean
+16. Accessibility Rocks!
+17. I Want That Giftcard
+18. Ya Basic (fallback)
+
+**I Want That Giftcard** requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
+
+**Removed:** Fancy Pants.
+
+**Live TMDB lookups** are on, using a TMDB key that's visible in the site code.
+
+**Double features and marathons:** each film counts as a movie, and the ticket counts as one special screening.
+
+**Screen Unseen updates:** the Reddit API is closed to new apps, so the owner pastes each megathread into a GitHub issue form, and a pull request opens automatically.

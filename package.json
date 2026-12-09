@@ -1,0 +1,19 @@
+{
+  "name": "popped",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Wrapped-style yearly recap for moviegoers. Runs entirely in the browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:data": "node scripts/build-data.mjs",
+    "build:screen-unseen": "node scripts/build-screen-unseen.mjs",
+    "build:theaters": "node scripts/build-theaters.mjs",
+    "parse:megathread": "node scripts/parse-megathread.mjs",
+    "reports": "node scripts/reports-to-pr.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,87 @@
+// Cleans ticket titles and records the tags found in them.
+// Example: "Elsinore (Japanese w/ English Subtitles) - IMAX Early Access"
+//   → title "Elsinore", formats ["IMAX"], special ["Early Access"], subtitled true
+
+const FORMAT_TAGS = [
+  ['IMAX 70mm', /\bimax\s*70\s*mm\b/i],
+  ['IMAX', /\bimax(?:\s+with\s+laser)?\b/i],
+  ['Dolby Cinema', /\bdolby(?:\s+cinema)?\b/i],
+  ['PRIME', /\bPRIME(?:\s+at\s+AMC)?\b/],
+  ['Laser at AMC', /\blaser\s+at\s+amc\b/i],
+  ['RealD 3D', /\breal\s*d\s*3d\b/i],
+  ['3D', /\b3d\b/i],
+  ['70mm', /\b70\s*mm\b/i],
+  ['35mm', /\b35\s*mm\b/i],
+  ['ScreenX', /\bscreen\s*x\b/i],
+  ['4DX', /\b4dx\b/i],
+  ['D-BOX', /\bd-?box\b/i],
+  ['XL at AMC', /\bxl\s+at\s+amc\b/i],
+  ['Dine-In', /\bdine[-\s]?in\b/i],
+];
+
+const SPECIAL_TAGS = [
+  ['Screen Unseen', /\bscreen\s+unseen\b/i],
+  ['Scream Unseen', /\bscream\s+unseen\b/i],
+  ['Early Access', /\bearly\s+access\b/i],
+  ['Fan Event', /\bfan\s+events?\b/i],
+  ['Fan Faves', /\bfan\s+fav(?:e|ourite|orite)s?\b/i],
+  ['Sneak Peek', /\bsneak\s+peeks?\b/i],
+  ['Q&A', /\bq\s*(?:&|and)\s*a\b/i],
+  ['Marathon', /\bmarathon\b/i],
+  ['Double Feature', /\bdouble\s+feature\b/i],
+  ['Private rental', /\bprivate\s+(?:theat(?:re|er)\s+)?rental\b/i],
+  ['TV episode', /\b(?:episode|season|ep\.?)\s*\d+\b|\bS\d+\s*E\d+\b/i],
+];
+
+const ACCESS_TAGS = {
+  openCaption: /\bopen\s+caption(?:ed|s)?\b|\(oc\)/i,
+  sensory: /\bsensory[-\s]friendly(?:\s+films?)?\b/i,
+};
+
+const LANGUAGE_TAGS = {
+  subtitled: /\b(?:subtitled|subtitles|subbed|w\/\s*english\s+subtitles|with\s+english\s+subtitles)\b|\(subs?\)/i,
+  dubbed: /\b(?:dubbed|english\s+dub|dub)\b/i,
+};
+
+// Words left behind once tags are removed: "(Japanese w/ English Subtitles)" → "(Japanese)".
+const LANGUAGE_NAMES = /\((?:\s*(?:japanese|korean|spanish|french|hindi|telugu|tamil|mandarin|cantonese|chinese|german|italian|portuguese|english|original\s+language|og)\s*)\)/gi;
+
+export function parseTicketTitle(raw) {
+  let title = String(raw ?? '');
+  const tags = { formats: [], special: [], subtitled: false, dubbed: false, openCaption: false, sensory: false };
+
+  const take = (re) => {
+    const hit = re.test(title);
+    if (hit) title = title.replace(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'), ' ');
+    return hit;
+  };
+
+  for (const [name, re] of SPECIAL_TAGS) {
+    // "Season" and "Episode" are part of a TV title, so record them without removing.
+    if (name === 'TV episode') { if (re.test(title)) tags.special.push(name); continue; }
+    if (take(re)) tags.special.push(name);
+  }
+  for (const [name, re] of FORMAT_TAGS) if (take(re)) tags.formats.push(name);
+  tags.openCaption = take(ACCESS_TAGS.openCaption);
+  tags.sensory = take(ACCESS_TAGS.sensory);
+  tags.subtitled = take(LANGUAGE_TAGS.subtitled);
+  tags.dubbed = take(LANGUAGE_TAGS.dubbed);
+
+  title = title
+    .replace(LANGUAGE_NAMES, ' ')
+    .replace(/\bw\/\s*$/i, ' ')
+    .replace(/\(\s*\)|\[\s*\]/g, ' ')
+    .replace(/\s*[-–—:|•]\s*(?=[-–—:|•]|$)/g, ' ')
+    .replace(/^\s*[-–—:|•]\s*/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Double features: "Alien / Aliens Double Feature" → ["Alien", "Aliens"]
+  let parts = [title];
+  if (tags.special.includes('Double Feature') || tags.special.includes('Marathon')) {
+    const split = title.split(/\s*(?:\/|\+|\|)\s*/).map((p) => p.trim()).filter(Boolean);
+    if (split.length > 1) parts = split;
+  }
+
+  return { title, parts, tags };
+}
