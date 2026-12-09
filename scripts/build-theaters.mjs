@@ -16,11 +16,33 @@ area["ISO3166-1"="US"][admin_level=2]->.us;
 );
 out center tags;`;
 
-const data = await fetchJson('https://overpass-api.de/api/interpreter', {
-  method: 'POST',
-  body: new URLSearchParams({ data: QUERY }),
-  minGapMs: 0,
-});
+// The free Overpass servers are often busy (502/504), so try each in turn,
+// going around the list up to 3 times with a longer wait each round.
+const SERVERS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
+
+async function overpass(query) {
+  const errors = [];
+  for (let round = 0; round < 3; round++) {
+    for (const url of SERVERS) {
+      try {
+        const data = await fetchJson(url, { method: 'POST', body: new URLSearchParams({ data: query }), minGapMs: 0, retries: 1 });
+        console.log(`Got theaters from ${new URL(url).host}.`);
+        return data;
+      } catch (err) {
+        errors.push(err.message);
+        console.log(`${new URL(url).host} failed: ${err.message}`);
+      }
+    }
+    await new Promise((r) => setTimeout(r, 30000 * (round + 1)));
+  }
+  throw new Error(`Every Overpass server failed:\n${errors.join('\n')}`);
+}
+
+const data = await overpass(QUERY);
 
 const byKey = new Map();
 for (const el of data.elements ?? []) {
