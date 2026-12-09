@@ -1,5 +1,5 @@
 {
-  "credit": "Theater list from AMC via github.com/stiles/locations (MIT License).",
+  "credit": "Theater list from AMC via github.com/stiles/locations (MIT License). © OpenStreetMap contributors",
   "theaters": [
     {
       "name": "AMC 19th St. East 6",
@@ -507,6 +507,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Chenal 9",
+      "lat": 34.76846,
+      "lon": -92.45988,
+      "source": "osm"
+    },
+    {
       "name": "AMC Cherry Hill 24",
       "city": "Cherry Hill",
       "state": "NJ",
@@ -587,6 +593,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Artesia 2",
+      "lat": 32.84254,
+      "lon": -104.4019,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Auburn 14",
       "city": "Auburn",
       "state": "AL",
@@ -611,12 +623,30 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Big Rapids 4",
+      "lat": 43.69648,
+      "lon": -85.48149,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Billings 10",
       "city": "Billings",
       "state": "MT",
       "lat": 45.76988,
       "lon": -108.57857,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Bismarck 8",
+      "lat": 46.83643,
+      "lon": -100.77791,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Bloomfield 8",
+      "lat": 41.83129,
+      "lon": -72.73542,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Bloomington 12",
@@ -633,6 +663,12 @@
       "lat": 41.00838,
       "lon": -76.42345,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Bluefield 8",
+      "lat": 37.29769,
+      "lon": -81.17174,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Boerne 11",
@@ -675,6 +711,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Central City 10",
+      "lat": 34.47479,
+      "lon": -93.06246,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Chantilly 13",
       "city": "Montgomery",
       "state": "AL",
@@ -699,12 +741,30 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Cobblestone 9",
+      "lat": 41.61652,
+      "lon": -93.73423,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC College Square 12",
       "city": "Morristown",
       "state": "TN",
       "lat": 36.2226,
       "lon": -83.261,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Colorado Springs 10",
+      "lat": 38.81005,
+      "lon": -104.75678,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Columbia 10",
+      "lat": 34.02079,
+      "lon": -80.95385,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Columbus 12",
@@ -737,6 +797,12 @@
       "lat": 40.0206,
       "lon": -86.9015,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Crossroads 16",
+      "lat": 35.3934,
+      "lon": -97.49023,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Decatur 10",
@@ -787,6 +853,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Dublin 8",
+      "lat": 32.54501,
+      "lon": -82.95126,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Dubuque 14",
       "city": "Dubuque",
       "state": "IA",
@@ -801,6 +873,12 @@
       "lat": 31.73957,
       "lon": -106.32813,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Eastgate 6",
+      "lat": 38.881,
+      "lon": -90.11856,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Farmington 4",
@@ -849,6 +927,12 @@
       "lat": 32.74836,
       "lon": -96.44973,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Fort Moore 10",
+      "lat": 32.35859,
+      "lon": -84.96314,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Fort Smith 14",
@@ -905,6 +989,18 @@
       "lat": 40.23517,
       "lon": -76.97007,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Harlan 4",
+      "lat": 36.81418,
+      "lon": -83.31403,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Harrison 8",
+      "lat": 36.24974,
+      "lon": -93.11551,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Havelock 6",
@@ -1011,12 +1107,24 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Lake 3",
+      "lat": 48.10675,
+      "lon": -98.86643,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Lee Branch 15",
       "city": "Birmingham",
       "state": "AL",
       "lat": 33.40567,
       "lon": -86.66693,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Lincolnton 8",
+      "lat": 35.50066,
+      "lon": -81.24064,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Lisbon 12",
@@ -1027,6 +1135,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Logan Valley 8",
+      "lat": 40.46995,
+      "lon": -78.41084,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Londonderry 10",
       "city": "Londonderry",
       "state": "NH",
@@ -1035,12 +1149,30 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Lorna Ridge 10",
+      "lat": 33.39171,
+      "lon": -86.79368,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Ludington 8",
       "city": "Ludington",
       "state": "MI",
       "lat": 43.95611,
       "lon": -86.37573,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Madison 10",
+      "lat": 36.29538,
+      "lon": -86.69507,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Madisonville 8",
+      "lat": 37.3176,
+      "lon": -87.47537,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Majestic 12",
@@ -1091,6 +1223,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Middlesboro 4",
+      "lat": 36.61989,
+      "lon": -83.7067,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Mill Plain 8",
       "city": "Vancouver",
       "state": "WA",
@@ -1139,6 +1277,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Mount Vernon 8",
+      "lat": 38.32056,
+      "lon": -88.9586,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Murfreesboro 16",
       "city": "Murfreesboro",
       "state": "TN",
@@ -1179,12 +1323,24 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic North Platte 6",
+      "lat": 41.12466,
+      "lon": -100.76029,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Northgate 14",
       "city": "Hixson",
       "state": "TN",
       "lat": 35.12943,
       "lon": -85.23727,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Oakwood 12",
+      "lat": 44.77522,
+      "lon": -91.44078,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Ohio Valley Mall 11",
@@ -1219,12 +1375,24 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC CLASSIC Peachtree 8",
+      "lat": 32.51073,
+      "lon": -84.93773,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Pekin 14",
       "city": "Pekin",
       "state": "IL",
       "lat": 40.60271,
       "lon": -89.62965,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Pensacola 10",
+      "lat": 30.53041,
+      "lon": -87.26617,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Pensacola 18",
@@ -1249,6 +1417,18 @@
       "lat": 37.38144,
       "lon": -94.70438,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Classic Plaza 8",
+      "lat": 42.26719,
+      "lon": -84.43053,
+      "source": "osm"
+    },
+    {
+      "name": "AMC CLASSIC Ponca City 4",
+      "lat": 36.73766,
+      "lon": -97.07341,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Poplar Bluff 8",
@@ -1355,6 +1535,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Savannah 10",
+      "lat": 32.01071,
+      "lon": -81.10608,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Savannah 11",
       "city": "Savannah",
       "state": "GA",
@@ -1435,6 +1621,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Classic Steubenville 6",
+      "lat": 40.36555,
+      "lon": -80.6724,
+      "source": "osm"
+    },
+    {
       "name": "AMC CLASSIC Sunnyland 10",
       "city": "Washington",
       "state": "IL",
@@ -1449,6 +1641,12 @@
       "lat": 39.4279,
       "lon": -87.42253,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Tifton 6",
+      "lat": 31.45901,
+      "lon": -83.52736,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Tiger 13",
@@ -1481,6 +1679,18 @@
       "lat": 32.26845,
       "lon": -95.30872,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC CLASSIC Uniontown 6",
+      "lat": 39.90778,
+      "lon": -79.74675,
+      "source": "osm"
+    },
+    {
+      "name": "AMC Classic Village Mall 6",
+      "lat": 40.17232,
+      "lon": -87.62765,
+      "source": "osm"
     },
     {
       "name": "AMC CLASSIC Vincennes 8",
@@ -2760,6 +2970,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Lake Square 12",
+      "lat": 28.82603,
+      "lon": -81.78436,
+      "source": "osm"
+    },
+    {
       "name": "AMC Lake Worth 14",
       "city": "Fort Worth",
       "state": "TX",
@@ -2846,6 +3062,12 @@
       "lat": 42.42839,
       "lon": -83.43039,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Loews Danbury 16",
+      "lat": 41.41612,
+      "lon": -73.41534,
+      "source": "osm"
     },
     {
       "name": "AMC Longview 10",
@@ -3288,6 +3510,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Oakview Plaza 24",
+      "lat": 41.22522,
+      "lon": -96.12992,
+      "source": "osm"
+    },
+    {
       "name": "AMC Orange 30",
       "city": "Orange",
       "state": "CA",
@@ -3656,6 +3884,12 @@
       "source": "amc-list"
     },
     {
+      "name": "AMC Rockaway 16",
+      "lat": 40.90969,
+      "lon": -74.55806,
+      "source": "osm"
+    },
+    {
       "name": "AMC Rockford 16",
       "city": "Rockford",
       "state": "IL",
@@ -3670,6 +3904,12 @@
       "lat": 33.79246,
       "lon": -118.32956,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Roosevelt Collection 16",
+      "lat": 41.86967,
+      "lon": -87.63276,
+      "source": "osm"
     },
     {
       "name": "AMC Roosevelt Field 8",
@@ -4430,6 +4670,12 @@
       "lat": 38.95681,
       "lon": -77.4008,
       "source": "amc-list"
+    },
+    {
+      "name": "AMC Yorktown 15",
+      "lat": 29.86362,
+      "lon": -95.64848,
+      "source": "osm"
     },
     {
       "name": "Cinema Centre 8",
