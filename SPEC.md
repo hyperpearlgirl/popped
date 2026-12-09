@@ -304,7 +304,7 @@ It includes the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), sin
   - TMDB IDs are filled in by the data build (title + date lookup) and proposed in a pull request for the owner to check.
   - Entries still to fix: **#107** (Dec 7, 2026, "Ink," Netflix) is from comments and needs confirming; **#108** and **#109** are upcoming.
   - Unrevealed entries trigger the "What did you see?" prompt for matching tickets.
-- **Going forward:** Reddit closed self-service API access in November 2025 and now approves new apps by hand, so the plan no longer depends on the Reddit API. Instead, the owner pastes the newest megathread body into a GitHub issue form (works from a phone). A GitHub Action parses it and opens a pull request with the new entries. (Optional later: try reading the subreddit's RSS feed automatically, with the issue form as the backup.)
+- **Going forward:** the owner adds new entries to `data/screen-unseen.csv` by hand for the rest of 2026 (decided Dec 9, 2026). The weekly data build turns the CSV into the site's file. The megathread parser and issue-form workflow (`scripts/parse-megathread.mjs`, `.github/workflows/screen-unseen.yml`) are still in the repo but unused; the issue form itself was deleted.
 - Parser must handle: the body being updated days after the screening, two screenings on one date (match on date **and** Screen vs. Scream), varied date formats ("Sept," "January 05"), missing spaces, mismatched range labels. Match on the title–rating–distributor–date pattern, not the numbers.
 - Assume each screening is the same film nationwide.
 - Screen Unseen tickets count as the real movie for all stats and as a special screening.

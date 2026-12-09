@@ -55,8 +55,11 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 - Megathread parser
 - The full flow in a headless browser, from upload through review to recap, with no errors
 
+**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls, so most films have no Tomatometer yet; options are reading the Tomatometer from the Rotten Tomatoes pages instead, or letting OMDb fill ~100 per run (owner to decide).
+
+**Card designs:** two drafts on the Design canvas https://claude.ai/artifact/LTvWPMGRyyL4H4KHyPTwX9 (now public). Page "Design A": cream/butter/teal with drawn popcorn. Page "Design B (gradients)": Wrapped-style gradients (purple, pink, teal, blue; not yellow-led) with picture slots for the owner's Canva popcorn images. The owner said the main color should not be yellow and she'll make popcorn images in Canva.
+
 **Written but never run against the real services** (my workspace couldn't reach them):
-- Weekly data build: TMDB discover and details, Wikidata distributors via SPARQL, OMDb Tomatometer, Rotten Tomatoes scraping (most likely to break)
 - Reports job
 - Live TMDB lookups
 
@@ -91,7 +94,7 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Suggested next tasks, in order
 
 1. Tune `parsers/amc.js` (and OCR cropping) against the owner's real screenshots. Add their OCR text as test fixtures.
-2. Fix whatever breaks on the first real data build, and check the size of `films.json`.
+2. Settle the Tomatometer source (OMDb's limit hit at 100 calls).
 3. Build the theater map.
 4. Swap in the owner's designs in `cards.js`, keeping `cardContents()` as the content list.
 
@@ -148,4 +151,4 @@ The review screen has a "What was read from each file" section that shows the ra
 
 **Double features and marathons:** each film counts as a movie, and the ticket counts as one special screening.
 
-**Screen Unseen updates:** the Reddit API is closed to new apps, so the owner pastes each megathread into a GitHub issue form, and a pull request opens automatically.
+**Screen Unseen updates:** the owner edits `data/screen-unseen.csv` by hand for the rest of 2026 (decided Dec 9). The weekly data build regenerates `web/data/screen-unseen.json`. The issue form was deleted; its workflow and the megathread parser are unused.
