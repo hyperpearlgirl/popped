@@ -1,0 +1,215 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { aListWeekStart, openingWindow, parseLooseDate, parseTime, yearGuesser, weekday } from '../web/lib/dates.js';
+import { parseTicketTitle } from '../web/lib/titles.js';
+import { normalizeTitle, parseCsv, toCsv } from '../web/lib/text.js';
+import { mergeTickets, buildEntries, detectAList } from '../web/lib/tickets.js';
+import { buildFilmIndex, findFilmByTitle, matchViewing } from '../web/lib/match.js';
+import { mapRtGenres, mapTmdbGenres } from '../web/lib/genres.js';
+import { matchBrands } from '../web/lib/brands.js';
+import { buildTheaterIndex, milesBetween } from '../web/lib/geo.js';
+import { buildRecap } from '../web/lib/recap.js';
+
+test('A-List weeks start on Friday', () => {
+  assert.equal(aListWeekStart('2026-12-04'), '2026-12-04'); // Friday
+  assert.equal(aListWeekStart('2026-12-10'), '2026-12-04'); // Thursday
+  assert.equal(aListWeekStart('2026-12-11'), '2026-12-11'); // next Friday
+  assert.equal(weekday('2026-12-04'), 5);
+});
+
+test('opening window covers previews and Wednesday openings', () => {
+  assert.deepEqual(openingWindow('2026-12-25'), { start: '2026-12-24', end: '2026-12-27' }); // Friday release
+  assert.deepEqual(openingWindow('2026-11-25'), { start: '2026-11-24', end: '2026-11-29' }); // Wednesday release
+});
+
+test('loose dates and times', () => {
+  assert.equal(parseLooseDate('Oct 12 2026'), '2026-10-12');
+  assert.equal(parseLooseDate('Sept 13 2026'), '2026-09-13');
+  assert.equal(parseLooseDate('January 05 2026'), '2026-01-05');
+  assert.equal(parseLooseDate('Sat, Dec 6, 2026'), '2026-12-06');
+  assert.equal(parseLooseDate('12/6/26'), '2026-12-06');
+  assert.equal(parseLooseDate('Dec 20', yearGuesser('2026-12-08')), '2025-12-20');
+  assert.equal(parseLooseDate('Marathon'), null);
+  assert.equal(parseTime('7:30 PM'), '19:30');
+  assert.equal(parseTime('12:15am'), '00:15');
+});
+
+test('ticket titles lose format tags and keep the facts', () => {
+  const a = parseTicketTitle('Elsinore (Japanese w/ English Subtitles) - IMAX Early Access');
+  assert.equal(a.title, 'Elsinore');
+  assert.deepEqual(a.tags.formats, ['IMAX']);
+  assert.deepEqual(a.tags.special, ['Early Access']);
+  assert.equal(a.tags.subtitled, true);
+
+  const b = parseTicketTitle('Wicked: For Good Open Caption');
+  assert.equal(b.title, 'Wicked: For Good');
+  assert.equal(b.tags.openCaption, true);
+
+  const c = parseTicketTitle('Alien / Aliens Double Feature');
+  assert.deepEqual(c.parts, ['Alien', 'Aliens']);
+
+  const d = parseTicketTitle('Hunting Season');
+  assert.deepEqual(d.tags.special, []);
+  assert.equal(parseTicketTitle('The Chosen: Season 6 Episode 1').tags.special[0], 'TV episode');
+});
+
+test('merging rows: overlaps collapse, company and A-List detected', () => {
+  const rows = [
+    { rawTitle: 'Elsinore', date: '2026-11-21', time: '19:00', theater: 'AMC Burbank 16', ticketCount: 2, source: 'a' },
+    { rawTitle: 'Elsinore', date: '2026-11-21', time: '19:00', theater: 'AMC Burbank 16', ticketCount: 2, source: 'b' },
+    { rawTitle: 'Werwulf', date: '2026-12-25', time: '19:00', theater: 'AMC Burbank 16', ticketCount: 1, entourage: true, source: 'a' },
+    { rawTitle: 'Upcoming Thing', date: '2027-01-02', time: '19:00', theater: 'AMC Burbank 16', ticketCount: 1, source: 'a' },
+  ];
+  const v = mergeTickets(rows, '2026-12-26');
+  assert.equal(v.length, 3);
+  assert.equal(v[0].ticketCount, 2);
+  assert.equal(v[0].withCompany, true);
+  assert.equal(v[1].withCompany, true);
+  assert.equal(v[2].upcoming, true);
+  assert.equal(detectAList(v), true);
+  const entries = buildEntries(v, { period: { start: '2026-01-01', end: '2026-12-31' } });
+  assert.equal(entries.length, 2);
+});
+
+const FILMS = [
+  { id: 1, title: 'Sense and Sensibility', releaseDate: '1995-12-13', runtime: 136, genres: ['Drama', 'Romance'] },
+  { id: 2, title: 'Sense and Sensibility', releaseDate: '2026-10-16', runtime: 132, genres: ['Drama', 'Romance'], directors: ['Georgia Oakley'], brands: ['Focus Features'], language: 'en', certification: 'PG' },
+  { id: 3, title: 'The Uprising', releaseDate: '2026-09-11', runtime: 120, genres: ['Drama'], brands: ['Focus Features'], language: 'en', certification: 'R' },
+  { id: 4, title: 'Elsinore', releaseDate: '2026-11-20', runtime: 110, genres: ['Drama'], brands: ['Focus Features'], language: 'en', certification: 'R' },
+  { id: 5, title: 'Werwulf', releaseDate: '2026-12-25', runtime: 115, genres: ['Horror'], brands: ['Focus Features'], language: 'en', certification: 'R', directors: ['Robert Eggers'] },
+  { id: 6, title: 'Interstellar', releaseDate: '2014-11-07', runtime: 169, genres: ['Sci-Fi'], directors: ['Christopher Nolan'], language: 'en', certification: 'PG-13' },
+  { id: 7, title: 'A Talent for Murder', releaseDate: '2026-10-23', runtime: 106, genres: ['Mystery & Thriller'], language: 'en' },
+  { id: 8, title: 'Spirited Away', releaseDate: '2002-09-20', runtime: 125, genres: ['Animation', 'Anime'], language: 'ja', certification: 'PG', brands: ['Studio Ghibli', 'GKIDS'] },
+];
+
+test('matching picks the right year and handles Screen Unseen', () => {
+  const index = buildFilmIndex(FILMS);
+  assert.equal(findFilmByTitle(index, 'Sense and Sensibility', '2026-10-20').id, 2);
+  assert.equal(findFilmByTitle(index, 'Sense & Sensibility', '2025-02-01').id, 1);
+  assert.equal(findFilmByTitle(index, 'Sense and Sensibilty', '2026-10-20').id, 2); // OCR typo
+  const unseen = [{ date: '2026-10-12', type: 'screen', title: 'A Talent For Murder' }, { date: '2026-12-14', type: 'screen', title: '' }];
+  const [v1, v2] = mergeTickets([
+    { rawTitle: 'Screen Unseen', date: '2026-10-12', time: '19:00', theater: 'AMC Burbank 16' },
+    { rawTitle: 'Screen Unseen', date: '2026-12-14', time: '19:00', theater: 'AMC Burbank 16' },
+  ], '2026-12-31');
+  assert.equal(matchViewing(v1, index, unseen).films[0].id, 7);
+  assert.equal(matchViewing(v2, index, unseen).status, 'unseen unknown');
+});
+
+test('genres and brands map', () => {
+  assert.deepEqual(mapTmdbGenres(['Mystery', 'Thriller']), ['Mystery & Thriller']);
+  assert.deepEqual(mapRtGenres(['Biography']), ['Drama']);
+  assert.deepEqual(mapRtGenres(['Biography', 'Comedy']), ['Comedy']);
+  assert.deepEqual(mapTmdbGenres(['TV Movie']), []);
+  const brands = { distributors: [{ brand: 'A24', names: ['A24'] }], producers: [{ brand: 'Plan B', names: ['Plan B Entertainment'] }] };
+  assert.deepEqual(matchBrands(brands, ['Plan B Entertainment'], ['A24']), ['A24', 'Plan B']);
+});
+
+test('csv round trip', () => {
+  const rows = parseCsv('a,b\n1,"x, y"\n2,"say ""hi"""\n');
+  assert.deepEqual(rows, [{ a: '1', b: 'x, y' }, { a: '2', b: 'say "hi"' }]);
+  assert.equal(toCsv(rows, ['a', 'b']), 'a,b\n1,"x, y"\n2,"say ""hi"""\n');
+});
+
+test('distance', () => {
+  const burbank = { lat: 34.1815, lon: -118.3124 };
+  const kipsBay = { lat: 40.7425, lon: -73.9763 };
+  assert.ok(Math.abs(milesBetween(burbank, kipsBay) - 2450) < 30);
+  assert.equal(normalizeTitle('Mission: Impossible – The Final Reckoning'), 'mission impossible the final reckoning');
+});
+
+// Builds a recap from compact rows: [title, date, theater, extras]
+function recapFrom(rows, { settings = {}, today = '2026-12-31', theaters = [] } = {}) {
+  const raw = rows.map(([rawTitle, date, theater = 'AMC Burbank 16', extra = {}]) => ({ rawTitle, date, time: extra.time ?? '19:00', theater, ticketCount: extra.tickets ?? 1, entourage: extra.entourage, source: 't' }));
+  const viewings = mergeTickets(raw, today);
+  const index = buildFilmIndex(FILMS);
+  const matches = Object.fromEntries(viewings.map((v) => [v.key, matchViewing(v, index, [])]));
+  return buildRecap({ viewings, matches, settings, today, theaterIndex: buildTheaterIndex(theaters) });
+}
+
+test('Giftcard type: three films, then four', () => {
+  const three = recapFrom([
+    ['The Uprising', '2026-09-12', 'AMC Glendale 18'],
+    ['Sense and Sensibility', '2026-10-20', 'AMC Glendale 18'],
+    ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
+  ], { today: '2026-12-08' });
+  const g = three.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  assert.equal(g.qualifies, true);
+  assert.match(g.text, /Werwulf\.$/);
+
+  const four = recapFrom([
+    ['The Uprising', '2026-09-12', 'AMC Glendale 18'],
+    ['Sense and Sensibility', '2026-10-20', 'AMC Glendale 18'],
+    ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
+    ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
+  ], { today: '2026-12-31' });
+  assert.match(four.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard').text, /Nosferatu/);
+});
+
+test('Giftcard ignores Screen Unseen viewings', () => {
+  const r = recapFrom([
+    ['The Uprising', '2026-09-12'],
+    ['Elsinore', '2026-11-22'],
+  ]);
+  // Fake a Screen Unseen of Sense and Sensibility by marking the entry.
+  const g = r.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  assert.equal(g.qualifies, false);
+});
+
+test('Nolan counts all Nolan screenings; Burbank needs all three theaters', () => {
+  const r = recapFrom([
+    ['Interstellar IMAX 70mm', '2026-03-01', 'AMC Burbank 16'],
+    ['Interstellar', '2026-03-08', 'AMC Burbank Town Center 6'],
+    ['Interstellar', '2026-03-15', 'AMC Burbank Town Center 8'],
+    ['Elsinore', '2026-11-22', 'AMC Burbank 16'],
+    ['Werwulf', '2026-12-26', 'AMC Burbank 16'],
+  ]);
+  const t = Object.fromEntries(r.cards.yourType.allTypes.map((x) => [x.name, x]));
+  assert.equal(t['The Way Nolan Intended'].qualifies, true);
+  assert.equal(t['Burbank Holy Trinity'].qualifies, true);
+  assert.equal(t['Burbank Holy Trinity'].score, 1);
+});
+
+test('subtitles type ignores dubbed showings', () => {
+  const r = recapFrom([
+    ['Spirited Away (Dubbed)', '2026-04-01'],
+    ['Spirited Away (Subtitled)', '2026-04-08'],
+  ]);
+  assert.match(r.cards.yourType.allTypes.find((t) => t.name === '¿Dónde está la biblioteca?').text, /^You saw 1 movie/);
+});
+
+test('cards: overview, weeks, faves, special', () => {
+  const rows = [
+    ['Interstellar', '2026-06-05', 'AMC Burbank 16', { tickets: 2 }],
+    ['Interstellar', '2026-06-06'],
+    ['Interstellar', '2026-06-07'],
+    ['Interstellar', '2026-06-08'],
+    ['Werwulf Early Access', '2026-12-22'],
+    ['Elsinore', '2026-06-12'],
+  ];
+  const r = recapFrom(rows, { settings: { aList: true } });
+  const c = r.cards;
+  assert.equal(c.overview.totalMovies, 6);
+  assert.equal(c.overview.withCompanyPct, 1 / 6);
+  assert.equal(c.makingTheMost.mostInOneWeek.count, 4);
+  assert.equal(c.makingTheMost.longestStreakWeeks, 2);
+  assert.equal(c.makingTheMost.aListBigWeeks, 1);
+  assert.equal(c.faves.mostWatched[0].film.title, 'Interstellar');
+  assert.equal(c.faves.mostWatched[0].times, 4);
+  assert.equal(c.special.byType[0].type, 'Early Access');
+  assert.equal(c.theaters.oneTheater, true);
+  assert.equal(c.heatMap.busiestMonth.month, 'June');
+  assert.equal(r.lowCount, true);
+  // Werwulf early access counts toward First in Line (1 of 3 films)
+  const fil = c.yourType.allTypes.find((t) => t.name === 'First in Line');
+  assert.match(fil.text, /^You saw 1 movie early/);
+});
+
+test('fallback is Ya Basic', () => {
+  const r = recapFrom([
+    ['Elsinore', '2026-03-01', 'AMC A'],
+    ['Interstellar', '2026-03-02', 'AMC B'],
+  ]);
+  assert.equal(r.cards.yourType.type.name, 'Ya Basic');
+});

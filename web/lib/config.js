@@ -1,0 +1,81 @@
+// All the settings the owner is likely to change live in this file.
+
+export const RECAP_YEAR = 2026;
+
+// Shown on the review screen below this many movies.
+export const MIN_MOVIES_FOR_BEST_RESULTS = 12;
+
+// Browser-only TMDB key for live lookups of films not in the data file
+// (re-releases, older films). This key is visible to anyone who reads the
+// site's code. Use a separate key from the one in GitHub secrets.
+export const TMDB_BROWSER_KEY = '';
+
+// Google Apps Script web app URL for missing-movie and missing-theater reports.
+// Leave empty to turn reports off.
+export const REPORT_URL = '';
+
+export const SITE_ADDRESS = '';
+
+export const MAP_RADIUS_MILES = 25;
+export const FAR_THEATER_MIN_MILES = 25;
+
+// Moviegoer type thresholds. Adjust after real people use it.
+export const THRESHOLDS = {
+  aListLegendWeeks: 8,          // weeks with 4+ movies (A-List only)
+  aListWeekMovies: 4,
+  firstInLinePct: 0.40,         // share of films seen early or opening weekend
+  a24Viewings: 10,
+  withCompanyPct: 0.50,
+  repeatFilms: 2,               // films seen 3+ times
+  repeatTimes: 3,
+  unseens: 3,
+  nolanViewings: 3,
+  bookFilms: 4,
+  subtitledFilms: 5,
+  privateRentals: 1,
+  burbankViewings: 5,
+  kipsBayViewings: 4,
+  homeTheaterPct: 0.70,
+  summerPct: 0.50,              // must be over this
+  familyRatedPct: 0.60,
+  accessibilityViewings: 3,
+  passportFilms: 3,
+};
+
+export const BURBANK_THEATERS = [
+  'AMC Burbank 16',
+  'AMC Burbank Town Center 6',
+  'AMC Burbank Town Center 8',
+];
+
+export const KIPS_BAY_THEATER = 'AMC Kips Bay 15';
+
+export const NOLAN = 'Christopher Nolan';
+
+// Fall 2026 AMC & Focus Features Passport.
+export const PASSPORT = {
+  required: [
+    { title: 'The Uprising', releaseDate: '2026-09-11' },
+    { title: 'Sense and Sensibility', releaseDate: '2026-10-16' },
+    { title: 'Elsinore', releaseDate: '2026-11-20' },
+  ],
+  bonus: { title: 'Werwulf', releaseDate: '2026-12-25' },
+  // Hand-edited guess. After this date the "go see Werwulf" text changes.
+  bonusLastDayInTheaters: '2027-02-15',
+};
+
+// Ticket title words that mark a special screening, and the type they map to.
+export const SPECIAL_SCREENING_TYPES = [
+  'Screen Unseen',
+  'Scream Unseen',
+  'Early Access',
+  'Fan Event',
+  'Fan Faves',
+  'Sneak Peek',
+  'Q&A',
+  'Marathon',
+  'Double Feature',
+  'Private rental',
+  'TV episode',
+  'Other',
+];

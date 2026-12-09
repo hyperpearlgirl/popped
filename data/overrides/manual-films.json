@@ -1,0 +1,4 @@
+{
+  "_note": "Films added or fixed by hand. Keyed by TMDB ID. Any field here replaces the built value. 'needsCheck: true' marks entries from user reports that the owner hasn't verified. Fields: title, releaseDate, runtime, genres (Popped genre names), directors, cast, brands, language, certification, basedOnBook, tomatometer, audienceScore, aliases (other ticket titles).",
+  "films": {}
+}

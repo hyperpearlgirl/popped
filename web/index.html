@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Popped: your year at the movies</title>
+  <meta name="description" content="A yearly recap of your trips to the movies. Your tickets never leave your device.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>Popped 🍿</h1>
+  </header>
+
+  <main>
+    <section id="start">
+      <h2>Your <span id="year"></span> at the movies</h2>
+      <p>Upload screenshots of your AMC ticket history (from the app or the website) or PDFs of your orders.</p>
+      <p class="muted small">Everything is read on your phone. Your tickets never leave your device.</p>
+      <p id="data-note" class="note small" hidden>Film data hasn't been built yet, so movies won't match until the first weekly data update runs.</p>
+      <label class="upload">
+        <input id="files" type="file" accept="image/*,application/pdf" multiple>
+        <span>Choose screenshots or PDFs</span>
+      </label>
+    </section>
+
+    <section id="upload" hidden>
+      <h2>Reading your tickets</h2>
+      <p class="muted small">The first screenshot takes longest while the reader downloads.</p>
+      <ul id="upload-log"></ul>
+    </section>
+
+    <section id="review" hidden>
+      <h2>Check your movies</h2>
+      <p id="review-summary"></p>
+      <p id="low-count" class="note small" hidden>Popped works best with at least 12 movies. You can still make your recap.</p>
+      <div class="settings">
+        <label><input id="alist" type="checkbox"> I'm an A-List member</label>
+        <label><input id="prev-dec" type="checkbox"> <span id="prev-dec-label"></span></label>
+      </div>
+      <div class="actions">
+        <label class="upload small-btn">
+          <input id="more-files" type="file" accept="image/*,application/pdf" multiple>
+          <span>Add more</span>
+        </label>
+        <button id="generate" class="primary">Generate</button>
+      </div>
+      <p id="match-status" class="muted small"></p>
+      <ul id="review-list"></ul>
+      <details class="small">
+        <summary>What was read from each file</summary>
+        <div id="read-log"></div>
+      </details>
+      <button id="start-over" class="link">Start over</button>
+    </section>
+
+    <section id="recap" hidden>
+      <div class="actions">
+        <button id="back">Back</button>
+        <button id="save-all" class="primary">Save all</button>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <footer class="small muted">
+    <p>Not affiliated with AMC Theatres.</p>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Theater locations © OpenStreetMap contributors.</p>
+    <p>Screen Unseen list compiled by u/AKnightOfTheNew on r/AMCsAList.</p>
+    <p>On iPhone, Safari may clear saved data after about 7 days without a visit unless you add Popped to your Home Screen.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

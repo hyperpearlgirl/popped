@@ -1,0 +1,37 @@
+# Daily: reads new missing-movie reports from the Google Apps Script and opens a
+# pull request. Needs secrets REPORTS_URL, REPORTS_TOKEN, TMDB_API_KEY.
+name: Missing-movie reports
+on:
+  schedule:
+    - cron: '41 13 * * *'   # daily, 5:41 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run reports
+        env:
+          REPORTS_URL: ${{ secrets.REPORTS_URL }}
+          REPORTS_TOKEN: ${{ secrets.REPORTS_TOKEN }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - name: Check for a summary
+        id: body
+        run: test -f reports-pr-body.md && echo "has=true" >> "$GITHUB_OUTPUT" || echo "has=false" >> "$GITHUB_OUTPUT"
+      - if: steps.body.outputs.has == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: reports/update
+          title: "Missing-movie reports"
+          commit-message: "Add films from missing-movie reports"
+          body-path: reports-pr-body.md
+          add-paths: |
+            data/overrides/manual-films.json
+            data/theaters-manual.json
+            data/reports-state.json
