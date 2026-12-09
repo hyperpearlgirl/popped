@@ -8,7 +8,7 @@ export const MIN_MOVIES_FOR_BEST_RESULTS = 12;
 // Browser-only TMDB key for live lookups of films not in the data file
 // (re-releases, older films). This key is visible to anyone who reads the
 // site's code. Use a separate key from the one in GitHub secrets.
-export const TMDB_BROWSER_KEY = '';
+export const TMDB_BROWSER_KEY = '478c47937904706d66aa9053e7cb64ce';
 
 // Google Apps Script web app URL for missing-movie and missing-theater reports.
 // Leave empty to turn reports off.
