@@ -1,7 +1,7 @@
 // Helpers for building web/data/theaters.json. See scripts/build-theaters.mjs.
 
 import { parseCsv } from '../../web/lib/text.js';
-import { theaterKey, milesBetween } from '../../web/lib/geo.js';
+import { theaterKey } from '../../web/lib/geo.js';
 
 // A few names in the AMC list have directions after a comma:
 // "AMC Burbank 16, On First Between Magnolia and Orange Grove" → "AMC Burbank 16".
@@ -39,12 +39,11 @@ export function theatersFromOsm(data) {
   return out;
 }
 
-// Within this distance, an OpenStreetMap theater is taken to be one the list already has
-// (often under an older name, like "Grapevine Mills 30" for "Grapevine Mills 24").
-const SAME_PLACE_MILES = 0.6;
-
 // Combines the sources. The AMC list comes first. OpenStreetMap only adds theaters the list
-// doesn't have: same name, or a theater within SAME_PLACE_MILES, counts as already there. The
+// doesn't have: only the same name (after dropping "AMC", "Dine-In" and the like) counts as
+// already there. There is no distance check: some AMCs, like the Burbank ones, are a block apart.
+// An OpenStreetMap entry under an old name ("Grapevine Mills 30") is kept; it does no harm,
+// because tickets are matched to theaters by name, never by location. The
 // hand-edited file goes on top and wins for whatever fields it sets.
 export function mergeTheaters({ list = [], osm = [], manual = [] }) {
   const byKey = new Map();
@@ -53,8 +52,6 @@ export function mergeTheaters({ list = [], osm = [], manual = [] }) {
   for (const t of osm) {
     const k = theaterKey(t.name);
     if (byKey.has(k)) continue;
-    const near = [...byKey.values()].some((b) => b.lat != null && milesBetween(b, t) < SAME_PLACE_MILES);
-    if (near) continue;
     byKey.set(k, { ...t });
     osmAdded++;
   }

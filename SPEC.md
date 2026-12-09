@@ -294,7 +294,7 @@ Films not in the data file (re-releases, older films) are looked up on TMDB from
 A file of AMC theater coordinates, built from three sources in order:
 
 1. **AMC's own theater list** (554 US theaters with coordinates, collected from amctheatres.com on March 17, 2024), from [github.com/stiles/locations](https://github.com/stiles/locations) under the MIT License. Saved as `data/amc-theaters-list.csv`.
-2. **OpenStreetMap** adds AMCs the list doesn't have, such as theaters opened since 2024 (credit required if any are used).
+2. **OpenStreetMap** adds AMCs the list doesn't have, such as theaters opened since 2024 (credit required if any are used). Duplicates are caught by name only, never by distance, because some AMCs (like the three in Burbank) are a block apart. Tickets are matched to theaters by name.
 3. **Hand fixes** in `data/theaters-manual.json` win over both.
 
 It includes the three Burbank theaters and AMC Kips Bay 15 (closed in 2026), since badges depend on them.
