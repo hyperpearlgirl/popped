@@ -55,26 +55,49 @@ export function overview(entries) {
   };
 }
 
-// ---- Card 2 ----
-export function heatMap(entries, period) {
-  const byDay = new Map();
-  for (const e of entries) byDay.set(e.date, (byDay.get(e.date) ?? 0) + 1);
-  const firstWeek = aListWeekStart(period.start);
-  const weeks = [];
-  for (let w = firstWeek; w <= period.end; w = addDays(w, 7)) {
-    weeks.push(Array.from({ length: 7 }, (_, i) => {
-      const date = addDays(w, i);
-      const inPeriod = date >= period.start && date <= period.end;
-      return { date, count: inPeriod ? byDay.get(date) ?? 0 : null };
-    }));
+// ---- Card 2: Kernels of Truth ----
+// Weekdays in A-List week order, Friday first.
+const WEEK_ORDER = [5, 6, 0, 1, 2, 3, 4];
+
+// months: the 12 months of the recap period in order, each with its movie count and its size
+// relative to the busiest month (0–1), for the 2×6 month grid.
+// weekdays: one per day of the week, with total movies and the average per that weekday
+// (movies ÷ how many of that weekday fell in the period, up to today), shaded relative to the top average.
+export function monthsAndDays(entries, period, today = period.end) {
+  const monthCounts = new Map();
+  const dayCounts = new Map();
+  for (const e of entries) {
+    const m = e.date.slice(0, 7);
+    monthCounts.set(m, (monthCounts.get(m) ?? 0) + 1);
+    dayCounts.set(weekday(e.date), (dayCounts.get(weekday(e.date)) ?? 0) + 1);
   }
-  const months = tally(entries, (e) => e.date.slice(0, 7), (e) => e.date);
-  const days = tally(entries, (e) => weekday(e.date), (e) => e.date);
-  const busiest = months[0];
-  const fav = days[0];
+
+  const months = [];
+  for (let d = period.start; d <= period.end && months.length < 12; ) {
+    const key = d.slice(0, 7);
+    months.push({ key, month: MONTH_NAMES[monthOf(d) - 1], year: Number(d.slice(0, 4)), count: monthCounts.get(key) ?? 0 });
+    const [y, mo] = [Number(d.slice(0, 4)), monthOf(d)];
+    d = mo === 12 ? `${y + 1}-01-01` : `${y}-${String(mo + 1).padStart(2, '0')}-01`;
+  }
+  const maxMonth = Math.max(0, ...months.map((m) => m.count));
+  for (const m of months) m.size = maxMonth ? m.count / maxMonth : 0;
+
+  const last = today < period.end ? today : period.end;
+  const daysInPeriod = new Map();
+  for (let d = period.start; d <= last; d = addDays(d, 1)) daysInPeriod.set(weekday(d), (daysInPeriod.get(weekday(d)) ?? 0) + 1);
+  const weekdays = WEEK_ORDER.map((i) => {
+    const count = dayCounts.get(i) ?? 0;
+    const days = daysInPeriod.get(i) ?? 0;
+    return { day: WEEKDAY_NAMES[i], count, days, average: days ? count / days : 0 };
+  });
+  const maxAvg = Math.max(0, ...weekdays.map((w) => w.average));
+  for (const w of weekdays) w.shade = maxAvg ? w.average / maxAvg : 0;
+
+  const busiest = tally(entries, (e) => e.date.slice(0, 7), (e) => e.date)[0];
+  const fav = tally(entries, (e) => weekday(e.date), (e) => e.date)[0];
   return {
-    weeks,
-    maxPerDay: Math.max(0, ...byDay.values()),
+    months,
+    weekdays,
     busiestMonth: busiest ? { month: MONTH_NAMES[monthOf(busiest.key + '-01') - 1], year: Number(busiest.key.slice(0, 4)), count: busiest.count } : null,
     favoriteDay: fav ? { day: WEEKDAY_NAMES[fav.key], count: fav.count } : null,
   };

@@ -3,7 +3,7 @@
 import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS } from './config.js';
 import { recapPeriod } from './dates.js';
 import { buildEntries } from './tickets.js';
-import { overview, heatMap, makingTheMost, theaterStats, faves, genreStats, specialShowings, averageScores } from './stats.js';
+import { overview, monthsAndDays, makingTheMost, theaterStats, faves, genreStats, specialShowings, averageScores } from './stats.js';
 import { pickType } from './types.js';
 
 export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, theaterIndex = new Map(), today }) {
@@ -18,10 +18,11 @@ export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, 
   return {
     period,
     year: settings.recapYear ?? RECAP_YEAR,
+    name: String(settings.name ?? '').trim(),
     lowCount: entries.length < MIN_MOVIES_FOR_BEST_RESULTS,
     cards: {
       overview: overview(entries),
-      heatMap: heatMap(entries, period),
+      monthsAndDays: monthsAndDays(entries, period, today),
       makingTheMost: makingTheMost(entries, { aList }),
       theaters,
       faves: faves(entries),
