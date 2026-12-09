@@ -386,11 +386,12 @@ function monthGrid(months) {
     )));
 }
 
-// One square per weekday, shaded by average movies that day.
+// One bucket per weekday. The busiest day is full; other days fill from the bottom in
+// proportion to their average, and a day with no movies stays all faded.
 function weekdayGrid(days) {
   return h('div', { class: 'day-grid' }, days.map((d) =>
     h('div', { class: 'dg-cell', title: `${d.day}: ${d.count} movies, ${d.average.toFixed(2)} on average` },
-      h('span', { class: 'dg-box', style: `opacity:${0.12 + 0.88 * d.shade}` }),
+      h('span', { class: 'dg-box' }, h('span', { class: 'dg-fill', style: `height:${Math.round(d.shade * 100)}%` })),
       h('span', { class: 'mg-label' }, d.day.slice(0, 3)),
     )));
 }

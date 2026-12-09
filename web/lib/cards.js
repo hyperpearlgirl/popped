@@ -2,7 +2,7 @@
 // whole flow (stats → images → share) works now. The owner's designs replace drawCard()
 // once they're ready; cardContents() stays as the list of what each card shows.
 
-import { genreLine } from './genres.js';
+import { genreLine, genrePlural } from './genres.js';
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 const shortDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -72,13 +72,13 @@ export function cardContents(recap) {
     id: 'genres',
     title: 'Your Taste',
     rows: g.breakdown.map((b) => [b.genre, pct(b.pct)]),
-    note: g.top ? `${g.top.line} ${pct(g.top.pct)} of your movies were ${g.top.genre}.` : '',
+    note: g.top ? `${g.top.line} ${pct(g.top.pct)} of the movies you saw were ${genrePlural(g.top.genre)}.` : '',
   });
 
   if (c.special.show) {
     out.push({
       id: 'special',
-      title: 'Did you get your free refill?',
+      title: 'Did you use the free refill?',
       rows: [
         ...c.special.byType.map((x) => [x.type, String(x.count)]),
         ...c.special.list.slice(0, 8).map((x) => [x.title, `${x.type} · ${shortDate(x.date)}`]),
@@ -154,12 +154,16 @@ export function drawCard(card, { siteAddress = '' } = {}) {
     y += 2 * (cell + 40) + 20;
   }
   if (card.weekdays) {
-    // One square per weekday, shaded by average movies that day.
+    // One bucket per weekday: faded box, filled from the bottom by average (busiest day = full).
     const cell = Math.floor((W - 160) / 7);
     card.weekdays.forEach((d, i) => {
       const x = 80 + i * cell;
-      ctx.fillStyle = `rgba(255, 214, 10, ${0.08 + 0.92 * d.shade})`;
-      ctx.fillRect(x + 4, y, cell - 8, cell - 8);
+      const side = cell - 8;
+      ctx.fillStyle = 'rgba(255, 214, 10, 0.3)';
+      ctx.fillRect(x + 4, y, side, side);
+      const filled = Math.round(side * d.shade);
+      ctx.fillStyle = 'rgb(255, 214, 10)';
+      ctx.fillRect(x + 4, y + side - filled, side, filled);
       ctx.fillStyle = '#bbbbbb';
       ctx.font = '28px system-ui, sans-serif';
       ctx.fillText(d.day.slice(0, 3), x + cell / 2, y + cell + 4);

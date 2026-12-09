@@ -1,27 +1,27 @@
 // Popped genres, their card lines, and how Rotten Tomatoes and TMDB genres map to them.
 
 export const GENRES = [
-  { name: 'Action', line: '💥💥💥', rt: ['Action'], tmdb: ['Action'] },
-  { name: 'Adventure', line: 'Are you ready for this?', rt: ['Adventure'], tmdb: ['Adventure'] },
-  { name: 'Animation', line: "That's all, folks!", rt: ['Animation'], tmdb: ['Animation'] },
-  { name: 'Anime', line: 'コレハニホンゴノランダムナブンデス。', rt: ['Anime'], tmdb: [] },
-  { name: 'Comedy', line: 'Yeah, yeah, laugh it up.', rt: ['Comedy'], tmdb: ['Comedy'] },
-  { name: 'Crime', line: 'Do you have an alibi?', rt: ['Crime'], tmdb: ['Crime'] },
-  { name: 'Documentary', line: 'You can handle the truth!', rt: ['Documentary'], tmdb: ['Documentary'] },
-  { name: 'Drama', line: 'Somehow, heartbreak feels good in a place like this.', rt: ['Drama'], tmdb: ['Drama'] },
-  { name: 'Faith & Spiritual', line: '🙏 Amen.', rt: ['Faith & Spiritual'], tmdb: [] },
-  { name: 'Fantasy', line: 'We come to this place for magic.', rt: ['Fantasy'], tmdb: ['Fantasy'] },
-  { name: 'Holiday', line: 'Ho ho ho!', rt: ['Holiday'], tmdb: [] },
-  { name: 'Horror', line: 'You seem well-adjusted.', rt: ['Horror'], tmdb: ['Horror'] },
-  { name: 'Kids & Family', line: 'Aww, how sweet!', rt: ['Kids & Family'], tmdb: ['Family'] },
-  { name: 'LGBTQ+', line: '🌈', rt: ['LGBTQ+'], tmdb: [] },
-  { name: 'Music & Musical', line: 'Sound you can feel.', rt: ['Music', 'Musical'], tmdb: ['Music'] },
-  { name: 'Mystery & Thriller', line: "They'll keep you guessing.", rt: ['Mystery & Thriller'], tmdb: ['Mystery', 'Thriller'] },
-  { name: 'Romance', line: 'Love 💕 is in the air', rt: ['Romance'], tmdb: ['Romance'] },
-  { name: 'Sci-Fi', line: "Going somewhere you've never been before?", rt: ['Sci-Fi'], tmdb: ['Science Fiction'] },
-  { name: 'Sports', line: 'One, two, hike!', rt: ['Sports'], tmdb: [] },
-  { name: 'War', line: 'Hi Dad.', rt: ['War'], tmdb: ['War'] },
-  { name: 'Western', line: 'Yee-haw 🤠', rt: ['Western'], tmdb: ['Western'] },
+  { name: 'Action', plural: 'action films', line: '💥💥💥', rt: ['Action'], tmdb: ['Action'] },
+  { name: 'Adventure', plural: 'adventure films', line: 'Are you ready for this?', rt: ['Adventure'], tmdb: ['Adventure'] },
+  { name: 'Animation', plural: 'animated films', line: "That's all, folks!", rt: ['Animation'], tmdb: ['Animation'] },
+  { name: 'Anime', plural: 'anime', line: 'コレハニホンゴノランダムナブンデス。', rt: ['Anime'], tmdb: [] },
+  { name: 'Comedy', plural: 'comedies', line: 'Yeah, yeah, laugh it up.', rt: ['Comedy'], tmdb: ['Comedy'] },
+  { name: 'Crime', plural: 'crime films', line: 'Do you have an alibi?', rt: ['Crime'], tmdb: ['Crime'] },
+  { name: 'Documentary', plural: 'documentaries', line: 'You can handle the truth!', rt: ['Documentary'], tmdb: ['Documentary'] },
+  { name: 'Drama', plural: 'dramas', line: 'Somehow, heartbreak feels good in a place like this.', rt: ['Drama'], tmdb: ['Drama'] },
+  { name: 'Faith & Spiritual', plural: 'faith and spiritual films', line: '🙏 Amen.', rt: ['Faith & Spiritual'], tmdb: [] },
+  { name: 'Fantasy', plural: 'fantasy films', line: 'We come to this place for magic.', rt: ['Fantasy'], tmdb: ['Fantasy'] },
+  { name: 'Holiday', plural: 'holiday films', line: 'Ho ho ho!', rt: ['Holiday'], tmdb: [] },
+  { name: 'Horror', plural: 'horror films', line: 'You seem well-adjusted.', rt: ['Horror'], tmdb: ['Horror'] },
+  { name: 'Kids & Family', plural: 'kids and family films', line: 'Aww, how sweet!', rt: ['Kids & Family'], tmdb: ['Family'] },
+  { name: 'LGBTQ+', plural: 'LGBTQ+ films', line: '🌈', rt: ['LGBTQ+'], tmdb: [] },
+  { name: 'Music & Musical', plural: 'musicals and music films', line: 'Sound you can feel.', rt: ['Music', 'Musical'], tmdb: ['Music'] },
+  { name: 'Mystery & Thriller', plural: 'mysteries and thrillers', line: "They'll keep you guessing.", rt: ['Mystery & Thriller'], tmdb: ['Mystery', 'Thriller'] },
+  { name: 'Romance', plural: 'romances', line: 'Love 💕 is in the air', rt: ['Romance'], tmdb: ['Romance'] },
+  { name: 'Sci-Fi', plural: 'sci-fi films', line: "Going somewhere you've never been before?", rt: ['Sci-Fi'], tmdb: ['Science Fiction'] },
+  { name: 'Sports', plural: 'sports films', line: 'One, two, hike!', rt: ['Sports'], tmdb: [] },
+  { name: 'War', plural: 'war films', line: 'Hi Dad.', rt: ['War'], tmdb: ['War'] },
+  { name: 'Western', plural: 'westerns', line: 'Yee-haw 🤠', rt: ['Western'], tmdb: ['Western'] },
 ];
 
 // Tags that are ignored. If nothing else is left, the film counts as Drama.
@@ -30,6 +30,12 @@ const FALLS_BACK_TO_DRAMA = ['Biography', 'History'];
 const byName = new Map(GENRES.map((g) => [g.name, g]));
 const fromRt = new Map(GENRES.flatMap((g) => g.rt.map((r) => [r.toLowerCase(), g.name])));
 const fromTmdb = new Map(GENRES.flatMap((g) => g.tmdb.map((t) => [t.toLowerCase(), g.name])));
+
+// Plural forms for "##% of the movies you saw were [plural]." Only westerns, dramas,
+// and comedies are the owner's wording; the rest are draft.
+export function genrePlural(name) {
+  return byName.get(name)?.plural ?? String(name).toLowerCase();
+}
 
 export function genreLine(name) {
   return byName.get(name)?.line ?? '';

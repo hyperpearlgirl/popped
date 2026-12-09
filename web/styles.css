@@ -68,7 +68,8 @@ input[type=text], input[type=number], input[type=date], select {
 .mg-cell, .dg-cell { min-width: 0; display: grid; justify-items: center; align-content: end; gap: 2px; }
 .mg-cell { aspect-ratio: 1 / 1.25; }
 .mg-box { aspect-ratio: 1; background: #e8b400; border-radius: 3px; }
-.dg-box { width: 100%; aspect-ratio: 1; background: #e8b400; border-radius: 3px; }
+.dg-box { width: 100%; aspect-ratio: 1; background: rgba(232, 180, 0, 0.3); border-radius: 3px; position: relative; overflow: hidden; }
+.dg-fill { position: absolute; left: 0; right: 0; bottom: 0; background: #e8b400; }
 .mg-label { font-size: 12px; color: var(--muted, #777); }
 footer { margin-top: 48px; padding-bottom: 32px; }
 footer p { margin: 4px 0; }

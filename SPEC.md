@@ -115,7 +115,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - Busiest month, with its movie count ("October (9 movies)")
 - **Month grid:** 2×6, one square per month of the recap period in order. A month's square is bigger the more movies were seen that month.
 - Favorite day of the week, with its movie count ("Fridays (14)")
-- **Day-of-week grid:** one square per weekday, Monday first (the owner's design), each a popcorn bucket that looks fuller on busier days, shaded by the average movies on that weekday (movies ÷ how many of that weekday fell in the period, up to today).
+- **Day-of-week grid:** one square per weekday, Monday first (the owner's design), each a popcorn bucket. The weekday with the highest average is fully opaque; every other day's bucket is opaque from the bottom up in proportion to its average (average ÷ top average), with the rest semi-transparent; a day with no movies is all semi-transparent (owner, Dec 9). Average = movies ÷ how many of that weekday fell in the period, up to today.
 
 ### 3. Got your fill?
 
@@ -145,11 +145,11 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 ### 6. Your Taste
 
-- Top genre with its line from the genre table: "[Line] ##% of your movies were [genre]."
+- Top genre with its line from the genre table: "[Line] ##% of the movies you saw were [genre, plural]." (Owner's wording, Dec 9: westerns, dramas, comedies. Other plurals in `genres.js` are draft.)
 - Genre breakdown: percent of films in each genre, top 5 shown. A film can have several genres, so the percentages add up to more than 100%. A pie chart won't work; bars or a list will.
 - Per film (each film counts once), like the Faves categories.
 
-### 7. Did you get your free refill? (only if the user has any)
+### 7. Did you use the free refill? (only if the user has any)
 
 - Count of special screenings by type, including Screen Unseen and Scream Unseen
 - List of those screenings
@@ -228,7 +228,7 @@ Rules:
 
 Primary source: Rotten Tomatoes genres (read by the data build). Backup if scraping fails: TMDB genres, mapped as shown. A film that maps to the same Popped genre twice (e.g., TMDB Mystery and Thriller) counts once.
 
-Format: "[Line] ##% of your movies were [genre]." (Percent of films.)
+Format: "[Line] ##% of the movies you saw were [genre, plural]." (Owner's wording, Dec 9: westerns, dramas, comedies. Other plurals in `genres.js` are draft.) (Percent of films.)
 
 | Genre | Line | TMDB backup |
 | :---- | :---- | :---- |
@@ -370,7 +370,7 @@ Work that doesn't depend on card designs comes first.
 ## Still open
 
 - **Design motif:** popcorn, popcorn kernels, and popcorn buckets.
-- **Design direction (Dec 9, 2026):** the owner's cover design as is; for the cards, Design B's gradient look plus the owner's Canva graphics (popcorn bucket character, popcorn photos, kernel, bucket, icons, rosette, salt shaker); the map in Design A's style but in the new colors. Her palette: pink #FD9DC3, lavender #8E8DF3, royal blue #2438C8, cerulean #026BB4, mint #8EE0BE, cream #FFF3DB, navy #1B1240, red-orange #E8472B, orange #FFB86B. Headings in Fraunces, labels in IBM Plex Mono.
+- **Design direction (Dec 9, 2026):** the owner's cover design as is; for the cards, Design B's gradient look plus the owner's Canva graphics (popcorn bucket character, popcorn photos, kernel, bucket, icons, rosette, salt shaker); the map in Design A's style but in the new colors. Her palette: pink #FD9DC3, lavender #8E8DF3, royal blue #2438C8, cerulean #026BB4, mint #8EE0BE, cream #FFF3DB, navy #1B1240, red-orange #E8472B, orange #FFB86B. Fonts as in Design B (owner, Dec 9): Syne titles, Oswald numbers and names, IBM Plex Mono labels, Work Sans body, Fraunces italic accents. Text colors darkened to meet WCAG contrast. The popcorn bucket character will be her animated GIF.
 - **Site address:** not chosen. The owner may buy popped.fyi; don't show it yet.
 - **Badges:** placement on the last card not decided.
 - **Fonts the owner likes:** Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans. All five are free Google Fonts under the SIL Open Font License, so they can be stored in the repo and used for any text, including text that changes. All have the characters the cards need (¿, ×, ·, accented letters). None has emoji or Japanese, so those need a backup font.
