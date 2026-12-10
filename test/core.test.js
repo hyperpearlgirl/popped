@@ -351,3 +351,21 @@ test('Hot Spots map: the most-visited theater plus the 4 closest others', async 
     assert.ok(x >= 0 && x <= MAP_W && y >= 0 && y <= MAP_H, t.name);
   }
 });
+
+test('OMDb records become film records (TV screenings, small films)', async () => {
+  const { omdbToFilm } = await import('../web/lib/live.js');
+  const f = omdbToFilm({
+    Title: 'Heated Rivalry', Year: '2025–', Rated: 'TV-MA', Released: '28 Nov 2025', Runtime: '50 min',
+    Genre: 'Drama, Romance, Sport', Director: 'N/A', Writer: 'Rachel Reid (based on the novel by)', Actors: 'Hudson Williams, Connor Storrie',
+    Language: 'English', Ratings: [{ Source: 'Rotten Tomatoes', Value: '93%' }], Production: 'N/A', Type: 'series', imdbID: 'tt0000001',
+  }, { brandList: [] });
+  assert.equal(f.id, 'omdb:tt0000001');
+  assert.equal(f.releaseDate, '2025-11-28');
+  assert.equal(f.runtime, 50);
+  assert.deepEqual(f.genres.sort(), ['Drama', 'Romance', 'Sports']);
+  assert.deepEqual(f.directors, []);
+  assert.equal(f.tomatometer, 93);
+  assert.equal(f.language, 'en');
+  assert.equal(f.basedOnBook, true);
+  assert.equal(f.kind, 'series');
+});

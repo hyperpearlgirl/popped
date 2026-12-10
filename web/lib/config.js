@@ -9,6 +9,11 @@ export const MIN_MOVIES_FOR_BEST_RESULTS = 12;
 // (re-releases, older films). This key is visible to anyone who reads the
 // site's code. Use a separate key from the one in GitHub secrets.
 export const TMDB_BROWSER_KEY = '478c47937904706d66aa9053e7cb64ce';
+// OMDb key for the browser: used only when TMDB finds nothing (TV screenings, small films).
+// Anyone can see it, like the TMDB key above. Empty = OMDb is skipped. Free keys allow
+// 1,000 lookups a day for everyone combined; each user's results are saved, so a film is
+// looked up once per person.
+export const OMDB_BROWSER_KEY = '';
 
 // Google Apps Script web app URL for missing-movie and missing-theater reports.
 // Leave empty to turn reports off.

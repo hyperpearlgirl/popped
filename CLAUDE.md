@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 42 tests passed as of Dec 9, 2026 (late).
+- Run `npm test` (Node 22, built-in test runner) before every push. All 43 tests passed as of Dec 10, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -70,7 +70,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 
 **Written but never run against the real services** (my workspace couldn't reach them):
 - Reports job
-- Live TMDB lookups
+- Live TMDB lookups and the OMDb fallback
 
 Expect fixes on their first real runs.
 
@@ -89,7 +89,7 @@ The review screen has a "What was read from each file" section that shows the ra
 The README's setup checklist was brought up to date Dec 10 (done items ticked). Still open:
 
 1. Set up the Apps Script (missing-movie reports) and put its address in `config.js` → `REPORT_URL` (empty, so the daily reports job finds nothing).
-2. Delete the old `OMDB_API_KEY` secret.
+2. Put an OMDb key in `config.js` → `OMDB_BROWSER_KEY` (browser fallback, added Dec 10). The old `OMDB_API_KEY` secret is unused and can be deleted.
 3. Renew `ASSETS_TOKEN` before the expiry date she picked (otherwise the deploy fails its graphics check).
 4. Make the design canvas private again (it shows the licensed graphics).
 5. Send the revised **card designs**, following SPEC.md's "Still open" notes.
@@ -160,7 +160,7 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Film data build** covers the 80 most popular US releases per month (`FILMS_PER_MONTH` in `scripts/build-data.mjs`), plus Screen Unseen and manual films. Other films come from live lookups. Slow steps stop after 3 hours so the run still saves.
 
-**Live TMDB lookups** are on, using a TMDB key that's visible in the site code.
+**Live TMDB lookups** are on, using a TMDB key that's visible in the site code. **OMDb fallback** (owner, Dec 10): when TMDB finds nothing, `live.js` asks OMDb (`OMDB_BROWSER_KEY`, also public; empty = skipped): exact title of any type (movie, series, episode), then the part before a colon ("Heated Rivalry: Episodes 1 & 2" → the series). OMDb records get ids like `omdb:tt…`, IMDb genres mapped by `mapOmdbGenres()`, and the Tomatometer from OMDb's ratings. Saved lookups use the key prefix `live2:` so misses from before the fallback are retried. Never tested against the real OMDb from here.
 
 **Future tickets** (dated after today) are marked upcoming and left out of every stat; they count once their date passes (confirmed Dec 9).
 

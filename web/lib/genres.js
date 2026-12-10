@@ -55,3 +55,7 @@ function mapWith(table, sourceGenres) {
 
 export const mapRtGenres = (g) => mapWith(fromRt, g);
 export const mapTmdbGenres = (g) => mapWith(fromTmdb, g);
+
+// OMDb uses IMDb's genre names ("Sci-Fi", "Family", "Sport", "Mystery", …).
+const OMDB_TO_RT = { family: 'Kids & Family', sport: 'Sports', mystery: 'Mystery & Thriller', thriller: 'Mystery & Thriller' };
+export const mapOmdbGenres = (g) => mapWith(fromRt, (g ?? []).map((x) => OMDB_TO_RT[String(x).trim().toLowerCase()] ?? x));
