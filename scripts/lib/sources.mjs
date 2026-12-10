@@ -105,14 +105,19 @@ function rtSlug(title) {
 
 export async function rottenTomatoes(title, year) {
   const slug = rtSlug(title);
-  for (const path of [`${slug}_${year}`, slug]) {
+  const paths = [`${slug}_${year}`, slug];
+  // Some pages drop a leading "The" ("/m/sound_of_music").
+  if (slug.startsWith('the_')) paths.push(`${slug.slice(4)}_${year}`, slug.slice(4));
+  for (const path of paths) {
     const res = await fetchWithRetry(`https://www.rottentomatoes.com/m/${path}`, { minGapMs: 1500, retries: 1 });
     if (!res.ok) continue;
     const html = await res.text();
     const parsed = parseRtPage(html);
     if (!parsed) continue;
     // Make sure it's the right film: same title, release year within one year.
-    if (parsed.name && normalizeTitle(parsed.name) !== normalizeTitle(title)) continue;
+    // Pages for films that share a title add the year to the name: "Sinners (2025)".
+    const pageName = parsed.name?.replace(/\s*\(\d{4}\)\s*$/, '');
+    if (pageName && normalizeTitle(pageName) !== normalizeTitle(title)) continue;
     if (parsed.year && Math.abs(parsed.year - year) > 1) continue;
     return parsed;
   }

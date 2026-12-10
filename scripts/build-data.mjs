@@ -21,6 +21,8 @@ const RT_ON = process.env.RT_SCRAPE !== '0';
 const OMDB_DAILY_BUDGET = 900;
 // Bump when parseRtPage changes, so every saved Rotten Tomatoes page is read again.
 const RT_READER_VERSION = 2;
+// Bump when the page lookup changes, so films that were never found are tried again.
+const RT_MISS_ROUND = 2;
 // How many of each month's most popular US releases to include. Raise it to cover more films;
 // the first run after raising it takes longer.
 const FILMS_PER_MONTH = Number(process.env.FILMS_PER_MONTH || 80);
@@ -122,7 +124,7 @@ async function main() {
       const stale = c.rt && c.rtReader !== RT_READER_VERSION;
       // A page that wasn't found (a blocked request, or a different web address) is tried
       // again after 30 days, and once more now for films that were never retried.
-      const retryMiss = !c.rt && (!c.rtMissRetried || ageDays(c.rtAt) > 30);
+      const retryMiss = !c.rt && (c.rtMissRetried !== RT_MISS_ROUND || ageDays(c.rtAt) > 30);
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.rtAt) < 6 : c.rtAt;
       if (fresh && !stale && !retryMiss) continue;
       if (outOfTime()) { console.warn('Rotten Tomatoes: out of time, stopping early. The next run continues.'); break; }
@@ -132,7 +134,7 @@ async function main() {
       try {
         const rt = await rottenTomatoes(c.film.title, Number(c.film.releaseDate.slice(0, 4)));
         c.rtAt = new Date().toISOString();
-        if (rt) { c.rt = rt; c.rtReader = RT_READER_VERSION; ok++; failsInARow = 0; } else { c.rtMissRetried = true; countMiss(); }
+        if (rt) { c.rt = rt; c.rtReader = RT_READER_VERSION; ok++; failsInARow = 0; } else { c.rtMissRetried = RT_MISS_ROUND; countMiss(); }
       } catch (err) {
         countMiss();
       }
