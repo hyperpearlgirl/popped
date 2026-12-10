@@ -50,7 +50,7 @@ export const KIPS_BAY_THEATER = 'AMC Kips Bay 15';
 
 export const NOLAN = 'Christopher Nolan';
 
-// The Odyssey (Christopher Nolan, US release July 17, 2026), for the As Nolan Intended badge.
+// The Odyssey (Christopher Nolan, US release July 17, 2026), for the As Nolan Truly Intended badge.
 export const ODYSSEY = { tmdbId: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
 
 // AMC theaters that showed The Odyssey in true IMAX 70mm film (IMAX's list of 25 US theaters,

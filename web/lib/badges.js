@@ -36,7 +36,7 @@ export const BADGES = [
   },
   {
     id: 'odyssey',
-    label: 'As Nolan Intended',
+    label: 'As Nolan Truly Intended',
     // Saw The Odyssey in true IMAX 70mm (owner, Dec 9).
     earned({ entries, theaterIndex }) {
       return entries.some((e) => isOdyssey(e.film) && odysseyIn70mm(e.viewing, theaterIndex, { imax70: e.imax70 }));

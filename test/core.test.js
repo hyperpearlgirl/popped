@@ -182,11 +182,11 @@ test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
   assert.deepEqual(none.cards.yourType.badges, []);
   const { BADGES } = await import('../web/lib/badges.js');
   const odyssey = BADGES.find((b) => b.id === 'odyssey');
-  // As Nolan Intended: The Odyssey in IMAX 70mm only.
+  // As Nolan Truly Intended: The Odyssey in IMAX 70mm only.
   const ody = { id: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
   const at = (theater, extra = {}) => ({ film: ody, theater, viewing: { theater, tags: { formats: [] } }, ...extra });
   const index = buildTheaterIndex([{ name: 'Universal Cinema AMC at CityWalk Hollywood', aliases: ['Universal Cinema - an AMC Theatre'], lat: 34.1, lon: -118.4 }]);
-  assert.equal(odyssey.label, 'As Nolan Intended');
+  assert.equal(odyssey.label, 'As Nolan Truly Intended');
   assert.equal(odyssey.earned({ entries: [at('Universal Cinema - an AMC Theatre')], theaterIndex: index }), true);
   assert.equal(odyssey.earned({ entries: [at('AMC Lincoln Square 13')] }), true);
   assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16')] }), false); // not a 70mm theater
