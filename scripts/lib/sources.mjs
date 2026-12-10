@@ -1,4 +1,4 @@
-// Data sources for the weekly build: TMDB, Wikidata, OMDb, Rotten Tomatoes.
+// Data sources for the weekly build: TMDB, Wikidata, Rotten Tomatoes.
 
 import { fetchJson, fetchWithRetry } from './http.mjs';
 import { TMDB_APPEND } from '../../web/lib/tmdb.js';
@@ -89,16 +89,9 @@ SELECT ?tmdb ?distLabel ?country ?jur WHERE {
   return out;
 }
 
-// ---------- OMDb (Tomatometer) ----------
-export async function omdbTomatometer(key, imdbId) {
-  const data = await fetchJson(`https://www.omdbapi.com/?i=${encodeURIComponent(imdbId)}&apikey=${key}`, { minGapMs: 100 });
-  const rt = (data.Ratings ?? []).find((r) => r.Source === 'Rotten Tomatoes');
-  return rt ? Number.parseInt(rt.Value, 10) : null;
-}
-
-// ---------- Rotten Tomatoes (audience score + genres) ----------
+// ---------- Rotten Tomatoes (Tomatometer, audience score, genres) ----------
 // Best effort. Rotten Tomatoes has no public API, and its pages change. If this stops
-// working, the build keeps going with OMDb's Tomatometer (if any) and TMDB genres.
+// working, the build keeps going without scores and with TMDB genres.
 function rtSlug(title) {
   return normalizeTitle(title).replace(/ /g, '_');
 }

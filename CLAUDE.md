@@ -39,14 +39,14 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/cards.css` | Card styles, all at 1080 × 1920. The owner plans to change the designs before beta; edit here and in `card-views.js`. |
 | `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
 | `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
-| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics, her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
+| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics (WebP, sized to how they appear on the cards; 844 KB total, most of it the animated popcorn guy), her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
 | `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
 | `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
 | `web/data/` | Files the site downloads: `films.json` (rebuilt weekly), `screen-unseen.json`, `theaters.json`, `brands.json`. |
 | `data/` | Hand-edited sources: `screen-unseen.csv` (#61–109), `brands.json`, `overrides/`, `theaters-manual.json`. |
-| `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes, OMDb as backup), Screen Unseen CSV → JSON, theaters builder, reports-to-pull-request job. |
+| `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes), Screen Unseen CSV → JSON, theaters builder, reports-to-pull-request job. |
 | `apps-script/` | Google Apps Script for anonymous missing-movie reports, with setup steps. |
 | `.github/workflows/` | Tests, Pages deploy (copies in the private graphics), weekly data build, daily reports, theaters build. |
 | `LICENSE` | PolyForm Noncommercial 1.0.0 for code. Designs and copy are all rights reserved. Third-party data stays under its owners' terms. |
@@ -89,7 +89,7 @@ The review screen has a "What was read from each file" section that shows the ra
 1. Finish the README setup checklist on GitHub:
    - Turn on Pages (source: GitHub Actions)
    - Allow Actions to create pull requests
-   - Add the `TMDB_API_KEY` and `OMDB_API_KEY` secrets
+   - Add the `TMDB_API_KEY` secret (OMDb was dropped Dec 10; the `OMDB_API_KEY` secret can be deleted)
    - ~~Put a TMDB browser key in `config.js`~~ Done Dec 8 (same key as the secret; swap in a separate one if it gets misused)
    - Run "Build film data" ("Build theater locations" is optional now; it only adds newer theaters from OpenStreetMap)
    - Set up the Apps Script
@@ -101,6 +101,8 @@ The review screen has a "What was read from each file" section that shows the ra
 1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
 3. Build the theater map.
 4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
+
+**Slimmed down (Dec 10, owner asked for "as lightweight as possible"):** removed OMDb, the standalone Screen Unseen script (`build-screen-unseen.mjs`; the data build already makes the JSON, but new CSV rows no longer get TMDB IDs filled in automatically, so add `tmdb_id` by hand or the site matches by title), unused helpers (`toCsv`, `sameTheater`, `SITE_ADDRESS`), unused film fields (poster, imdbId, genreSource), and theater fields (city, source; coordinates rounded to 4 decimals). Site data files are written compact. Pictures went from 2.1 MB to 0.84 MB. Kept on purpose: tests, docs, the build cache, and every user-facing feature.
 
 **Workflows (Dec 10):** moved off GitHub's retired Node 20 action runtime (checkout@v5, setup-node@v5, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5). `peter-evans/create-pull-request@v7` not yet checked; look at the next theaters or reports run for a Node 20 warning. The `punycode` deprecation line in logs comes from npm on the runner, not our code.
 

@@ -14,8 +14,6 @@ export const TMDB_BROWSER_KEY = '478c47937904706d66aa9053e7cb64ce';
 // Leave empty to turn reports off.
 export const REPORT_URL = '';
 
-export const SITE_ADDRESS = '';
-
 export const MAP_RADIUS_MILES = 25;
 export const FAR_THEATER_MIN_MILES = 25;
 

@@ -1,4 +1,4 @@
-# Weekly film data build. Needs repo secrets TMDB_API_KEY and OMDB_API_KEY.
+# Weekly film data build. Needs the repo secret TMDB_API_KEY.
 name: Build film data
 on:
   schedule:
@@ -24,7 +24,6 @@ jobs:
         run: npm run build:data
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"

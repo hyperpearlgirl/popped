@@ -1,11 +1,8 @@
 // Screen Unseen list: the CSV in data/ (edited by hand) and the JSON the site downloads.
 
-import { parseCsv, toCsv } from '../../web/lib/text.js';
-
-export const CSV_COLUMNS = ['number', 'date', 'type', 'title', 'rating', 'distributor', 'runtime_reported_min', 'runtime_actual_min', 'status', 'tmdb_id', 'notes'];
+import { parseCsv } from '../../web/lib/text.js';
 
 export const readUnseenCsv = (text) => parseCsv(text);
-export const writeUnseenCsv = (rows) => toCsv(sortRows(rows), CSV_COLUMNS);
 
 function sortRows(rows) {
   return [...rows].sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type) || Number(a.number) - Number(b.number));

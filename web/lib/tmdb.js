@@ -1,11 +1,11 @@
-// Converts a TMDB movie details response (with credits, release_dates, keywords
-// and external_ids appended) into a Popped film record. Shared by the weekly data
+// Converts a TMDB movie details response (with credits, release_dates and keywords
+// appended) into a Popped film record. Shared by the weekly data
 // build and the browser's live lookups.
 
 import { mapTmdbGenres } from './genres.js';
 import { matchBrands } from './brands.js';
 
-export const TMDB_APPEND = 'credits,release_dates,keywords,external_ids';
+export const TMDB_APPEND = 'credits,release_dates,keywords';
 const BOOK_KEYWORD_IDS = new Set([818]); // "based on novel or book"
 const BOOK_KEYWORD_NAMES = ['based on novel or book', 'based on novel', 'based on book', 'based on short story', 'based on young adult novel'];
 
@@ -44,7 +44,6 @@ export function tmdbToFilm(details, { brandList, distributors = [] } = {}) {
     releaseDate: usTheatricalDate(details),
     runtime: details.runtime || null,
     genres: mapTmdbGenres((details.genres ?? []).map((g) => g.name)),
-    genreSource: 'tmdb',
     directors,
     cast,
     companies,
@@ -53,8 +52,6 @@ export function tmdbToFilm(details, { brandList, distributors = [] } = {}) {
     language: details.original_language ?? null,
     certification: usCertification(details),
     basedOnBook: isBasedOnBook(details),
-    imdbId: details.external_ids?.imdb_id ?? details.imdb_id ?? null,
-    poster: details.poster_path ?? null,
     tomatometer: null,
     audienceScore: null,
   };

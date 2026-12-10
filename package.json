@@ -10,7 +10,6 @@
   "scripts": {
     "test": "node --test",
     "build:data": "node scripts/build-data.mjs",
-    "build:screen-unseen": "node scripts/build-screen-unseen.mjs",
     "build:theaters": "node scripts/build-theaters.mjs",
     "reports": "node scripts/reports-to-pr.mjs",
     "serve": "node scripts/serve.mjs"

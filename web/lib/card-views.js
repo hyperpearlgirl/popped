@@ -35,13 +35,13 @@ function overview(recap) {
   const stat = (n, label, icon) => `<div class="stat"><div><span class="num">${esc(n)}</span><span class="label">${label}</span></div><img src="${A(icon)}" alt=""></div>`;
   return el('pc-overview', `
     ${glow(900, 420, -260, PINK, 0.55)}${glow(700, -260, 1180, CYAN, 0.45)}
-    <img class="spill-top" src="${A('popcorn-spill-top.png')}" alt="">
-    <img class="spill-bottom" src="${A('popcorn-spill-bottom.png')}" alt="">
+    <img class="spill-top" src="${A('popcorn-spill-top.webp')}" alt="">
+    <img class="spill-bottom" src="${A('popcorn-spill-bottom.webp')}" alt="">
     <h1 class="title">Your ${esc(recap.year)} Popped!</h1>
     <div class="stats">
-      ${stat(o.totalMovies, o.totalMovies === 1 ? 'movie' : 'movies', 'icon-ticket.png')}
-      ${stat(o.totalHours, 'hours watched', 'icon-hourglass.png')}
-      ${stat(o.theaterCount, o.theaterCount === 1 ? 'theater' : 'theaters', 'icon-pin.png')}
+      ${stat(o.totalMovies, o.totalMovies === 1 ? 'movie' : 'movies', 'icon-ticket.webp')}
+      ${stat(o.totalHours, 'hours watched', 'icon-hourglass.webp')}
+      ${stat(o.theaterCount, o.theaterCount === 1 ? 'theater' : 'theaters', 'icon-pin.webp')}
     </div>
     ${foot}`);
 }
@@ -53,19 +53,19 @@ function kernels(recap) {
   const months = md.months.map((m) => {
     const s = m.count ? Math.round(80 + 70 * m.size) : 56;
     const cls = m.count ? (m.month === top ? 'month top' : 'month') : 'month none';
-    return `<div class="${cls}"><img src="${A('kernel.png')}" alt="" style="width:${s}px;height:${s}px"><span>${esc(m.month.slice(0, 3))}</span></div>`;
+    return `<div class="${cls}"><img src="${A('kernel.webp')}" alt="" style="width:${s}px;height:${s}px"><span>${esc(m.month.slice(0, 3))}</span></div>`;
   }).join('');
   const days = md.weekdays.map((d) => {
     const cut = Math.round((1 - d.shade) * 1000) / 10;
-    return `<div class="day"><div class="tile"><div class="bucket"><img class="empty" src="${A('bucket-full.png')}" alt="">` +
-      (d.shade > 0 ? `<img src="${A('bucket-full.png')}" alt="" style="clip-path: inset(${cut}% 0 0 0)">` : '') +
+    return `<div class="day"><div class="tile"><div class="bucket"><img class="empty" src="${A('bucket-full.webp')}" alt="">` +
+      (d.shade > 0 ? `<img src="${A('bucket-full.webp')}" alt="" style="clip-path: inset(${cut}% 0 0 0)">` : '') +
       `</div></div><span>${esc(d.day.slice(0, 1))}</span></div>`;
   }).join('');
   const busiest = md.busiestMonth ? `${md.busiestMonth.month} (${md.busiestMonth.count} ${md.busiestMonth.count === 1 ? 'movie' : 'movies'})` : '—';
   const fav = md.favoriteDay ? `${md.favoriteDay.day}s (${md.favoriteDay.count})` : '—';
   return el('pc-kernels', `
     ${glow(1000, 460, -560, '6, 214, 160', 0.3)}
-    <img class="sparkle" src="${A('sparkle.png')}" alt="">
+    <img class="sparkle" src="${A('sparkle.webp')}" alt="">
     <h1 class="title">Kernels of Truth</h1>
     <div class="body">
       <div class="stack"><span class="label">Busiest month</span><span class="big">${esc(busiest)}</span></div>
@@ -84,7 +84,7 @@ function fill(recap) {
     `<div class="box"><div>${chip ? `<span class="label chip">${chip}</span>` : ''}<span class="what">${what}</span></div><span class="num">${esc(n)}</span></div>`;
   return el('pc-fill', `
     ${glow(1100, -500, 900, '255, 186, 120', 0.45)}
-    <img class="star" src="${A('starburst.png')}" alt="">
+    <img class="star" src="${A('starburst.webp')}" alt="">
     <h1 class="title">Got your fill?</h1>
     <div class="body">
       ${box('Most movies in one week', m.mostInOneWeek?.count ?? 0)}
@@ -129,7 +129,7 @@ function mapSvg(map, home) {
     labels.push(`<text x="${spot.x.toFixed(1)}" y="${(spot.y + 23).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="25" font-weight="${p.home ? 600 : 500}" fill="#1B1240">${esc(text)}</text>`);
   }
   const dots = pts.map((p) => p.home
-    ? `<image href="${A('bucket-full.png')}" x="${(p.x - 22).toFixed(1)}" y="${(p.y - 30).toFixed(1)}" width="44" height="53"/>`
+    ? `<image href="${A('bucket-full.webp')}" x="${(p.x - 22).toFixed(1)}" y="${(p.y - 30).toFixed(1)}" width="44" height="53"/>`
     : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="#F72585" stroke="#FFF3DB" stroke-width="3"/>`).join('');
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     ${blobs}
@@ -144,7 +144,7 @@ function hotSpots(recap) {
     return el('pc-fan', `
       ${glow(1200, -60, 420, CYAN, 0.3, 65)}
       <h1 class="title">Hot Spots</h1>
-      <img class="cert" src="${A('certificate-blank.png')}" alt="">
+      <img class="cert" src="${A('certificate-blank.webp')}" alt="">
       <div class="on-cert">
         <span class="accent">#1 Fan</span>
         <span class="name">${esc(t.home.name)}</span>
@@ -164,7 +164,7 @@ function hotSpots(recap) {
   return el('pc-spots', `
     ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
     <div class="body">
-      <div class="head"><h1 class="title">Hot Spots</h1><img src="${A('icon-pin.png')}" alt=""></div>
+      <div class="head"><h1 class="title">Hot Spots</h1><img src="${A('icon-pin.webp')}" alt=""></div>
       ${map}
       <div class="rows">${rows}</div>
       ${far}
@@ -184,7 +184,7 @@ function faves(recap) {
   const any = mw || f.directors.length || f.actors.length || f.brands.length;
   return el('pc-faves', `
     ${glow(900, 520, 1100, '255, 255, 255', 0.55)}
-    <img class="salt" src="${A('salt-shaker.png')}" alt="">
+    <img class="salt" src="${A('salt-shaker.webp')}" alt="">
     <div class="body">
       <h1 class="title">Flavacol Profile</h1>
       ${most}
@@ -207,7 +207,7 @@ function taste(recap) {
     : '';
   return el('pc-taste', `
     ${glow(1000, -380, -300, CYAN, 0.22)}
-    <img class="sparkle" src="${A('sparkle.png')}" alt="">
+    <img class="sparkle" src="${A('sparkle.webp')}" alt="">
     <div class="body">
       <h1 class="title">Your Taste</h1>
       ${lead}
@@ -227,7 +227,7 @@ function refill(recap) {
     (more > 0 ? `<div><span class="meta">+${more} more</span></div>` /* DRAFT */ : '');
   return el('pc-refill', `
     ${glow(900, 500, -320, '255, 255, 255', 0.6)}
-    <img class="bucket" src="${A('bucket-full.png')}" alt="">
+    <img class="bucket" src="${A('bucket-full.webp')}" alt="">
     <div class="body">
       <div class="head"><h1 class="title" style="white-space:nowrap">Did you use<br>the free refill?</h1></div>
       <div class="boxes" style="grid-template-columns: repeat(${Math.max(1, types.length)}, minmax(0, 1fr))">${boxes}</div>
@@ -252,7 +252,7 @@ function profile(recap, { animated }) {
       ${score(y.scores.tomatometer, 'average Tomatometer')}
       ${score(y.scores.audienceScore, 'average audience score')}
     </div>
-    <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.png')}" alt="">
+    <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">
     ${badges}
     ${foot}`);
 }

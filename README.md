@@ -25,7 +25,6 @@ Everything happens in your browser. Your tickets never leave your device.
 2. **Let Actions open pull requests:** Settings → Actions → General → Workflow permissions → check **Allow GitHub Actions to create and approve pull requests**.
 3. **Add API keys** (Settings → Secrets and variables → Actions → New repository secret):
    - `TMDB_API_KEY`: from themoviedb.org → Settings → API (free).
-   - `OMDB_API_KEY`: from omdbapi.com/apikey.aspx (free tier is enough).
 4. **Get a second TMDB key for the browser** (for re-releases and older films) and put it in `web/lib/config.js` → `TMDB_BROWSER_KEY`. Anyone can see this one, so don't reuse the secret key.
 5. **Run the first data build:** Actions → Build film data → Run workflow. It takes a while the first time; after that it runs every Thursday.
 6. **Theater locations:** already built from AMC's theater list. To add newer theaters from OpenStreetMap, go to Actions → Build theater locations → Run workflow, then merge the pull request it opens.
@@ -34,7 +33,7 @@ Everything happens in your browser. Your tickets never leave your device.
    - Create the repo: github.com/new → name `popped-assets` → **Private** → no README → Create.
    - Make a token: your photo → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Repository access: **Only select repositories** → `popped-assets`. Permissions → Repository permissions → **Contents: Read-only**. Set an expiration you'll remember (it has to be renewed then).
    - Save it here: this repo's Settings → Secrets and variables → Actions → New repository secret → name `ASSETS_TOKEN`, paste the token.
-9. **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening). The next "Build film data" run, weekly or started by hand, updates the site's copy.
+9. **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening; fill in `tmdb_id` from the film's themoviedb.org address if you can, or the site matches it by title). The next "Build film data" run, weekly or started by hand, updates the site's copy.
 
 Settings people are likely to change (recap year, type thresholds, the Focus Features Passport films) are in `web/lib/config.js`.
 

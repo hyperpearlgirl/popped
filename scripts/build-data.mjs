@@ -2,7 +2,6 @@
 //
 // Needs these environment variables (stored as GitHub secrets):
 //   TMDB_API_KEY   required
-//   OMDB_API_KEY   optional; a backup Tomatometer source (Rotten Tomatoes pages come first)
 //   RT_SCRAPE=0    optional; turns off Rotten Tomatoes scraping
 //
 // Results are cached in data/cache/films.json so each run only fetches what's new
@@ -12,13 +11,11 @@ import { RECAP_YEAR } from '../web/lib/config.js';
 import { tmdbToFilm } from '../web/lib/tmdb.js';
 import { matchBrands, applyBrandOverride } from '../web/lib/brands.js';
 import { readJson, writeJson, readText, compact } from './lib/files.mjs';
-import { discoverUsReleases, tmdbDetails, wikidataDistributors, omdbTomatometer, rottenTomatoes } from './lib/sources.mjs';
+import { discoverUsReleases, tmdbDetails, wikidataDistributors, rottenTomatoes } from './lib/sources.mjs';
 import { readUnseenCsv, unseenJson } from './lib/screen-unseen.mjs';
 
 const TMDB_KEY = process.env.TMDB_API_KEY;
-const OMDB_KEY = process.env.OMDB_API_KEY;
 const RT_ON = process.env.RT_SCRAPE !== '0';
-const OMDB_DAILY_BUDGET = 900;
 // Bump when parseRtPage changes, so every saved Rotten Tomatoes page is read again.
 const RT_READER_VERSION = 3;
 // Bump when the page lookup changes, so films that were never found are tried again.
@@ -33,7 +30,7 @@ const today = new Date().toISOString().slice(0, 10);
 const ageDays = (iso) => (iso ? (now - Date.parse(iso)) / DAY : Infinity);
 const daysSinceRelease = (rd) => (rd ? (now - Date.parse(rd + 'T00:00:00Z')) / DAY : Infinity);
 
-// The workflow stops at 240 minutes. Stop the slow steps (OMDb, Rotten Tomatoes) before then
+// The workflow stops at 240 minutes. Stop the slow step (Rotten Tomatoes) before then
 // so the files still get written and committed; the next run picks up where this one stopped.
 const STARTED = Date.now();
 const BUDGET_MS = Number(process.env.BUILD_BUDGET_MINUTES || 180) * 60 * 1000;
@@ -89,30 +86,7 @@ async function main() {
     }
   }
 
-  // 3. OMDb Tomatometer. Scores settle after release, so refresh weekly for 120 days.
-  if (OMDB_KEY) {
-    let calls = 0;
-    const order = [...ids].sort((a, b) => (cache[b]?.film?.releaseDate ?? '').localeCompare(cache[a]?.film?.releaseDate ?? ''));
-    for (const id of order) {
-      const c = cache[id];
-      if (!c?.film?.imdbId || c.film.releaseDate > today) continue;
-      const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.omdbAt) < 6 : c.omdbAt;
-      if (fresh) continue;
-      if (calls >= OMDB_DAILY_BUDGET) break;
-      if (outOfTime()) { console.warn('OMDb: out of time, stopping early. The next run continues.'); break; }
-      try {
-        c.tomatometer = await omdbTomatometer(OMDB_KEY, c.film.imdbId);
-        c.omdbAt = new Date().toISOString();
-        calls++;
-      } catch (err) {
-        console.warn(`OMDb ${id}: ${err.message}`);
-        if (/401|limit/i.test(err.message)) break;
-      }
-    }
-    console.log(`OMDb: ${calls} calls.`);
-  } else console.log('OMDb: no key, skipping.');
-
-  // 4. Rotten Tomatoes Tomatometer, audience score and genres (best effort).
+  // 3. Rotten Tomatoes Tomatometer, audience score and genres (best effort).
   if (RT_ON) {
     let ok = 0;
     let tried = 0;
@@ -154,11 +128,9 @@ async function main() {
     if (!c?.film) continue;
     const f = { ...c.film, distributors: c.distributors ?? [] };
     f.brands = applyBrandOverride(matchBrands(brandList, f.companies, f.distributors), brandOverrides[id]);
-    // Tomatometer: Rotten Tomatoes' own page first, OMDb as a backup.
-    const tomatometer = c.rt?.tomatometer ?? c.tomatometer;
-    if (tomatometer != null) f.tomatometer = tomatometer;
+    if (c.rt?.tomatometer != null) f.tomatometer = c.rt.tomatometer;
     if (c.rt?.audienceScore != null) f.audienceScore = c.rt.audienceScore;
-    if (c.rt?.genres?.length) { f.genres = c.rt.genres; f.genreSource = 'rt'; }
+    if (c.rt?.genres?.length) f.genres = c.rt.genres;
     Object.assign(f, manual[id] ?? {});
     films.push(f);
   }
@@ -166,13 +138,13 @@ async function main() {
   for (const [id, m] of Object.entries(manual)) if (!cache[id]) films.push({ id: Number(id) || id, ...m });
 
   const out = films
-    .map(({ companies, distributors, imdbId, genreSource, needsCheck, note, ...rest }) => compact(rest))
+    .map(({ companies, distributors, imdbId, genreSource, poster, needsCheck, note, ...rest }) => compact(rest))
     .sort((a, b) => String(a.releaseDate).localeCompare(String(b.releaseDate)));
 
   await writeJson('data/cache/films.json', cache, { pretty: false });
   await writeJson('web/data/films.json', { builtAt: new Date().toISOString(), recapYear: RECAP_YEAR, films: out }, { pretty: false });
-  await writeJson('web/data/brands.json', brandList);
-  await writeJson('web/data/screen-unseen.json', unseenJson(unseenRows));
+  await writeJson('web/data/brands.json', brandList, { pretty: false });
+  await writeJson('web/data/screen-unseen.json', unseenJson(unseenRows), { pretty: false });
   console.log(`Wrote ${out.length} films.`);
 }
 

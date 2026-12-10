@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { aListWeekStart, openingWindow, parseLooseDate, parseTime, yearGuesser, weekday, recapPeriod } from '../web/lib/dates.js';
 import { parseTicketTitle } from '../web/lib/titles.js';
-import { normalizeTitle, parseCsv, toCsv } from '../web/lib/text.js';
+import { normalizeTitle, parseCsv } from '../web/lib/text.js';
 import { mergeTickets, buildEntries, detectAList } from '../web/lib/tickets.js';
 import { buildFilmIndex, findFilmByTitle, matchViewing } from '../web/lib/match.js';
 import { mapRtGenres, mapTmdbGenres } from '../web/lib/genres.js';
@@ -106,10 +106,9 @@ test('genres and brands map', () => {
   assert.deepEqual(matchBrands(brands, ['Plan B Entertainment'], ['A24']), ['A24', 'Plan B']);
 });
 
-test('csv round trip', () => {
+test('csv reading', () => {
   const rows = parseCsv('a,b\n1,"x, y"\n2,"say ""hi"""\n');
   assert.deepEqual(rows, [{ a: '1', b: 'x, y' }, { a: '2', b: 'say "hi"' }]);
-  assert.equal(toCsv(rows, ['a', 'b']), 'a,b\n1,"x, y"\n2,"say ""hi"""\n');
 });
 
 test('distance', () => {

@@ -68,5 +68,8 @@ if (missing.length) console.log(`Still missing coordinates: ${missing.join(', ')
 
 const credit = ['Theater list from AMC via github.com/stiles/locations (MIT License).'];
 if (osmAdded) credit.push('© OpenStreetMap contributors');
-await writeJson('web/data/theaters.json', { credit: credit.join(' '), theaters });
+// The site only needs the name, other names, state, and location (4 decimals ≈ 11 m).
+const r4 = (x) => (x == null ? null : Math.round(x * 1e4) / 1e4);
+const slim = theaters.map(({ name, aliases, state, lat, lon, closed }) => ({ name, aliases, state, lat: r4(lat), lon: r4(lon), closed }));
+await writeJson('web/data/theaters.json', { credit: credit.join(' '), theaters: slim }, { pretty: false });
 console.log(`Wrote ${theaters.length} theaters.`);

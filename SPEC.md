@@ -283,10 +283,9 @@ Builds one data file in the repo that browsers download. API keys used here are 
 
 For the 80 most popular US theatrical releases in each month (TMDB popularity), from September 1 of the year before the recap year through December 31 of the recap year, plus every film on the Screen Unseen list and in the manual additions file. Less popular films are found by the live lookup instead. The number per month is a setting in `scripts/build-data.mjs`. The slow steps (OMDb, Rotten Tomatoes) stop after 3 hours so the run can save; the next run continues.
 
-- **TMDB:** title, US release date, runtime, genres (backup), top 10 cast, directors, production companies, poster, original language, US rating (certification), and whether it has the "based on novel or book" keyword
+- **TMDB:** title, US release date, runtime, genres (backup), top 10 cast, directors, production companies, original language, US rating (certification), and whether it has the "based on novel or book" keyword
 - **Wikidata:** US distributors
-- **Rotten Tomatoes (scraped):** Tomatometer, audience score, and genres (Dec 9: the Tomatometer moved here from OMDb).
-- **OMDb:** backup Tomatometer when Rotten Tomatoes has none. If scraping breaks, use OMDb's Tomatometer and TMDB genres until fixed.
+- **Rotten Tomatoes (scraped):** Tomatometer, audience score, and genres. OMDb was dropped Dec 10 (free key stopped after 100 calls). If scraping breaks, films have no scores and use TMDB genres until fixed.
 - Brand matches from the list above
 - Plus: manual additions file, brand override file
 
@@ -346,7 +345,7 @@ Everything is saved in the user's browser (IndexedDB): extracted tickets, correc
 
 Work that doesn't depend on card designs comes first.
 
-1. Repo, GitHub Pages, and the weekly data build (TMDB, Wikidata, OMDb, brands, override files).
+1. Repo, GitHub Pages, and the weekly data build (TMDB, Wikidata, Rotten Tomatoes, brands, override files).
 2. TMDB IDs for the Screen Unseen list file, plus the issue-form Action.
 3. Upload modules and parsers (needs sample screenshots and PDFs).
 4. Review screen.
@@ -363,7 +362,7 @@ Work that doesn't depend on card designs comes first.
 
 - **Sample screenshots:** phone app list view and website grid view, ideally including a 2-ticket order, an Entourage order, an A-List ticket, a Screen Unseen ticket, a special screening, and a refunded or cancelled ticket if any exist. Names or order numbers can be blurred.
 - **Sample PDFs,** and where users get them (order confirmation emails? a download from the AMC site?).
-- **GitHub repo name.** API keys (TMDB, OMDb) go straight into GitHub secrets, not into chat.
+- **GitHub repo name.** API keys (TMDB) go straight into GitHub secrets, not into chat.
 
 ---
 

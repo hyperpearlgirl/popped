@@ -35,7 +35,3 @@ export function buildTheaterIndex(theaters) {
 export function findTheater(index, name) {
   return index.get(theaterKey(name)) ?? null;
 }
-
-export function sameTheater(a, b) {
-  return theaterKey(a) === theaterKey(b);
-}
