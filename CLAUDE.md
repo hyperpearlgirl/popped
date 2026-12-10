@@ -41,7 +41,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/cards.css` | Card styles, all at 1080 × 1920. The owner plans to change the designs before beta; edit here and in `card-views.js`. |
 | `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
 | `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
-| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics (WebP, sized to how they appear on the cards; 844 KB total, most of it the animated popcorn guy), her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
+| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics (WebP, sized to how they appear on the cards; 844 KB total, most of it the animated popcorn guy; replaced Dec 9 with her transparent dancing GIF, 540 × 492, 42 frames, 552 KB, including the kernels he tosses), her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
 | `web/lib/parsers/amc-app.js` | Reads the AMC app's ticket list from screenshot OCR (tuned on the owner's 12 real screenshots, Dec 10). |
 | `web/lib/parsers/amc.js` | Generic ticket text reader; the fallback for PDFs and images that aren't the app list. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
