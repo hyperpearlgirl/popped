@@ -136,12 +136,12 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 - **Most-watched movie:** only movies seen 3+ times. Show #1; if tied, show up to 3, picking the most recently seen. Hidden if no movie qualifies.
 - **Top directors, actors, brands:**
-  - Each film counts once (not once per viewing).
-  - Minimum 3 films to appear.
+  - Each viewing counts: a film seen twice counts twice (owner, Dec 9, 2026; was once per film).
+  - Minimum 3 viewings to appear.
   - Up to 3 shown; ties go to the most recently seen.
   - Actors: top 10 billed per film.
   - Brands: see brand list below.
-  - A category with no one at 3+ films is hidden.
+  - A category with no one at 3+ viewings is hidden.
 
 ### 6. Your Taste
 

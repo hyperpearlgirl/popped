@@ -64,7 +64,7 @@ export function cardContents(recap) {
   for (const [label, list] of [['Directors', f.directors], ['Actors', f.actors], ['Brands', f.brands]]) {
     if (list.length) faveRows.push([label, list.map((x) => x.name).join(', ')]);
   }
-  out.push({ id: 'faves', title: 'Flavacol Profile', rows: faveRows.length ? faveRows : [['', 'Nothing hit 3 films yet']] });
+  out.push({ id: 'faves', title: 'Flavacol Profile', rows: faveRows.length ? faveRows : [['', 'Nothing hit 3 viewings yet']] });
 
   const g = c.genres;
   out.push({

@@ -118,3 +118,12 @@ test("The Ringleader beats It's Better with Friends; otherwise it becomes a badg
   assert.ok(earnedBadges({ entries: [], type: { name: 'HAGS' }, allTypes }).some((b) => b.id === 'ringleader'));
   assert.ok(!earnedBadges({ entries: [], type: { name: 'The Ringleader' }, allTypes }).some((b) => b.id === 'ringleader'));
 });
+
+test('Flavacol Profile counts every viewing, so a film seen twice counts twice', async () => {
+  const { faves } = await import('../web/lib/stats.js');
+  const film = (id, director) => ({ id, title: `F${id}`, directors: [director], cast: [], brands: [] });
+  const a = film(1, 'Dee Rector');
+  const b = film(2, 'Dee Rector');
+  const entries = [a, a, b].map((f, i) => ({ film: f, date: `2026-01-0${i + 1}`, viewing: { key: String(i) } }));
+  assert.deepEqual(faves(entries).directors.map((d) => [d.name, d.count]), [['Dee Rector', 3]]);
+});

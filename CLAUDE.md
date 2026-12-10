@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 40 tests passed as of Dec 9, 2026 (late).
+- Run `npm test` (Node 22, built-in test runner) before every push. All 41 tests passed as of Dec 9, 2026 (late).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -149,6 +149,8 @@ The review screen has a "What was read from each file" section that shows the ra
 17. Ya Basic (fallback)
 
 **Badges on card 8** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), Saw The Odyssey (TMDB 1368337), Saw 4+ films in one week (any week, anyone), Saw a movie outside CA and NY (draft label; uses the theater's state), Went to the Kips Bay AMC before it closed (any visit). The Ringleader badge (Dec 9) shows when the type qualified but another type won. Card 8 shrinks the scores and badges when there are 3+ badges, and long type words (biblioteca) get smaller text. Burbank Holy Trinity and Thanks for the memories are no longer types.
+
+**Flavacol Profile** (Dec 9): directors, actors, and brands count every viewing (a film seen twice counts twice), minimum 3 viewings. Your Taste genres still count each film once.
 
 **History-only films** count as Drama (confirmed Dec 9). **Spelling:** "No Plebeians, thanks" (Dec 9).
 

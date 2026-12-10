@@ -184,12 +184,13 @@ export function theaterStats(entries, theaterIndex) {
 }
 
 // ---- Card 5 ----
+// Counts viewings, not films: a film seen twice counts twice (owner, Dec 9).
 function topPeople(films, pick) {
   const map = new Map();
   for (const f of films) {
     for (const name of new Set(pick(f.film) ?? [])) {
       const cur = map.get(name) ?? { name, count: 0, lastSeen: '' };
-      cur.count++;
+      cur.count += f.count;
       if (f.lastSeen > cur.lastSeen) cur.lastSeen = f.lastSeen;
       map.set(name, cur);
     }

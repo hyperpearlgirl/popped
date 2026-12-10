@@ -191,7 +191,7 @@ function faves(recap) {
       ${group('Top directors', f.directors)}
       ${group('Top actors', f.actors)}
       ${group('Top brands', f.brands, true)}
-      ${any ? '' : '<p class="empty">Nothing hit 3 films yet.</p>' /* DRAFT */}
+      ${any ? '' : '<p class="empty">Nothing hit 3 viewings yet.</p>' /* DRAFT */}
     </div>
     ${foot}`);
 }
