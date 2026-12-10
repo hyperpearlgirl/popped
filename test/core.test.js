@@ -9,6 +9,7 @@ import { buildFilmIndex, findFilmByTitle, matchViewing } from '../web/lib/match.
 import { mapRtGenres, mapTmdbGenres } from '../web/lib/genres.js';
 import { matchBrands } from '../web/lib/brands.js';
 import { buildTheaterIndex, milesBetween } from '../web/lib/geo.js';
+import { cardViews, CARD_NUMBERS } from '../web/lib/card-views.js';
 import { buildRecap } from '../web/lib/recap.js';
 
 test('A-List weeks start on Friday', () => {
@@ -239,12 +240,22 @@ test('cards: intro, weeks, faves, special', () => {
   assert.equal(c.faves.mostWatched[0].film.title, 'Interstellar');
   assert.equal(c.faves.mostWatched[0].times, 4);
   assert.equal(c.special.byType[0].type, 'Early Access');
-  assert.equal(c.theater.oneTheater, true);
+  assert.equal(c.theaters.oneTheater, true);
   assert.equal(c.calendar.busiestMonth.month, 'June');
   assert.equal(r.lowCount, true);
   // Werwulf early access counts toward First in Line (1 of 3 films)
   const fil = c.types.allTypes.find((t) => t.name === 'First in Line');
   assert.match(fil.text, /^You saw 1 movie early/);
+});
+
+test('cards: each card has its slug and fixed number (5a theaters / 5b theater-fan)', () => {
+  const one = recapFrom([['Interstellar', '2026-06-05', 'AMC Burbank 16'], ['Elsinore', '2026-06-12', 'AMC Burbank 16']]);
+  const ids = cardViews(one).map((v) => v.id);
+  assert.deepEqual(ids, ['title', 'intro', 'calendar', 'streaks', 'theater-fan', 'faves', 'genres', 'types']);
+  for (const id of ids) assert.ok(CARD_NUMBERS[id], id);
+  assert.equal(CARD_NUMBERS['theater-fan'], '05b');
+  assert.equal(CARD_NUMBERS.theaters, '05a');
+  assert.equal(CARD_NUMBERS.types, '09');
 });
 
 test('fallback is Ya Basic', () => {

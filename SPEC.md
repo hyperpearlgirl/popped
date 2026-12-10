@@ -388,7 +388,7 @@ Work that doesn't depend on card designs comes first.
 ### Decided
 
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
-- **Card numbers and slugs (owner, Dec 10, 2026):** 1 title (the cover), 2 intro, 3 calendar, 4 streaks, 5 theater, 6 faves, 7 genres, 8 special, 9 types. Used for card ids, saved file names, recap keys, styles, and the Figma file.
+- **Card numbers and slugs (owner, Dec 10, 2026):** 01 title (the cover), 02 intro, 03 calendar, 04 streaks, 05a theaters (map, several theaters), 05b theater-fan (#1 Fan, one theater), 06 faves, 07 genres, 08 special, 09 types. A recap shows 5a or 5b, not both. Used for card ids, saved file names (fixed numbers, e.g. popped-2026-05a-theaters.png), recap keys, styles, and the Figma file.
 - **Badges on card 9:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
 - **Live TMDB lookups:** yes, with OMDb as the fallback. Separate browser keys go in the site code (see "Live lookups" under Backend).

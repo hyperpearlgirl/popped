@@ -95,7 +95,7 @@ function streaks(recap) {
     ${foot}`);
 }
 
-// ---------- 5 · Theater (Your Theaters) ----------
+// ---------- 5a · Theaters (Your Theaters, map) and 5b · Theater Fan (#1 Fan, one theater) ----------
 const shortTheater = (name) => String(name).replace(/^AMC\s+(DINE-IN\s+)?/i, '');
 
 // The map: home theater in the middle, dots for the 4 closest other theaters, zoomed to fit,
@@ -141,9 +141,9 @@ function mapSvg(map, home) {
 }
 
 function theater(recap) {
-  const t = recap.cards.theater;
+  const t = recap.cards.theaters;
   if (t.oneTheater && t.home) {
-    return el('pc-theater-one', `
+    return el('pc-theater-fan', `
       ${glow(1200, -60, 420, CYAN, 0.3, 65)}
       <h1 class="title">Your Theaters</h1>
       <img class="cert" src="${A('certificate-blank.webp')}" alt="">
@@ -163,7 +163,7 @@ function theater(recap) {
   const far = t.farthest
     ? `<div class="far"><span class="label">Farthest from home</span><span class="name">${esc(t.farthest.name)} · ${esc(t.farthest.miles.toLocaleString('en-US'))} miles</span></div>`
     : '';
-  return el('pc-theater', `
+  return el('pc-theaters', `
     ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
     <div class="body">
       <div class="head"><h1 class="title">Your Theaters</h1><img src="${A('icon-pin.webp')}" alt=""></div>
@@ -265,6 +265,10 @@ function types(recap, { animated }) {
     ${foot}`);
 }
 
+// Each card's fixed number (owner, Dec 10): used in saved file names, so a card keeps its
+// number even when another card is left out (e.g. no Special card).
+export const CARD_NUMBERS = { title: '01', intro: '02', calendar: '03', streaks: '04', theaters: '05a', 'theater-fan': '05b', faves: '06', genres: '07', special: '08', types: '09' };
+
 // All cards in order. `animated` makes the popcorn guy move (on screen only; saved cards are still images).
 export function cardViews(recap, { animated = true } = {}) {
   const out = [
@@ -272,7 +276,7 @@ export function cardViews(recap, { animated = true } = {}) {
     { id: 'intro', make: () => intro(recap) },
     { id: 'calendar', make: () => calendar(recap) },
     { id: 'streaks', make: () => streaks(recap) },
-    { id: 'theater', make: () => theater(recap) },
+    { id: recap.cards.theaters.oneTheater && recap.cards.theaters.home ? 'theater-fan' : 'theaters', make: () => theater(recap) },
     { id: 'faves', make: () => faves(recap) },
     { id: 'genres', make: () => genres(recap) },
     ...(recap.cards.special.show ? [{ id: 'special', make: () => special(recap) }] : []),

@@ -66,32 +66,32 @@
 .pc-streaks .box .num { font-size: 210px; line-height: 0.85; color: #A8155C; }
 .pc-streaks .chip { align-self: flex-start; font-size: 28px; background: #7B2CBF; color: #FFFFFF; padding: 8px 18px; border-radius: 999px; }
 
-/* 5 · Theater: Your Theaters */
-.pc-theater { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); color: #F5EFFF; }
-.pc-theater .body { top: 260px; }
-.pc-theater .head { display: flex; align-items: center; gap: 28px; }
-.pc-theater .head .title { font-size: 116px; }
-.pc-theater .head img { width: 104px; }
-.pc-theater .map { position: relative; width: 900px; height: 600px; border-radius: 40px; overflow: hidden; background: #FFF3DB; }
-.pc-theater .map svg { display: block; }
-.pc-theater .pill { position: absolute; right: 20px; bottom: 20px; background: #2A1066; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; padding: 10px 20px; border-radius: 999px; }
-.pc-theater .rows { display: flex; flex-direction: column; gap: 22px; }
-.pc-theater .row { display: flex; align-items: baseline; gap: 26px; }
-.pc-theater .row .num { font-size: 64px; color: #FF8FC7; width: 48px; flex: none; line-height: 1; }
-.pc-theater .row .name { font-size: 48px; flex: 1; min-width: 0; line-height: 1.1; }
-.pc-theater .row .visits { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 500; white-space: nowrap; }
-.pc-theater .label { color: #FF8FC7; }
-.pc-theater .far .name { font-size: 54px; display: block; margin-top: 10px; }
+/* 5a · Theaters: Your Theaters (map) */
+.pc-theaters { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); color: #F5EFFF; }
+.pc-theaters .body { top: 260px; }
+.pc-theaters .head { display: flex; align-items: center; gap: 28px; }
+.pc-theaters .head .title { font-size: 116px; }
+.pc-theaters .head img { width: 104px; }
+.pc-theaters .map { position: relative; width: 900px; height: 600px; border-radius: 40px; overflow: hidden; background: #FFF3DB; }
+.pc-theaters .map svg { display: block; }
+.pc-theaters .pill { position: absolute; right: 20px; bottom: 20px; background: #2A1066; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; padding: 10px 20px; border-radius: 999px; }
+.pc-theaters .rows { display: flex; flex-direction: column; gap: 22px; }
+.pc-theaters .row { display: flex; align-items: baseline; gap: 26px; }
+.pc-theaters .row .num { font-size: 64px; color: #FF8FC7; width: 48px; flex: none; line-height: 1; }
+.pc-theaters .row .name { font-size: 48px; flex: 1; min-width: 0; line-height: 1.1; }
+.pc-theaters .row .visits { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 500; white-space: nowrap; }
+.pc-theaters .label { color: #FF8FC7; }
+.pc-theaters .far .name { font-size: 54px; display: block; margin-top: 10px; }
 
-/* 5 · Theater, one theater (#1 Fan) */
-.pc-theater-one { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); }
-.pc-theater-one .title { position: absolute; left: 90px; right: 90px; top: 260px; font-size: 124px; }
-.pc-theater-one .cert { position: absolute; left: 100px; top: 440px; width: 880px; height: 1196px; }
-.pc-theater-one .on-cert { position: absolute; left: 160px; right: 160px; top: 1000px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; color: #2A1066; }
-.pc-theater-one .on-cert .accent { font-size: 150px; line-height: 1; color: #B8105E; }
-.pc-theater-one .on-cert .name { font-size: 72px; line-height: 1.1; }
-.pc-theater-one .on-cert .rule { width: 480px; height: 3px; background: #2A1066; }
-.pc-theater-one .on-cert .num { font-size: 80px; line-height: 1; color: #8A0F78; }
+/* 5b · Theater Fan: one theater (#1 Fan) */
+.pc-theater-fan { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); }
+.pc-theater-fan .title { position: absolute; left: 90px; right: 90px; top: 260px; font-size: 124px; }
+.pc-theater-fan .cert { position: absolute; left: 100px; top: 440px; width: 880px; height: 1196px; }
+.pc-theater-fan .on-cert { position: absolute; left: 160px; right: 160px; top: 1000px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; color: #2A1066; }
+.pc-theater-fan .on-cert .accent { font-size: 150px; line-height: 1; color: #B8105E; }
+.pc-theater-fan .on-cert .name { font-size: 72px; line-height: 1.1; }
+.pc-theater-fan .on-cert .rule { width: 480px; height: 3px; background: #2A1066; }
+.pc-theater-fan .on-cert .num { font-size: 80px; line-height: 1; color: #8A0F78; }
 
 /* 6 · Faves: Your Faves */
 .pc-faves { background: linear-gradient(170deg, #FF8FC7 0%, #E0AAFF 55%, #B8A6FF 100%); color: #2B0A3D; }

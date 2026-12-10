@@ -44,9 +44,9 @@ export function cardContents(recap) {
     ],
   });
 
-  const t = c.theater;
+  const t = c.theaters;
   out.push({
-    id: 'theater',
+    id: t.oneTheater && t.home ? 'theater-fan' : 'theaters',
     title: 'Your Theaters',
     rows: t.oneTheater
       ? [[t.home?.name ?? '', `${t.home?.visits ?? 0} visits`]]

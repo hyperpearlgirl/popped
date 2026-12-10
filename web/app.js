@@ -17,7 +17,7 @@ import { load, save, clearAll } from './lib/storage.js';
 import { sendReport } from './lib/report.js';
 import { liveLookup, liveLookupAvailable } from './lib/live.js';
 import { cardContents } from './lib/cards.js';
-import { cardViews } from './lib/card-views.js';
+import { cardViews, CARD_NUMBERS } from './lib/card-views.js';
 import { isOdyssey, odysseyIn70mm, at70mmTheater } from './lib/badges.js';
 import { samplesEnabled, sampleTickets, applySampleExtremes } from './lib/samples.js';
 import { loadBasemap, mapView } from './lib/basemap.js';
@@ -395,9 +395,9 @@ async function generate() {
     theaterIndex: data.theaterIndex,
     today,
   });
-  for (const name of recap.cards.theater.missingTheaters) sendReport({ kind: 'theater', theater: name });
+  for (const name of recap.cards.theaters.missingTheaters) sendReport({ kind: 'theater', theater: name });
   // The simple map under Hot Spots (a few small files for the area around the home theater).
-  const map = recap.cards.theater.map;
+  const map = recap.cards.theaters.map;
   if (map) map.base = await loadBasemap(mapView(map));
   if (state.sample) applySampleExtremes(recap, state.sample);
   recap.typeArt = TYPE_ART || samplesEnabled();
@@ -411,7 +411,7 @@ async function generate() {
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));
   text.set('title', `Popped ${RECAP_YEAR}`);
   const wrap = $('#cards');
-  wrap.replaceChildren(...views.map((v, i) => cardPreview(v, i, text.get(v.id) ?? '')));
+  wrap.replaceChildren(...views.map((v) => cardPreview(v, text.get(v.id) ?? '')));
   $('#save-all').onclick = () => shareCards(views);
   show('recap');
   fitCards();
@@ -428,23 +428,24 @@ function fitCards() {
 window.addEventListener('resize', fitCards);
 new ResizeObserver(fitCards).observe(document.body);
 
-function cardPreview(view, i, label) {
+function cardPreview(view, label) {
   const frame = h('div', { class: 'card-frame', role: 'img', 'aria-label': label });
   frame.append(view.make());
   const btn = h('button', { class: 'ghost' }, 'Save image');
-  btn.onclick = () => shareCards([view], i, btn);
+  btn.onclick = () => shareCards([view], btn);
   return h('section', { class: 'card' }, frame, btn);
 }
 
-const fileName = (view, i) => `popped-${RECAP_YEAR}-${String(i + 1).padStart(2, '0')}-${view.id}.png`;
+// e.g. popped-2026-01-title.png, popped-2026-05a-theaters.png (numbers and slugs: CARD_NUMBERS in card-views.js).
+const fileName = (view) => `popped-${RECAP_YEAR}-${CARD_NUMBERS[view.id]}-${view.id}.png`;
 
-async function shareCards(views, start = 0, btn = $('#save-all')) {
+async function shareCards(views, btn = $('#save-all')) {
   const label = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Saving…'; // DRAFT
   try {
     const files = [];
-    for (const [k, v] of views.entries()) files.push(await cardToFile(v, fileName(v, start + k)));
+    for (const v of views) files.push(await cardToFile(v, fileName(v)));
     if (navigator.canShare?.({ files })) {
       try { await navigator.share({ files, title: `My ${RECAP_YEAR} Popped` }); return; } catch (err) { if (err.name === 'AbortError') return; }
     }
@@ -469,7 +470,9 @@ async function shareCards(views, start = 0, btn = $('#save-all')) {
 // Shortest or longest text on every card, built from real film and theater data. Nothing
 // is saved; reload the page to get back to real tickets.
 async function loadSample(kind) {
-  const { rows, settings } = sampleTickets(kind, { films: data.films, theaters: data.theaterList, year: RECAP_YEAR, today });
+  // ?theaters=theaters or ?theaters=theater-fan picks which card 5 the sample shows (see samples.js).
+  const theaterCard = new URLSearchParams(location.search).get('theaters') ?? undefined;
+  const { rows, settings } = sampleTickets(kind, { films: data.films, theaters: data.theaterList, year: RECAP_YEAR, today, theaterCard });
   Object.assign(state, { sample: kind, rows, edits: {}, manualFilms: {}, settings: { ...state.settings, ...settings, orderName: undefined } });
   $('#name').value = settings.name;
   await rematch();

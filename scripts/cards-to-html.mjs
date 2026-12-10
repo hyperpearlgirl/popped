@@ -1,7 +1,7 @@
 // Design hand-off to Figma: renders the short and long sample cards and the 17 type cards
 // in headless Chrome and writes self-contained HTML (fonts, graphics and type pictures
 // inlined; partly filled buckets pre-cropped) for Figma's html_to_figma import, one
-// file per batch: samples.html (18 cards: short and long, 9 each) and types.html (17 cards).
+// file per batch: samples.html (20 cards: short and long, 10 each, with both card 5s) and types.html (17 cards).
 // Needs: the site running (`npm run serve`), web/assets/ copied from popped-assets, and
 // Playwright with Chrome. Usage: PLAYWRIGHT=<path to playwright index.mjs> node scripts/cards-to-html.mjs [outDir]
 // Type-card texts below fill each type's template (types.js) at the number that just earns it (DRAFT numbers).
@@ -84,10 +84,10 @@ async function grab(selector, names) {
 }
 
 // Card slugs and numbers (owner, Dec 10).
-const CARD_NAMES = { title: '1 Title', intro: '2 Intro', calendar: '3 Calendar', streaks: '4 Streaks', theater: '5 Theater', faves: '6 Faves', genres: '7 Genres', special: '8 Special', types: '9 Types' };
+const CARD_NAMES = { title: '1 Title', intro: '2 Intro', calendar: '3 Calendar', streaks: '4 Streaks', theaters: '5a Theaters', 'theater-fan': '5b Theater Fan', faves: '6 Faves', genres: '7 Genres', special: '8 Special', types: '9 Types' };
 
-async function loadSample(kind) {
-  await page.goto(`${SITE}/?sample=${kind}`);
+async function loadSample(kind, extra = '') {
+  await page.goto(`${SITE}/?sample=${kind}${extra}`);
   await page.waitForSelector('#recap:not([hidden]) .card-frame .pc', { timeout: 60000 });
   await page.waitForTimeout(1500);
 }
@@ -115,11 +115,17 @@ const docs = {};
 for (const kind of ['short', 'long']) {
   await loadSample(kind);
   const ids = await page.$$eval('.card-frame .pc', (els) => els.map((e) => [...e.classList].find((c) => c.startsWith('pc-'))));
-  const map = { 'pc-title': 'title', 'pc-intro': 'intro', 'pc-calendar': 'calendar', 'pc-streaks': 'streaks', 'pc-theater': 'theater', 'pc-theater-one': 'theater', 'pc-faves': 'faves', 'pc-genres': 'genres', 'pc-special': 'special', 'pc-types': 'types' };
+  const map = { 'pc-title': 'title', 'pc-intro': 'intro', 'pc-calendar': 'calendar', 'pc-streaks': 'streaks', 'pc-theaters': 'theaters', 'pc-theater-fan': 'theater-fan', 'pc-faves': 'faves', 'pc-genres': 'genres', 'pc-special': 'special', 'pc-types': 'types' };
   const names = ids.map((c) => `${kind === 'short' ? 'Short' : 'Long'} · ${CARD_NAMES[map[c]]}`);
   docs[kind] = await grab('.card-frame .pc', names);
   console.log(kind, names.join(' | '));
 }
+
+// The other card 5 for each sample: 5a Theaters with short text, 5b Theater Fan with long text.
+await loadSample('short', '&theaters=theaters');
+docs.short.push(...await grab('.card-frame .pc-theaters', ['Short · 5a Theaters']));
+await loadSample('long', '&theaters=theater-fan');
+docs.long.push(...await grab('.card-frame .pc-theater-fan', ['Long · 5b Theater Fan']));
 
 // The 17 type cards, on the short sample (name "Al", no badges).
 await loadSample('short');
