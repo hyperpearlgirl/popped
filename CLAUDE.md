@@ -100,7 +100,9 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 ## Suggested next tasks, in order
 
-1. Card designs with her (Figma connector is linked to her account as of Dec 10): send the short and long samples and the 17 type cards into her Figma file, then bring her changes back into `cards.css` / `card-views.js` and check both samples. Known problem: long type names and text run into the profile card's picture.
+1. Card designs with her: bring her Figma changes back into `cards.css` / `card-views.js` and check both samples. Known problem: long type names and text run into the profile card's picture (It's Better with Friends, The Way Nolan Intended, There's No Place Like Home, I Want That Giftcard, long sample), and "Accessibility Rocks!" runs past the right edge.
+
+**Figma hand-off (Dec 10):** her file is https://www.figma.com/design/9wlXKuDTbnUIcxW7VUqzCr/Cards (Page 1). It has three sections: Short sample (8 cards, no Special Showings), Long sample (9), Type cards (17; short sample base, name "Al", no badges, each type's text filled at the number that just earns it, DRAFT numbers). Imported with the Figma connector's `html_to_figma` from `scripts/cards-to-html.mjs` (needs `npm run serve`, `web/assets/` copied from `popped-assets`, Playwright + Chrome; writes `samples.html` and `types.html`, 17 cards each, under the 20-per-import limit). The workspace must be allowed to reach `mcp.figma.com` (owner allowed it Dec 10); `www.figma.com` (screenshot downloads) is still blocked, so use `get_screenshot` with `enableBase64Response`. To read her edits back, use `get_design_context` / `get_metadata` on the frames there.
 2. Put in her 17 type pictures when she sends them, then turn on `TYPE_ART`.
 3. Check the app reader on other phones (iPhone, smaller Androids) when testers send screenshots; the crop is in widths, so it should carry over.
 
