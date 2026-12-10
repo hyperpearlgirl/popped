@@ -102,6 +102,8 @@ The review screen has a "What was read from each file" section that shows the ra
 3. Build the theater map.
 4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
 
+**Workflows (Dec 10):** moved off GitHub's retired Node 20 action runtime (checkout@v5, setup-node@v5, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5). `peter-evans/create-pull-request@v7` not yet checked; look at the next theaters or reports run for a Node 20 warning. The `punycode` deprecation line in logs comes from npm on the runner, not our code.
+
 ## Open decisions (the code uses the default shown)
 
 - **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
