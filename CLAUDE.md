@@ -86,17 +86,15 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## What the owner still needs to do
 
-0. ~~Private graphics~~ Done Dec 9: `popped-assets` (private) holds the graphics, `ASSETS_TOKEN` is set, and the deploy copies them in (checked: upload 2.5 MB). The token expires on the date she picked; renew it then. History rewritten Dec 10 (owner approved) with git filter-repo: `web/assets`, `scripts/debug`, and the temporary `rt-check.yml` are gone from every commit on main; commit hashes before that point changed. Still open: make the design canvas private again (it shows the same graphics).
+The README's setup checklist was brought up to date Dec 10 (done items ticked). Still open:
 
-1. Finish the README setup checklist on GitHub:
-   - Turn on Pages (source: GitHub Actions)
-   - Allow Actions to create pull requests
-   - Add the `TMDB_API_KEY` secret (OMDb was dropped Dec 10; the `OMDB_API_KEY` secret can be deleted)
-   - ~~Put a TMDB browser key in `config.js`~~ Done Dec 8 (same key as the secret; swap in a separate one if it gets misused)
-   - Run "Build film data" ("Build theater locations" is optional now; it only adds newer theaters from OpenStreetMap)
-   - Set up the Apps Script
-2. ~~Send sample pages~~ Done Dec 9: saved pages and PDFs of the website's ticket history. App screenshots only if the app route is still wanted.
-4. Send the **card designs**, following SPEC.md's "Still open" notes.
+1. Set up the Apps Script (missing-movie reports) and put its address in `config.js` → `REPORT_URL` (empty, so the daily reports job finds nothing).
+2. Delete the old `OMDB_API_KEY` secret.
+3. Renew `ASSETS_TOKEN` before the expiry date she picked (otherwise the deploy fails its graphics check).
+4. Make the design canvas private again (it shows the licensed graphics).
+5. Send the revised **card designs**, following SPEC.md's "Still open" notes.
+
+Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_KEY`, browser key, first data build (weekly since), theaters, private graphics (`popped-assets` + `ASSETS_TOKEN`; history rewritten Dec 10 with git filter-repo, so hashes before that changed), sample pages and app screenshots.
 
 ## Suggested next tasks, in order
 

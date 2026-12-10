@@ -21,19 +21,29 @@ Everything happens in your browser. Your tickets never leave your device.
 
 ## Setup checklist (one time, on GitHub)
 
-1. **Turn on the site:** Settings → Pages → Source: **GitHub Actions**. The site will be at `https://hyperpearlgirl.github.io/popped/`.
-2. **Let Actions open pull requests:** Settings → Actions → General → Workflow permissions → check **Allow GitHub Actions to create and approve pull requests**.
-3. **Add API keys** (Settings → Secrets and variables → Actions → New repository secret):
-   - `TMDB_API_KEY`: from themoviedb.org → Settings → API (free).
-4. **Get a second TMDB key for the browser** (for re-releases and older films) and put it in `web/lib/config.js` → `TMDB_BROWSER_KEY`. Anyone can see this one, so don't reuse the secret key.
-5. **Run the first data build:** Actions → Build film data → Run workflow. It takes a while the first time; after that it runs every Thursday.
-6. **Theater locations:** already built from AMC's theater list. To add newer theaters from OpenStreetMap, go to Actions → Build theater locations → Run workflow, then merge the pull request it opens.
-7. **Missing-movie reports:** follow [apps-script/README.md](apps-script/README.md).
-8. **Card graphics (private):** the Canva graphics are licensed, so they live in a separate **private** repo, `popped-assets`, and the deploy copies them in.
-   - Create the repo: github.com/new → name `popped-assets` → **Private** → no README → Create.
-   - Make a token: your photo → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Repository access: **Only select repositories** → `popped-assets`. Permissions → Repository permissions → **Contents: Read-only**. Set an expiration you'll remember (it has to be renewed then).
-   - Save it here: this repo's Settings → Secrets and variables → Actions → New repository secret → name `ASSETS_TOKEN`, paste the token.
-9. **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening; fill in `tmdb_id` from the film's themoviedb.org address if you can, or the site matches it by title). The next "Build film data" run, weekly or started by hand, updates the site's copy.
+Updated Dec 10, 2026.
+
+**Done**
+
+- ✅ **Site turned on:** Settings → Pages → Source: GitHub Actions. The site is at `https://hyperpearlgirl.github.io/popped/`.
+- ✅ **Actions can open pull requests** (the theater builds opened them on Dec 9).
+- ✅ **`TMDB_API_KEY` secret** added; the weekly data build uses it.
+- ✅ **Browser TMDB key** in `web/lib/config.js` → `TMDB_BROWSER_KEY` (currently the same key as the secret; swap in a separate one if it gets misused).
+- ✅ **First data build** ran; it now runs every Thursday (Actions → Build film data).
+- ✅ **Theater locations** built from AMC's theater list. Optional: Actions → Build theater locations → Run workflow adds newer theaters from OpenStreetMap, then merge the pull request it opens.
+- ✅ **Card graphics (private):** the licensed Canva graphics live in the private repo `popped-assets`, and the deploy copies them in with the `ASSETS_TOKEN` secret.
+- ✅ **Map data** (`web/data/basemap/`) built from Natural Earth. Only needs rebuilding if theaters are added far from existing ones: `node scripts/build-basemap.mjs`.
+
+**Still to do**
+
+1. **Missing-movie reports:** follow [apps-script/README.md](apps-script/README.md), then put the web app address in `web/lib/config.js` → `REPORT_URL` (empty for now, so no reports are sent).
+2. **Delete the old `OMDB_API_KEY` secret** (Settings → Secrets and variables → Actions). OMDb is no longer used.
+3. **Renew `ASSETS_TOKEN` before it expires:** your photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → regenerate, then paste the new one into this repo's `ASSETS_TOKEN` secret. If it expires, the site deploys without the graphics.
+4. **Make the design canvas private again**, since it shows the licensed graphics.
+
+**Ongoing**
+
+- **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening; fill in `tmdb_id` from the film's themoviedb.org address if you can, or the site matches it by title). The next "Build film data" run, weekly or started by hand, updates the site's copy.
 
 Settings people are likely to change (recap year, type thresholds, the Focus Features Passport films) are in `web/lib/config.js`.
 
@@ -46,4 +56,5 @@ The code is free for noncommercial use under the PolyForm Noncommercial License 
 - Not affiliated with AMC Theatres.
 - This product uses the TMDB API but is not endorsed or certified by TMDB.
 - Theater list from AMC via [stiles/locations](https://github.com/stiles/locations) (MIT License; see `data/amc-theaters-list-LICENSE.txt`). Some locations © OpenStreetMap contributors.
-- Screen Unseen list compiled by u/AKnightOfTheNew on r/AMCsAList.
+- Screen Unseen list compiled by u/AKnightOfTheNew on [r/AMCsAList](https://www.reddit.com/r/AMCsAList/).
+- Map data from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
