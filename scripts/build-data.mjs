@@ -20,7 +20,7 @@ const OMDB_KEY = process.env.OMDB_API_KEY;
 const RT_ON = process.env.RT_SCRAPE !== '0';
 const OMDB_DAILY_BUDGET = 900;
 // Bump when parseRtPage changes, so every saved Rotten Tomatoes page is read again.
-const RT_READER_VERSION = 2;
+const RT_READER_VERSION = 3;
 // Bump when the page lookup changes, so films that were never found are tried again.
 const RT_MISS_ROUND = 2;
 // How many of each month's most popular US releases to include. Raise it to cover more films;
