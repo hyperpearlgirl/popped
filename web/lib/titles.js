@@ -30,7 +30,7 @@ const SPECIAL_TAGS = [
   ['Marathon', /\bmarathon\b/i],
   ['Double Feature', /\bdouble\s+feature\b/i],
   ['Private rental', /\bprivate\s+(?:theat(?:re|er)\s+)?rental\b/i],
-  ['TV episode', /\b(?:episode|season|ep\.?)\s*\d+\b|\bS\d+\s*E\d+\b/i],
+  ['TV episode', /\b(?:episodes?|season|eps?\.?)\s*\d+\b|\bS\d+\s*E\d+\b/i],
 ];
 
 // Special screenings whose ticket title may describe the event after the film's name.
@@ -98,4 +98,25 @@ export function parseTicketTitle(raw) {
   }
 
   return { title, parts, tags };
+}
+
+// TV screenings often show two episodes at once: "Heated Rivalry: Episodes 1 & 2",
+// "Show S2 E3-4", "Show Season 2 Episode 5 + 6". Returns { show, season, episodes } or null.
+export function parseEpisodes(title) {
+  const s = String(title);
+  let m = s.match(/^(.*?)[\s:–—-]*\bS(\d+)\s*E(\d+)(?:\s*(?:-|–|&|\+|and|,)\s*E?(\d+))?/i);
+  let show, season = 1, first, second;
+  if (m) {
+    [, show, season, first, second] = m;
+  } else {
+    m = s.match(/^(.*?)[\s:–—-]*(?:\bseason\s*(\d+)[\s:,–—-]*)?\b(?:episodes?|eps?\.?)\s*(\d+)(?:\s*(?:-|–|&|\+|and|,)\s*(\d+))?/i);
+    if (!m) return null;
+    [, show, season = 1, first, second] = m;
+  }
+  show = show.replace(/[\s:–—-]+$/, '').trim();
+  if (!show) return null;
+  const a = Number(first), b = second ? Number(second) : a;
+  const episodes = [];
+  for (let n = Math.min(a, b); n <= Math.max(a, b) && episodes.length < 6; n++) episodes.push(n);
+  return { show, season: Number(season), episodes };
 }

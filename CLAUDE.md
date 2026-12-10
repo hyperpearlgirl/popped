@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 43 tests passed as of Dec 10, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 44 tests passed as of Dec 10, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -160,7 +160,7 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Film data build** covers the 80 most popular US releases per month (`FILMS_PER_MONTH` in `scripts/build-data.mjs`), plus Screen Unseen and manual films. Other films come from live lookups. Slow steps stop after 3 hours so the run still saves.
 
-**Live TMDB lookups** are on, using a TMDB key that's visible in the site code. **OMDb fallback** (owner, Dec 10): when TMDB finds nothing, `live.js` asks OMDb (`OMDB_BROWSER_KEY`, also public; empty = skipped): exact title of any type (movie, series, episode), then the part before a colon ("Heated Rivalry: Episodes 1 & 2" → the series). OMDb records get ids like `omdb:tt…`, IMDb genres mapped by `mapOmdbGenres()`, and the Tomatometer from OMDb's ratings. Saved lookups use the key prefix `live2:` so misses from before the fallback are retried. Never tested against the real OMDb from here.
+**Live TMDB lookups** are on, using a TMDB key that's visible in the site code. **OMDb fallback** (owner, Dec 10): when TMDB finds nothing, `live.js` asks OMDb (`OMDB_BROWSER_KEY`, also public; empty = skipped): exact title of any type (movie, series, episode), then the part before a colon ("Heated Rivalry: Episodes 1 & 2" → the series). OMDb records get ids like `omdb:tt…`, IMDb genres mapped by `mapOmdbGenres()`, and the Tomatometer from OMDb's ratings. Saved lookups use the key prefix `live2:` so misses from before the fallback are retried. TV screenings (owner, Dec 10: e.g. Heated Rivalry showed episodes 1+2, 3+4, 5+6 as three showings): `parseEpisodes()` in `titles.js` reads "Episodes 3 & 4" / "S5 E1-2" / "Season 2 Episode 5 + 6"; OMDb's series record gives the show, each episode's runtime is added up, and each screening gets its own id (`omdb:tt…:s1e3-4`) so it counts as its own showing, not one film seen three times. Never tested against the real OMDb from here.
 
 **Future tickets** (dated after today) are marked upcoming and left out of every stat; they count once their date passes (confirmed Dec 9).
 

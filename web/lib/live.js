@@ -5,6 +5,7 @@
 
 import { TMDB_BROWSER_KEY, OMDB_BROWSER_KEY } from './config.js';
 import { mapOmdbGenres } from './genres.js';
+import { parseEpisodes } from './titles.js';
 import { matchBrands } from './brands.js';
 import { tmdbToFilm, TMDB_APPEND } from './tmdb.js';
 import { normalizeTitle } from './text.js';
@@ -116,9 +117,43 @@ export function omdbToFilm(d, { brandList } = {}) {
   };
 }
 
-// Exact title first (any type: movie, series, episode), then the part before a colon
-// ("Heated Rivalry: Episodes 1 & 2" → the series "Heated Rivalry").
-async function omdbLookup(title, ticketDate, brandList) {
+// TV screenings: one ticket often covers two episodes ("Heated Rivalry: Episodes 1 & 2").
+// The show comes from the series record; the runtime is the episodes' runtimes added up, and
+// each screening gets its own id, so three screenings of one show count as three showings,
+// not one film seen three times.
+async function omdbEpisodes(ep, title, brandList) {
+  const series = await omdb({ t: ep.show, type: 'series' });
+  if (!series || normalizeTitle(series.Title) !== normalizeTitle(ep.show)) return null;
+  const episodes = (await Promise.all(ep.episodes.map((n) => omdb({ i: series.imdbID, Season: ep.season, Episode: n }).catch(() => null)))).filter(Boolean);
+  const base = omdbToFilm(series, { brandList });
+  const perEpisode = base.runtime;
+  const runtime = ep.episodes.reduce((sum, n, i) => {
+    const e = episodes.find((x) => Number(x.Episode) === n);
+    return sum + (Number.parseInt(e?.Runtime, 10) || perEpisode || 0);
+  }, 0);
+  const first = episodes[0];
+  const released = first && na(first.Released) ? new Date(`${first.Released} UTC`) : null;
+  return {
+    ...base,
+    id: `${base.id}:s${ep.season}e${ep.episodes.join('-')}`,
+    title,
+    show: series.Title,
+    season: ep.season,
+    episodes: ep.episodes,
+    runtime: runtime || null,
+    releaseDate: released && !Number.isNaN(+released) ? released.toISOString().slice(0, 10) : base.releaseDate,
+    directors: [...new Set(episodes.flatMap((e) => list(e.Director)))],
+    kind: 'episode',
+  };
+}
+
+// Exact title first (any type: movie, series, episode), then the part before a colon.
+export async function omdbLookup(title, ticketDate, brandList) {
+  const ep = parseEpisodes(title);
+  if (ep) {
+    const film = await omdbEpisodes(ep, title, brandList);
+    if (film) return film;
+  }
   const tries = [title];
   const colon = title.indexOf(':');
   if (colon > 2) tries.push(title.slice(0, colon).trim());

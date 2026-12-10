@@ -369,3 +369,32 @@ test('OMDb records become film records (TV screenings, small films)', async () =
   assert.equal(f.basedOnBook, true);
   assert.equal(f.kind, 'series');
 });
+
+test('TV screenings: two episodes per ticket, runtimes added, one showing each', async () => {
+  const { omdbLookup } = await import('../web/lib/live.js');
+  const { parseEpisodes } = await import('../web/lib/titles.js');
+  assert.deepEqual(parseEpisodes('Heated Rivalry: Episodes 3 & 4'), { show: 'Heated Rivalry', season: 1, episodes: [3, 4] });
+  assert.deepEqual(parseEpisodes('The Chosen S5 E1-2'), { show: 'The Chosen', season: 5, episodes: [1, 2] });
+  assert.equal(parseEpisodes('Wicked'), null);
+  const series = { Response: 'True', Title: 'Heated Rivalry', Type: 'series', imdbID: 'tt0000002', Runtime: '45 min', Genre: 'Drama, Romance', Actors: 'A B, C D', Director: 'N/A', Language: 'English' };
+  const ep = (n, min) => ({ Response: 'True', Title: `Episode ${n}`, Type: 'episode', Episode: String(n), Runtime: `${min} min`, Director: 'Dee Rector', Released: '28 Nov 2025' });
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = new URL(url);
+    const body = u.searchParams.get('t') === 'Heated Rivalry' ? series
+      : u.searchParams.get('Episode') === '3' ? ep(3, 48)
+      : u.searchParams.get('Episode') === '4' ? ep(4, 52)
+      : { Response: 'False', Error: 'Movie not found!' };
+    return { ok: true, json: async () => body };
+  };
+  try {
+    const f = await omdbLookup('Heated Rivalry: Episodes 3 & 4', '2025-12-05', []);
+    assert.equal(f.runtime, 100);
+    assert.equal(f.id, 'omdb:tt0000002:s1e3-4');
+    assert.equal(f.show, 'Heated Rivalry');
+    assert.deepEqual(f.directors, ['Dee Rector']);
+    assert.equal(f.kind, 'episode');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
