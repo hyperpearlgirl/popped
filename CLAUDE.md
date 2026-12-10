@@ -6,7 +6,7 @@ Read this before working on the repo. Update it when status or decisions change.
 
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
-- The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
+- Check `git log` and open pull requests (she may send edits from Figma Make) before starting.
 - Run `npm test` (Node 22, built-in test runner) before every push. All 45 tests passed as of Dec 10, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
@@ -34,23 +34,25 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/tickets.js` | Merges ticket rows into viewings, and viewings into per-movie entries. |
 | `web/lib/match.js` | Matches viewings to films and to the Screen Unseen list. |
 | `web/lib/stats.js` | The stats for each card. |
-| `web/lib/types.js` | The 16 moviegoer types and the Ya Basic fallback. |
+| `web/lib/types.js` | The 16 moviegoer types and the Ya Basic fallback; `typeSlug()` names each type's picture. |
 | `web/lib/badges.js` | The 6 badges on card 8. |
 | `web/lib/cards.js` | `cardContents()`: what each card says, as plain text (screen-reader descriptions, tests). |
 | `web/lib/card-views.js` | The cards as page elements in the Design D look, built from the recap (`cardViews()`). Wording marked DRAFT is mine. |
 | `web/cards.css` | Card styles, all at 1080 × 1920. The owner plans to change the designs before beta; edit here and in `card-views.js`. |
 | `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
 | `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
-| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics (WebP, sized to how they appear on the cards; 844 KB total, most of it the animated popcorn guy; replaced Dec 9 with her transparent dancing GIF, 540 × 492, 42 frames, 552 KB, including the kernels he tosses), her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
+| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics, her cover, and the dancing popcorn guy (her transparent GIF as animated WebP, 540 × 492, includes the kernels he tosses; plus a still for saved cards) live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
+| `web/type-art/` | One placeholder picture per type for the profile card (700 × 640 SVG), to be replaced by her designs. |
 | `web/lib/parsers/amc-app.js` | Reads the AMC app's ticket list from screenshot OCR (tuned on the owner's 12 real screenshots, Dec 10). |
 | `web/lib/parsers/amc.js` | Generic ticket text reader; the fallback for PDFs and images that aren't the app list. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/basemap.js` | Your Theaters map: centering, zoom, loading `web/data/basemap/` tiles, drawing land/water/roads. |
-| `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
+| `web/lib/live.js` | Live lookups for films not in the data file: TMDB, then OMDb (also TV episodes). |
+| `web/lib/samples.js` | Shortest/longest-text sample recaps for checking designs on a local preview. |
 | `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
 | `web/data/` | Files the site downloads: `films.json` (rebuilt weekly), `screen-unseen.json`, `theaters.json`, `brands.json`. |
 | `data/` | Hand-edited sources: `screen-unseen.csv` (#61–109), `brands.json`, `overrides/`, `theaters-manual.json`. |
-| `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes), Screen Unseen CSV → JSON, theaters builder, reports-to-pull-request job. |
+| `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes), theaters builder, map tiles builder, reports-to-pull-request job, local server. |
 | `apps-script/` | Google Apps Script for anonymous missing-movie reports, with setup steps. |
 | `.github/workflows/` | Tests, Pages deploy (copies in the private graphics), weekly data build, daily reports, theaters build. |
 | `LICENSE` | PolyForm Noncommercial 1.0.0 for code. Designs and copy are all rights reserved. Third-party data stays under its owners' terms. |
@@ -64,19 +66,19 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 - Film and Screen Unseen matching
 - The full flow in a headless browser, from upload through review to recap, with no errors
 
-**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls. Decided Dec 9: the Tomatometer now comes from the Rotten Tomatoes pages the build already visits (OMDb is only a backup). First run with it (Dec 10): 944 of 971 pages found, 590 films got a Tomatometer, but 0 got an audience score because Rotten Tomatoes now writes `"scorePercent":"92%"`. Fixed (reader version 2). Second run (Dec 10): 590 Tomatometer, 544 audience scores; ~230 films whose page was never found in the first build had never been retried (e.g. Sinners). Misses are now retried once per lookup change, then every 30 days. Third run: only 3 of 236 misses found, because pages for shared titles name the film "Sinners (2025)" and some drop "The" (sound_of_music). Fixed Dec 10 (RT_MISS_ROUND 2): fourth run 82 of 233 misses found, 645 Tomatometer / 612 audience. Sinners still empty: the old lookup had accepted "/m/sinners" (another film, no year, no scores). Pages with no year and no scores are now only a last resort (RT_READER_VERSION 3). Fifth run (Dec 10): 1,027 of 1,027 pages found; 712 films have a Tomatometer and 659 an audience score (the rest are mostly small or foreign films without scores); Sinners 97/96.
+**Film data build:** runs weekly. Scores come from the Rotten Tomatoes pages the build visits (JSON-LD rating plus `"scorePercent":"92%"` for both scores; `RT_READER_VERSION` 3, `RT_MISS_ROUND` 2). Pages for shared titles may be named "Sinners (2025)", slugs may drop "The", and pages with no year and no scores are only a last resort. Misses are retried once per lookup change, then every 30 days. As of Dec 10: 1,027 of 1,027 pages found, 712 films with a Tomatometer, 659 with an audience score (the rest are mostly small or foreign films).
 
 **Card designs:** the Design canvas https://claude.ai/artifact/LTvWPMGRyyL4H4KHyPTwX9 has pages A–D; Design D is the one built into the site.
 
 **Written but never run against the real services** (my workspace couldn't reach them):
-- Reports job
+- Reports job (runs daily, but finds nothing until `REPORT_URL` is set)
 - Live TMDB lookups and the OMDb fallback
 
 Expect fixes on their first real runs.
 
 **AMC website ticket page reader (Dec 9, 2026):** `web/lib/parsers/amc-web.js` reads the owner's real saved pages (.htm) and PDFs of amctheatres.com/my-amc/tickets: 35 past viewings from either format, 31 matched to the film data, the rest are a TV event, a re-release, and two small films left to live lookups. Two entries for one showing = 2 tickets = with company. The page has no Entourage or A-List info, so those are ticked by hand on the review screen. Her real files stay out of the repo; `test/fixtures/amc-web-tickets.html` is made up in the same markup.
 
-**AMC app screenshot reader (Dec 10, 2026):** the owner's first test found almost nothing, because the poster text mixed into the ticket text. Now `readAppScreenshot()` in `ocr.js` crops phone-shaped images (height ≥ 1.7 × width) to the ticket list (left 28.5%, top 0.44 widths, bottom 0.23 widths) and keeps word positions; `parsers/amc-app.js` finds each date line, takes the theater from the line above it and the title from the lines above that, and spots "A-List Entourage Order" (with company; the buyer's name under it is skipped). If it finds nothing, the whole image is read with `parsers/amc.js` as before. On her 12 screenshots: 41 cards → 36 viewings, every title, theater, date and time right in headless Chrome. Cards cut off at the top or bottom of every screenshot are missed (e.g. Pillion, a second Devil Wears Prada 2 ticket), so users should overlap screenshots a little. Her screenshots and names stay out of the repo; `test/amc-app.test.js` uses made-up text.
+**AMC app screenshot reader (Dec 10, 2026):** the owner's first test found almost nothing, because the poster text mixed into the ticket text. Now `readAppScreenshot()` in `ocr.js` crops phone-shaped images (height ≥ 1.7 × width) to the ticket list (left 28.5%, top 0.44 widths, bottom 0.23 widths) and keeps word positions; `parsers/amc-app.js` finds each date line, takes the theater from the line above it and the title from the lines above that, and spots "A-List Entourage Order" (with company; the name under it is who placed the order, kept as `orderedBy` for The Ringleader). If it finds nothing, the whole image is read with `parsers/amc.js` as before. On her 12 screenshots: 41 cards → 36 viewings, every title, theater, date and time right in headless Chrome. Cards cut off at the top or bottom of every screenshot are missed (e.g. Pillion, a second Devil Wears Prada 2 ticket), so users should overlap screenshots a little. Her screenshots and names stay out of the repo; `test/amc-app.test.js` uses made-up text.
 
 The review screen has a "What was read from each file" section that shows the raw OCR text, which is useful for tuning the reader.
 
@@ -98,12 +100,13 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 ## Suggested next tasks, in order
 
-1. Check the app reader on other phones (iPhone, smaller Androids) when testers send screenshots; the crop is in widths, so it should carry over.
-4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
+1. Card designs with her (Figma connector is linked to her account as of Dec 10): send the short and long samples and the 17 type cards into her Figma file, then bring her changes back into `cards.css` / `card-views.js` and check both samples. Known problem: long type names and text run into the profile card's picture.
+2. Put in her 17 type pictures when she sends them, then turn on `TYPE_ART`.
+3. Check the app reader on other phones (iPhone, smaller Androids) when testers send screenshots; the crop is in widths, so it should carry over.
 
-**Slimmed down (Dec 10, owner asked for "as lightweight as possible"):** removed OMDb, the standalone Screen Unseen script (`build-screen-unseen.mjs`; the data build already makes the JSON, but new CSV rows no longer get TMDB IDs filled in automatically, so add `tmdb_id` by hand or the site matches by title), unused helpers (`toCsv`, `sameTheater`, `SITE_ADDRESS`), unused film fields (poster, imdbId, genreSource), and theater fields (city, source; coordinates rounded to 4 decimals). Site data files are written compact. Pictures went from 2.1 MB to 0.84 MB. Kept on purpose: tests, docs, the build cache, and every user-facing feature.
+**Slimmed down (Dec 10, owner asked for "as lightweight as possible"):** removed OMDb from the data build (it came back Dec 10 only as the browser fallback), the standalone Screen Unseen script (`build-screen-unseen.mjs`; the data build already makes the JSON, but new CSV rows no longer get TMDB IDs filled in automatically, so add `tmdb_id` by hand or the site matches by title), unused helpers (`toCsv`, `sameTheater`, `SITE_ADDRESS`), unused film fields (poster, imdbId, genreSource), and theater fields (city, source; coordinates rounded to 4 decimals). Site data files are written compact. Pictures went from 2.1 MB to 0.84 MB. Kept on purpose: tests, docs, the build cache, and every user-facing feature.
 
-**Workflows (Dec 10):** moved off GitHub's retired Node 20 action runtime (checkout@v5, setup-node@v5, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5). `peter-evans/create-pull-request@v7` not yet checked; look at the next theaters or reports run for a Node 20 warning. The `punycode` deprecation line in logs comes from npm on the runner, not our code.
+**Workflows (Dec 10):** moved off GitHub's retired Node 20 action runtime (checkout@v5, setup-node@v5, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5). `peter-evans/create-pull-request@v7` not yet checked; look at the next theaters or reports run for a Node 20 warning. The `punycode` deprecation line in logs comes from npm on the runner, not our code. Pages deploy is split into build and deploy jobs (Dec 10) because deploying in the same job often failed with "No artifacts named github-pages"; if it still fails, re-run it.
 
 **Figma Make (Dec 10):** the owner may clone the repo into Figma Make (Mac beta) and send edits back as pull requests. `npm run dev` (same as `serve`, honors `PORT`) is there for Make's `.figma/make` setup. Before working, check for open PRs from her and pull; keep the site build-free (no React, bundler, or npm packages in `web/`).
 
@@ -150,9 +153,9 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 16. I Want That Giftcard
 17. Ya Basic (fallback)
 
-**Badges on card 8** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), As Nolan Intended / As Nolan Truly Intended (renamed from Saw The Odyssey Dec 9; "Truly" only when the 70mm viewing was at Universal CityWalk: The Odyssey, TMDB 1368337, in IMAX 70mm only; the review screen's "IMAX 70mm" box on Odyssey tickets appears only for tickets at the 4 AMC 70mm theaters in `IMAX_70MM_THEATERS`, pre-ticked; people can untick it; no other theater counts), Saw 4+ films in one week (any week, anyone), Saw a movie outside CA and NY (draft label; uses the theater's state), Went to the Kips Bay AMC before it closed (any visit). The Ringleader badge (Dec 9) shows when the type qualified but another type won. Card 8 shrinks the scores and badges when there are 3+ badges, and long type words (biblioteca) get smaller text. Burbank Holy Trinity and Thanks for the memories are no longer types.
+**Badges on card 8** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), As Nolan Intended / As Nolan Truly Intended (renamed from Saw The Odyssey Dec 9; "Truly" only when the 70mm viewing was at Universal CityWalk: The Odyssey, TMDB 1368337, in IMAX 70mm only; the review screen's "IMAX 70mm" box on Odyssey tickets appears only for tickets at the 4 AMC 70mm theaters in `IMAX_70MM_THEATERS`, pre-ticked; people can untick it; no other theater counts), Saw 4+ films in one week (any week, anyone), Saw a movie outside CA and NY (draft label; uses the theater's state), Went to the Kips Bay AMC before it closed (any visit). The Ringleader badge (Dec 9) shows when the type qualified but another type won. Card 8 shrinks the badges when there are 3+, and long type words (biblioteca) get smaller text. Burbank Holy Trinity and Thanks for the memories are no longer types.
 
-**Your Faves** (Dec 9): directors, actors, and brands count every viewing (a film seen twice counts twice), minimum 3 viewings. Your Taste genres still count each film once.
+**Your Faves** (Dec 9): directors, actors, and brands count every viewing (a film seen twice counts twice), minimum 3 viewings. The Genres card still counts each film once.
 
 **History-only films** count as Drama (confirmed Dec 9). **Spelling:** "No Plebeians, thanks" (Dec 9).
 

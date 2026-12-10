@@ -55,7 +55,7 @@ These apply everywhere unless a card says otherwise.
 1. **Clean the ticket title:** remove format and presentation tags (IMAX, Dolby Cinema, PRIME, Laser at AMC, RealD 3D, 3D, 70mm, 35mm, Open Caption, Sensory Friendly, Dubbed, Subtitled, and similar) and special-screening words (Early Access, Fan Event, etc.), after recording them.
 2. **Look up the cleaned title** in the data file, preferring films whose US release date is near the ticket date (from a few weeks before release for early access, through the end of the period).
 3. **Screen Unseen and Scream Unseen tickets** are matched by date and Screen vs. Scream using the Screen Unseen list, not by title.
-4. Films not in the data file are looked up live on TMDB (see "Live lookups" under Backend).
+4. Films not in the data file are looked up live on TMDB, then OMDb (see "Live lookups" under Backend).
 5. Anything still unmatched goes to the top of the review screen.
 
 ---
@@ -281,19 +281,19 @@ A hand-edited override file fixes films where the data is missing or wrong.
 
 ### Data build: GitHub Actions, weekly
 
-Builds one data file in the repo that browsers download. API keys used here are stored as GitHub secrets, never in public code. (The one exception is the browser's TMDB key, below.) Results are cached in the repo, so each run only fetches new or changed films (keeps OMDb within its free daily limit).
+Builds one data file in the repo that browsers download. API keys used here are stored as GitHub secrets, never in public code. (The exceptions are the browser's TMDB and OMDb keys, below.) Results are cached in the repo, so each run only fetches new or changed films.
 
-For the 80 most popular US theatrical releases in each month (TMDB popularity), from September 1 of the year before the recap year through December 31 of the recap year, plus every film on the Screen Unseen list and in the manual additions file. Less popular films are found by the live lookup instead. The number per month is a setting in `scripts/build-data.mjs`. The slow steps (OMDb, Rotten Tomatoes) stop after 3 hours so the run can save; the next run continues.
+For the 80 most popular US theatrical releases in each month (TMDB popularity), from September 1 of the year before the recap year through December 31 of the recap year, plus every film on the Screen Unseen list and in the manual additions file. Less popular films are found by the live lookup instead. The number per month is a setting in `scripts/build-data.mjs`. The slow step (Rotten Tomatoes) stops after 3 hours so the run can save; the next run continues.
 
 - **TMDB:** title, US release date, runtime, genres (backup), top 10 cast, directors, production companies, original language, US rating (certification), and whether it has the "based on novel or book" keyword
 - **Wikidata:** US distributors
-- **Rotten Tomatoes (scraped):** Tomatometer, audience score, and genres. OMDb was dropped Dec 10 (free key stopped after 100 calls). If scraping breaks, films have no scores and use TMDB genres until fixed.
+- **Rotten Tomatoes (scraped):** Tomatometer, audience score, and genres. The data build no longer uses OMDb (Dec 10); OMDb is now only the browser's fallback (see "Live lookups"). If scraping breaks, films have no scores and use TMDB genres until fixed.
 - Brand matches from the list above
 - Plus: manual additions file, brand override file
 
 ### Live lookups
 
-Films not in the data file (re-releases, older films) are looked up on TMDB from the browser, without scores. This uses a separate TMDB key that is visible in the site code; it is the only key in public code, and it can be replaced if it's misused. Results are saved in the user's browser so each film is looked up once.
+Films not in the data file (re-releases, older films, TV screenings) are looked up on TMDB from the browser, without scores. If TMDB finds nothing, OMDb is tried (owner, Dec 10); it also knows TV shows and episodes and gives the Tomatometer. A TV ticket covering two episodes ("Episodes 3 & 4") adds both runtimes and counts as one showing; each screening counts separately. Both keys (`TMDB_BROWSER_KEY`, `OMDB_BROWSER_KEY`) are visible in the site code and can be replaced if misused. Results are saved in the user's browser so each title is looked up once.
 
 ### Theater locations
 
@@ -390,7 +390,7 @@ Work that doesn't depend on card designs comes first.
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
 - **Badges on card 8:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
-- **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
+- **Live TMDB lookups:** yes, with OMDb as the fallback. Separate browser keys go in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
