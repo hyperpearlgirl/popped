@@ -358,6 +358,8 @@ function manualForm(v, e, update) {
   return h('div', { class: 'manual' },
     h('div', { class: 'inline small' },
       h('a', { href: `https://en.wikipedia.org/w/index.php?search=${q()}+film`, target: '_blank', rel: 'noopener', onclick: (ev) => { ev.currentTarget.href = `https://en.wikipedia.org/w/index.php?search=${q()}+film`; } }, 'Search Wikipedia'),
+      // Google search for "Title" AMC (DRAFT link label).
+      h('a', { href: `https://www.google.com/search?q=%22${q()}%22+AMC`, target: '_blank', rel: 'noopener', onclick: (ev) => { ev.currentTarget.href = `https://www.google.com/search?q=%22${q()}%22+AMC`; } }, 'Search Google'),
       h('a', { href: `https://www.rottentomatoes.com/search?search=${q()}`, target: '_blank', rel: 'noopener', onclick: (ev) => { ev.currentTarget.href = `https://www.rottentomatoes.com/search?search=${q()}`; } }, 'Search Rotten Tomatoes'),
     ),
     h('label', { class: 'small' }, 'Upload screenshots of those pages to fill this in: ', shots),
