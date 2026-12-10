@@ -10,6 +10,8 @@ Read this before working on the repo. Update it when status or decisions change.
 - Run `npm test` (Node 22, built-in test runner) before every push. All 35 tests passed as of Dec 9, 2026 (late).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
+- **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
+
 ### How the owner likes answers
 
 - She's usually on her phone. Lead with the answer and keep replies short.
