@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 35 tests passed as of Dec 9, 2026 (late).
+- Run `npm test` (Node 22, built-in test runner) before every push. All 37 tests passed as of Dec 10, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -42,7 +42,8 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
 | `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
 | `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics (WebP, sized to how they appear on the cards; 844 KB total, most of it the animated popcorn guy), her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
-| `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
+| `web/lib/parsers/amc-app.js` | Reads the AMC app's ticket list from screenshot OCR (tuned on the owner's 12 real screenshots, Dec 10). |
+| `web/lib/parsers/amc.js` | Generic ticket text reader; the fallback for PDFs and images that aren't the app list. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
 | `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
@@ -74,9 +75,7 @@ Expect fixes on their first real runs.
 
 **AMC website ticket page reader (Dec 9, 2026):** `web/lib/parsers/amc-web.js` reads the owner's real saved pages (.htm) and PDFs of amctheatres.com/my-amc/tickets: 35 past viewings from either format, 31 matched to the film data, the rest are a TV event, a re-release, and two small films left to live lookups. Two entries for one showing = 2 tickets = with company. The page has no Entourage or A-List info, so those are ticked by hand on the review screen. Her real files stay out of the repo; `test/fixtures/amc-web-tickets.html` is made up in the same markup.
 
-**First draft, still needs samples:**
-- The generic screenshot reader (`parsers/amc.js`) for the AMC app
-- OCR cropping
+**AMC app screenshot reader (Dec 10, 2026):** the owner's first test found almost nothing, because the poster text mixed into the ticket text. Now `readAppScreenshot()` in `ocr.js` crops phone-shaped images (height ≥ 1.7 × width) to the ticket list (left 28.5%, top 0.44 widths, bottom 0.23 widths) and keeps word positions; `parsers/amc-app.js` finds each date line, takes the theater from the line above it and the title from the lines above that, and spots "A-List Entourage Order" (with company; the buyer's name under it is skipped). If it finds nothing, the whole image is read with `parsers/amc.js` as before. On her 12 screenshots: 41 cards → 36 viewings, every title, theater, date and time right in headless Chrome. Cards cut off at the top or bottom of every screenshot are missed (e.g. Pillion, a second Devil Wears Prada 2 ticket), so users should overlap screenshots a little. Her screenshots and names stay out of the repo; `test/amc-app.test.js` uses made-up text.
 
 The review screen has a "What was read from each file" section that shows the raw OCR text, which is useful for tuning the reader.
 
@@ -100,7 +99,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## Suggested next tasks, in order
 
-1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
+1. Check the app reader on other phones (iPhone, smaller Androids) when testers send screenshots; the crop is in widths, so it should carry over.
 3. Build the theater map.
 4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
 

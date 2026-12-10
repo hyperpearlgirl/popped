@@ -5,6 +5,7 @@ const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesserac
 const MAX_WIDTH = 1200;
 
 let workerPromise = null;
+let progressHandler = null; // the current file's progress callback (one worker serves every file)
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -17,11 +18,12 @@ function loadScript(src) {
 }
 
 async function getWorker(onProgress) {
+  progressHandler = onProgress;
   if (!workerPromise) {
     workerPromise = (async () => {
       if (!window.Tesseract) await loadScript(TESSERACT_URL);
       return window.Tesseract.createWorker('eng', 1, {
-        logger: (m) => onProgress?.(m),
+        logger: (m) => progressHandler?.(m),
       });
     })();
   }
@@ -66,4 +68,33 @@ export async function readImage(file, { onProgress, crop } = {}) {
   const canvas = await prepareImage(file, crop);
   const { data } = await worker.recognize(canvas);
   return data.text.split('\n').map((l) => l.trim()).filter(Boolean);
+}
+
+// Where the AMC app's ticket list sits on a phone screenshot, measured in widths so it
+// works on any screen height: the poster column on the left and the header and tab bar
+// are cut off, because their text gets mixed into the ticket text.
+export function appCrop(width, height) {
+  if (height < width * 1.7) return null; // not a phone screenshot
+  return { left: 0.285, right: 1, top: (width * 0.44) / height, bottom: 1 - (width * 0.23) / height };
+}
+
+// Like readImage, but crops to the AMC app's ticket list and keeps each word's position.
+// Returns { width, lines: [{ text, words: [{ text, x0, x1 }] }] }, or null if the image
+// isn't phone-shaped.
+export async function readAppScreenshot(file, { onProgress } = {}) {
+  const bitmap = await createImageBitmap(file);
+  const crop = appCrop(bitmap.width, bitmap.height);
+  bitmap.close?.();
+  if (!crop) return null;
+  const worker = await getWorker(onProgress);
+  const canvas = await prepareImage(file, crop);
+  const { data } = await worker.recognize(canvas, {}, { blocks: true, text: true });
+  const lines = [];
+  for (const b of data.blocks ?? []) for (const p of b.paragraphs) for (const l of p.lines) {
+    lines.push({
+      text: l.text.trim(),
+      words: l.words.map((w) => ({ text: w.text, x0: w.bbox.x0, x1: w.bbox.x1 })),
+    });
+  }
+  return { width: canvas.width, lines: lines.filter((l) => l.text) };
 }

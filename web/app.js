@@ -4,6 +4,7 @@ import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES } from
 import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } from './lib/dates.js';
 import { parseAmcLines } from './lib/parsers/amc.js';
 import { looksLikeAmcWebHtml, parseAmcWebHtml, rowsToLines } from './lib/parsers/amc-web.js';
+import { looksLikeAmcApp, parseAmcApp } from './lib/parsers/amc-app.js';
 import { mergeTickets, detectAList } from './lib/tickets.js';
 import { buildFilmIndex, matchViewing, findFilmByTitle } from './lib/match.js';
 import { buildTheaterIndex } from './lib/geo.js';
@@ -122,10 +123,18 @@ async function handleFiles(files) {
         const { readPdf } = await import('./lib/pdf.js');
         lines = await readPdf(file);
       } else {
-        const { readImage } = await import('./lib/ocr.js');
-        lines = await readImage(file, {
-          onProgress: (m) => { if (m.status === 'recognizing text') line.textContent = `${file.name}: reading… ${Math.round(m.progress * 100)}%`; },
-        });
+        const { readImage, readAppScreenshot } = await import('./lib/ocr.js');
+        const onProgress = (m) => { if (m.status === 'recognizing text') line.textContent = `${file.name}: reading… ${Math.round(m.progress * 100)}%`; };
+        // First try the AMC app's ticket list layout; if that finds nothing, read the whole image.
+        const app = await readAppScreenshot(file, { onProgress });
+        if (app && looksLikeAmcApp(app.lines)) {
+          rows = parseAmcApp(app, { source: file.name });
+          lines = app.lines.map((l) => l.text);
+        }
+        if (!rows?.length) {
+          lines = await readImage(file, { onProgress });
+          rows = null;
+        }
       }
       rows ??= parseAmcLines(lines, { today, source: file.name });
       state.rows.push(...rows);
