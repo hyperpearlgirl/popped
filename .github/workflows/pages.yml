@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       # The card graphics are licensed and live in a private repo, so they're copied in
@@ -36,7 +36,7 @@ jobs:
           if [ -n "$ASSETS_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::warning::ASSETS_TOKEN is not set, so the cards will have no pictures."; fi
       - name: Copy in the card graphics
         if: steps.assets.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: hyperpearlgirl/popped-assets
           token: ${{ secrets.ASSETS_TOKEN }}
@@ -44,9 +44,9 @@ jobs:
       - name: Keep only the graphics
         if: steps.assets.outputs.ok == 'true'
         run: rm -rf web/assets/.git web/assets/.github
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
