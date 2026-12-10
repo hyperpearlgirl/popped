@@ -179,6 +179,7 @@ Each type has a threshold. The app picks the type the user exceeds by the most (
 | First in Line | You saw # movies early or on opening weekend. | 40%+ of films |
 | A24 Cult Member | You saw ## A24 screenings this year. | 10+ A24 viewings |
 | It's Better with Friends | You saw ##% of your movies as part of an entourage (or bought extra tickets). | 50%+ with company |
+| The Ringleader | *(DRAFT)* You organized ##% of your Entourage orders. | 80%+ of Entourage orders placed by the user (3+ orders; placeholder). Only the AMC app screenshots show who placed an order. The user's name on orders is picked on the review screen (preselected by first name). |
 | I Like What I Like | You saw ## movies 3 or more times. | 2+ movies seen 3+ times |
 | The Gambler | You saw # Screen Unseen movies. *(wording adjusts: Screen / Scream / Screen and Scream)* | 3+ Unseens |
 | The Way Nolan Intended | You saw # Christopher Nolan screenings. | 3+ viewings of Nolan films |
@@ -392,6 +393,6 @@ Work that doesn't depend on card designs comes first.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
 - **Fallback type:** "Ya Basic," with fixed text (see Moviegoer types). It no longer uses the top-genre line.
-- **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebeians thanks, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
+- **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, The Ringleader (added Dec 9, 2026; spot is a placeholder), I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebeians thanks, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
 - **Seen with company** now appears only in the "It's Better with Friends" type text (dropped from card 1 on Dec 9, 2026). It still matters for that type, so the review screen keeps its checkbox.
 - **Genres** have their own card (6), after Faves. Removed from card 2 and the Faves card.

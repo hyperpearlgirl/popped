@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 37 tests passed as of Dec 10, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 39 tests passed as of Dec 9, 2026 (late).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -34,7 +34,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/tickets.js` | Merges ticket rows into viewings, and viewings into per-movie entries. |
 | `web/lib/match.js` | Matches viewings to films and to the Screen Unseen list. |
 | `web/lib/stats.js` | The stats for each card. |
-| `web/lib/types.js` | The 15 moviegoer types and the Ya Basic fallback. |
+| `web/lib/types.js` | The 16 moviegoer types and the Ya Basic fallback. |
 | `web/lib/badges.js` | The 5 badges on card 8. |
 | `web/lib/cards.js` | `cardContents()`: what each card says, as plain text (screen-reader descriptions, tests). |
 | `web/lib/card-views.js` | The cards as page elements in the Design D look, built from the recap (`cardViews()`). Wording marked DRAFT is mine. |
@@ -58,7 +58,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 
 **Done and tested with sample data:**
 - Stats for all 8 cards
-- All 15 types and the 5 badges
+- All 16 types and the 5 badges
 - Title cleaning and ticket merging
 - Film and Screen Unseen matching
 - The full flow in a headless browser, from upload through review to recap, with no errors
@@ -110,6 +110,7 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Open decisions (the code uses the default shown)
 
 - **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
+- **The Ringleader:** plain ratio scoring, so It's Better with Friends (50% bar) usually outscores it (80% bar) for the same person. Owner to decide whether Ringleader should win when both qualify. Who placed each order comes from the name under "A-List Entourage Order" in app screenshots (`orderedBy`); the user's own name is picked on the review screen (`settings.orderName`).
 - **Accessibility Rocks!:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
@@ -133,18 +134,19 @@ The review screen has a "What was read from each file" section that shows the ra
 2. First in Line (per film)
 3. A24 Cult Member (10+ A24 screenings, repeats count)
 4. It's Better with Friends
-5. I Like What I Like
-6. The Gambler
-7. The Way Nolan Intended (3+ screenings of any Nolan films)
-8. Better than the Book
-9. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
-10. No Plebeians, thanks
-11. There's No Place Like Home
-12. HAGS
-13. Keeping it Clean
-14. Accessibility Rocks!
-15. I Want That Giftcard
-16. Ya Basic (fallback)
+5. The Ringleader (added Dec 9: 80%+ of Entourage orders placed by the user; text, 3-order minimum, and spot are placeholders)
+6. I Like What I Like
+7. The Gambler
+8. The Way Nolan Intended (3+ screenings of any Nolan films)
+9. Better than the Book
+10. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
+11. No Plebeians, thanks
+12. There's No Place Like Home
+13. HAGS
+14. Keeping it Clean
+15. Accessibility Rocks!
+16. I Want That Giftcard
+17. Ya Basic (fallback)
 
 **Badges on card 8** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), Saw The Odyssey (TMDB 1368337), Saw 4+ films in one week (any week, anyone), Saw a movie outside CA and NY (draft label; uses the theater's state), Went to the Kips Bay AMC before it closed (any visit). Burbank Holy Trinity and Thanks for the memories are no longer types.
 

@@ -21,6 +21,15 @@ const PERSON = /^[A-Z][a-z'’-]+(?:\s+[A-Z][a-z'’-]+){1,3}$/;
 
 const pad = (n) => String(n).padStart(2, '0');
 
+// "Pat Example SAN" → "Pat Example": keeps only name-shaped words (a capital, then some
+// lowercase), which drops the junk OCR adds at a cut-off edge.
+const NAME_WORD = /^[A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]*[a-zà-ÿ][A-Za-zÀ-ÿ'’-]*$/;
+function cleanName(text) {
+  const words = text.split(' ').filter((w) => NAME_WORD.test(w));
+  // AMC shows first and last name; a lone word is usually a misread cut-off line.
+  return words.length >= 2 ? words.join(' ') : null;
+}
+
 export function parseAppDateTime(text) {
   const m = String(text).match(DATE_TIME);
   if (!m) return null;
@@ -88,7 +97,10 @@ export function parseAmcApp(ocr, { source = 'upload' } = {}) {
     if (start === 0 && titleLines.length > 1 && PERSON.test(titleLines[0])) titleLines = titleLines.slice(1);
     if (!titleLines.length) continue; // title cut off above
     const { date, time } = parseAppDateTime(lines[i]);
-    const entourage = kind[i + 1] === 'entourage' || kind[i + 2] === 'entourage';
+    const ent = kind[i + 1] === 'entourage' ? i + 1 : kind[i + 2] === 'entourage' ? i + 2 : -1;
+    const entourage = ent >= 0;
+    // Whoever placed the Entourage order (used by The Ringleader).
+    const orderedBy = entourage && kind[ent + 1] === 'name' ? cleanName(lines[ent + 1]) : null;
     rows.push({
       rawTitle: titleLines.join(' ').replace(/\s*&\s*(\d)/, ' & $1'),
       date,
@@ -97,6 +109,7 @@ export function parseAmcApp(ocr, { source = 'upload' } = {}) {
       ticketCount: null,
       aList: entourage,
       entourage,
+      orderedBy,
       refunded: false,
       source,
     });

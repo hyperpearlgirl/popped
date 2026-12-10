@@ -43,6 +43,11 @@
         <!-- DRAFT label copy -->
         <label for="name" class="label">Your name, for your last card (optional)</label>
         <input id="name" type="text" maxlength="30" autocomplete="given-name">
+        <!-- DRAFT label copy. Shown only when tickets name who placed Entourage orders. -->
+        <div id="order-name-box" hidden>
+          <label for="order-name" class="label">Which name is yours on Entourage orders?</label>
+          <select id="order-name"></select>
+        </div>
         <label><input id="alist" type="checkbox"> I'm an A-List member</label>
         <fieldset class="period">
           <legend>Recap period</legend>

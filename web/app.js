@@ -5,7 +5,7 @@ import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } fr
 import { parseAmcLines } from './lib/parsers/amc.js';
 import { looksLikeAmcWebHtml, parseAmcWebHtml, rowsToLines } from './lib/parsers/amc-web.js';
 import { looksLikeAmcApp, parseAmcApp } from './lib/parsers/amc-app.js';
-import { mergeTickets, detectAList } from './lib/tickets.js';
+import { mergeTickets, detectAList, orderNames, myOrderName } from './lib/tickets.js';
 import { buildFilmIndex, matchViewing, findFilmByTitle } from './lib/match.js';
 import { buildTheaterIndex } from './lib/geo.js';
 import { buildRecap } from './lib/recap.js';
@@ -182,6 +182,7 @@ function renderReview() {
   $('#low-count').hidden = movies >= MIN_MOVIES_FOR_BEST_RESULTS;
   $('#alist').checked = state.settings.aList;
   if (document.activeElement !== $('#name')) $('#name').value = state.settings.name ?? '';
+  renderOrderName();
   for (const mode of PERIOD_MODES) {
     document.querySelector(`input[name=period][value=${mode}]`).checked = period.mode === mode;
     $(`#period-${mode}-label`).textContent = periodLabel(mode);
@@ -194,6 +195,19 @@ function renderReview() {
   });
   list.replaceChildren(...sorted.map(reviewRow));
   if (!sorted.length) list.append(h('p', { class: 'muted' }, 'No tickets from this period yet. Upload more screenshots or PDFs.'));
+}
+
+// "Which name is yours on Entourage orders?" (for The Ringleader). Until the user picks,
+// the name whose first name matches the name field is preselected.
+function renderOrderName() {
+  const names = orderNames(viewings);
+  $('#order-name-box').hidden = !names.length;
+  if (!names.length) return;
+  const mine = myOrderName(viewings, state.settings);
+  $('#order-name').replaceChildren(
+    h('option', { value: '', selected: !mine }, 'None of these'), // DRAFT
+    ...names.map((n) => h('option', { value: n.name, selected: n.name === mine }, `${n.name} (${n.count})`)),
+  );
 }
 
 function problem(v) {
@@ -443,7 +457,8 @@ async function init() {
   const pick = $('#files');
   pick.addEventListener('change', () => handleFiles([...pick.files]).finally(() => { pick.value = ''; }));
   $('#more-files').addEventListener('change', (ev) => handleFiles([...ev.target.files]).finally(() => { ev.target.value = ''; }));
-  $('#name').addEventListener('input', async (ev) => { state.settings.name = ev.target.value; await persist(); });
+  $('#name').addEventListener('input', async (ev) => { state.settings.name = ev.target.value; await persist(); renderOrderName(); });
+  $('#order-name').addEventListener('change', async (ev) => { state.settings.orderName = ev.target.value; await persist(); });
   $('#alist').addEventListener('change', async (ev) => { state.settings.aList = ev.target.checked; state.settings.aListTouched = true; await persist(); });
   for (const input of document.querySelectorAll('input[name=period]')) {
     input.addEventListener('change', async (ev) => { state.settings.period = ev.target.value; await persist(); renderReview(); });

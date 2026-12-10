@@ -41,6 +41,7 @@ export function mergeTickets(rows, today) {
         ticketCount: r.ticketCount ?? 1,
         aList: !!r.aList,
         entourage: !!r.entourage,
+        orderedBy: r.orderedBy ?? null,
         refunded: !!r.refunded,
         sources: [r.source ?? 'upload'],
         _ids: new Set(r.ticketId ? [r.ticketId] : []),
@@ -57,6 +58,7 @@ export function mergeTickets(rows, today) {
       prev.ticketCount = Math.max(prev._ids.size, ...prev._perSource.values(), 1);
       prev.aList ||= !!r.aList;
       prev.entourage ||= !!r.entourage;
+      prev.orderedBy ||= r.orderedBy ?? null;
       prev.refunded ||= !!r.refunded;
       if (!prev.sources.includes(r.source)) prev.sources.push(r.source ?? 'upload');
     }
@@ -75,6 +77,24 @@ export function mergeTickets(rows, today) {
 
 function firstSpecial(tags) {
   return tags.special[0] ?? null;
+}
+
+// The names on Entourage orders, most orders first: [{ name, count }].
+export function orderNames(viewings) {
+  const counts = new Map();
+  for (const v of viewings) if (v.entourage && v.orderedBy) counts.set(v.orderedBy, (counts.get(v.orderedBy) ?? 0) + 1);
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+// Which order name is the user's: their pick on the review screen, or else the order
+// name whose first name matches the name they typed. null if unknown.
+export function myOrderName(viewings, settings = {}) {
+  const names = orderNames(viewings).map((n) => n.name);
+  if (settings.orderName !== undefined) return names.includes(settings.orderName) ? settings.orderName : null;
+  const first = String(settings.name ?? '').trim().split(/\s+/)[0]?.toLowerCase();
+  if (!first) return null;
+  const hits = names.filter((n) => n.split(' ')[0].toLowerCase() === first);
+  return hits.length === 1 ? hits[0] : null;
 }
 
 // Auto-check the A-List box if any ticket says A-List or Entourage.

@@ -2,7 +2,7 @@
 
 import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS } from './config.js';
 import { recapPeriod } from './dates.js';
-import { buildEntries } from './tickets.js';
+import { buildEntries, myOrderName } from './tickets.js';
 import { overview, monthsAndDays, makingTheMost, theaterStats, faves, genreStats, specialShowings, averageScores } from './stats.js';
 import { pickType } from './types.js';
 import { earnedBadges } from './badges.js';
@@ -15,7 +15,7 @@ export function buildRecap({ viewings, edits = {}, matches = {}, settings = {}, 
   // The Giftcard type looks at every ticket, not just the recap period, so Werwulf
   // (Dec 25) still counts for people who picked December through November.
   const allEntries = buildEntries(viewings, { edits, matches });
-  const { type, all } = pickType({ entries, allEntries, aList, theaters, today });
+  const { type, all } = pickType({ entries, allEntries, aList, theaters, today, orderName: myOrderName(viewings, settings) });
   return {
     period,
     year: settings.recapYear ?? RECAP_YEAR,

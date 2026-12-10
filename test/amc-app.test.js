@@ -69,8 +69,30 @@ test('the same card in two screenshots merges; a leftover name is not part of th
   const rows2 = parseAmcApp(SHOT_2, { source: 'b.png' });
   assert.equal(rows2.length, 1);
   assert.equal(rows2[0].rawTitle, 'Two Copies');
-  const viewings = mergeTickets([...parseAmcApp(SHOT_1, { source: 'a.png' }), ...rows2], { today: '2026-12-09' });
+  const viewings = mergeTickets([...parseAmcApp(SHOT_1, { source: 'a.png' }), ...rows2], '2026-12-09');
   const plaza = viewings.find((v) => v.title === 'Two Copies' && v.theater === 'AMC Example Plaza 12');
   assert.equal(plaza.ticketCount, 1);
   assert.equal(plaza.entourage, true); // seen only in the second screenshot
+});
+
+test('Entourage orders keep the name of whoever placed them', () => {
+  const rows = parseAmcApp(shot([
+    'Some Film', 'AMC Example Plaza 12 >', 'May 2, 2026 | 7:00pm', 'A-List Entourage Order', 'Pat Example SAN',
+    'Other Film', 'AMC Example Plaza 12 >', 'May 3, 2026 | 7:00pm', 'A-List Entourage Order', 'oo LL IS',
+  ]));
+  assert.deepEqual(rows.map((r) => r.orderedBy), ['Pat Example', null]);
+});
+
+test('The Ringleader: 80%+ of Entourage orders placed by the user', async () => {
+  const { buildRecap } = await import('../web/lib/recap.js');
+  const { myOrderName } = await import('../web/lib/tickets.js');
+  const row = (n, by) => ({ rawTitle: `Film ${n}`, date: `2026-03-${String(n).padStart(2, '0')}`, time: '19:00', theater: 'AMC Example Plaza 12', entourage: true, aList: true, orderedBy: by, source: 'x.png' });
+  const rows = [1, 2, 3, 4].map((n) => row(n, 'Pat Example')).concat(row(5, 'Sam Sample'));
+  const viewings = mergeTickets(rows, '2026-12-09');
+  assert.equal(myOrderName(viewings, { name: 'pat' }), 'Pat Example');
+  assert.equal(myOrderName(viewings, { name: 'Pat', orderName: '' }), null); // picked "None of these"
+  const ring = (settings) => buildRecap({ viewings, settings, today: '2026-12-09' }).cards.yourType.allTypes.find((t) => t.name === 'The Ringleader');
+  assert.equal(ring({ name: 'Pat' }).qualifies, true); // 4 of 5 = 80%
+  assert.equal(ring({ orderName: 'Sam Sample' }).qualifies, false);
+  assert.equal(ring({}).qualifies, false); // unknown who the user is
 });

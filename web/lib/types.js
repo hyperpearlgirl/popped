@@ -63,6 +63,18 @@ export const TYPES = [
     },
   },
   {
+    name: 'The Ringleader',
+    compute({ entries, orderName }) {
+      // Entourage orders in the recap period, one per showing; a double feature is one order.
+      const orders = [...new Map(entries.filter((e) => e.viewing.entourage && e.viewing.orderedBy).map((e) => [e.viewing.key, e.viewing])).values()];
+      if (!orderName || orders.length < T.ringleaderOrders) return { score: 0 };
+      const mine = orders.filter((v) => v.orderedBy === orderName).length;
+      const p = share(mine, orders.length);
+      // DRAFT text
+      return { score: p / T.ringleaderPct, text: `You organized ${pct(p)} of your Entourage orders.` };
+    },
+  },
+  {
     name: 'I Like What I Like',
     compute({ films }) {
       const n = films.filter((f) => f.count >= T.repeatTimes).length;
