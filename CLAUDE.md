@@ -107,6 +107,8 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Figma Make (Dec 10):** the owner may clone the repo into Figma Make (Mac beta) and send edits back as pull requests. `npm run dev` (same as `serve`, honors `PORT`) is there for Make's `.figma/make` setup. Before working, check for open PRs from her and pull; keep the site build-free (no React, bundler, or npm packages in `web/`).
 
+**Design samples (Dec 10):** on a local preview (localhost, e.g. Figma Make or `npm run dev`) or with `?samples`, the start screen shows "Shortest text" / "Longest text" buttons; `?sample=short` or `?sample=long` jumps straight to the cards. `web/lib/samples.js` makes tickets from the real film and theater data (3 shortest titles at the shortest-named theater; 30 longest titles seen twice at the longest-named theaters near CityWalk, with special showings), then sets the name, type and badges to their shortest/longest (`applySampleExtremes`). Nothing is saved. The long sample shows the card 8 type text running into the popcorn guy, as of Dec 10.
+
 ## Open decisions (the code uses the default shown)
 
 - **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.

@@ -27,6 +27,12 @@
         <input id="files" type="file" accept="image/*,application/pdf,.htm,.html,text/html" multiple>
         <span>Choose files</span>
       </label>
+      <!-- Design checks only: shown on a local preview (Figma Make, npm run dev) or with ?samples. Not saved. -->
+      <p id="samples" class="small" hidden>
+        Design samples:
+        <button type="button" data-sample="short">Shortest text</button>
+        <button type="button" data-sample="long">Longest text</button>
+      </p>
     </section>
 
     <section id="upload" hidden>

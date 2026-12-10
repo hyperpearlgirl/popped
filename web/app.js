@@ -18,6 +18,7 @@ import { liveLookup, liveLookupAvailable } from './lib/live.js';
 import { cardContents } from './lib/cards.js';
 import { cardViews } from './lib/card-views.js';
 import { isOdyssey, odysseyIn70mm, at70mmTheater } from './lib/badges.js';
+import { samplesEnabled, sampleTickets, applySampleExtremes } from './lib/samples.js';
 import { loadBasemap, mapView } from './lib/basemap.js';
 import { cardToFile } from './lib/card-export.js';
 
@@ -64,10 +65,13 @@ async function loadData() {
     theaterIndex: buildTheaterIndex(theaters.theaters ?? []),
     brands,
     builtAt: films.builtAt,
+    films: films.films ?? [],          // for the design samples
+    theaterList: theaters.theaters ?? [],
   };
 }
 
 async function persist() {
+  if (state.sample) return; // design samples are never saved over real tickets
   await save('state', { rows: state.rows, edits: state.edits, manualFilms: state.manualFilms, settings: state.settings });
 }
 
@@ -394,6 +398,7 @@ async function generate() {
   // The simple map under Hot Spots (a few small files for the area around the home theater).
   const map = recap.cards.theaters.map;
   if (map) map.base = await loadBasemap(mapView(map));
+  if (state.sample) applySampleExtremes(recap, state.sample);
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));
@@ -453,6 +458,18 @@ async function shareCards(views, start = 0, btn = $('#save-all')) {
 
 
 
+// ---------- design samples ----------
+// Shortest or longest text on every card, built from real film and theater data. Nothing
+// is saved; reload the page to get back to real tickets.
+async function loadSample(kind) {
+  const { rows, settings } = sampleTickets(kind, { films: data.films, theaters: data.theaterList, year: RECAP_YEAR, today });
+  Object.assign(state, { sample: kind, rows, edits: {}, manualFilms: {}, settings: { ...state.settings, ...settings, orderName: undefined } });
+  $('#name').value = settings.name;
+  await rematch();
+  renderReview();
+  await generate();
+}
+
 // ---------- screens ----------
 function show(id) {
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id;
@@ -481,6 +498,13 @@ async function init() {
     await clearAll();
     location.reload();
   });
+
+  if (samplesEnabled()) {
+    $('#samples').hidden = false;
+    for (const b of document.querySelectorAll('[data-sample]')) b.addEventListener('click', () => loadSample(b.dataset.sample));
+    const pick = new URLSearchParams(location.search).get('sample');
+    if (pick === 'short' || pick === 'long') return loadSample(pick);
+  }
 
   if (state.rows.length) {
     await rematch();
