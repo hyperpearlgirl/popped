@@ -12,6 +12,7 @@
     "build:data": "node scripts/build-data.mjs",
     "build:theaters": "node scripts/build-theaters.mjs",
     "reports": "node scripts/reports-to-pr.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs"
   }
 }

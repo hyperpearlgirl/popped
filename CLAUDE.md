@@ -105,6 +105,8 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Workflows (Dec 10):** moved off GitHub's retired Node 20 action runtime (checkout@v5, setup-node@v5, configure-pages@v6, upload-pages-artifact@v5, deploy-pages@v5). `peter-evans/create-pull-request@v7` not yet checked; look at the next theaters or reports run for a Node 20 warning. The `punycode` deprecation line in logs comes from npm on the runner, not our code.
 
+**Figma Make (Dec 10):** the owner may clone the repo into Figma Make (Mac beta) and send edits back as pull requests. `npm run dev` (same as `serve`, honors `PORT`) is there for Make's `.figma/make` setup. Before working, check for open PRs from her and pull; keep the site build-free (no React, bundler, or npm packages in `web/`).
+
 ## Open decisions (the code uses the default shown)
 
 - **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
