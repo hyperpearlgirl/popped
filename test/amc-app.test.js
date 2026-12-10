@@ -83,16 +83,24 @@ test('Entourage orders keep the name of whoever placed them', () => {
   assert.deepEqual(rows.map((r) => r.orderedBy), ['Pat Example', null]);
 });
 
-test('The Ringleader: 80%+ of Entourage orders placed by the user', async () => {
+test('The Ringleader: 3x as many Entourage orders as anyone else', async () => {
   const { buildRecap } = await import('../web/lib/recap.js');
   const { myOrderName } = await import('../web/lib/tickets.js');
   const row = (n, by) => ({ rawTitle: `Film ${n}`, date: `2026-03-${String(n).padStart(2, '0')}`, time: '19:00', theater: 'AMC Example Plaza 12', entourage: true, aList: true, orderedBy: by, source: 'x.png' });
-  const rows = [1, 2, 3, 4].map((n) => row(n, 'Pat Example')).concat(row(5, 'Sam Sample'));
-  const viewings = mergeTickets(rows, '2026-12-09');
-  assert.equal(myOrderName(viewings, { name: 'pat' }), 'Pat Example');
-  assert.equal(myOrderName(viewings, { name: 'Pat', orderName: '' }), null); // picked "None of these"
-  const ring = (settings) => buildRecap({ viewings, settings, today: '2026-12-09' }).cards.yourType.allTypes.find((t) => t.name === 'The Ringleader');
-  assert.equal(ring({ name: 'Pat' }).qualifies, true); // 4 of 5 = 80%
-  assert.equal(ring({ orderName: 'Sam Sample' }).qualifies, false);
-  assert.equal(ring({}).qualifies, false); // unknown who the user is
+  const make = (pat, sam, kim = 0) => {
+    const rows = [];
+    let n = 1;
+    for (let i = 0; i < pat; i++) rows.push(row(n++, 'Pat Example'));
+    for (let i = 0; i < sam; i++) rows.push(row(n++, 'Sam Sample'));
+    for (let i = 0; i < kim; i++) rows.push(row(n++, 'Kim Test'));
+    return mergeTickets(rows, '2026-12-09');
+  };
+  const ring = (viewings, settings) => buildRecap({ viewings, settings, today: '2026-12-09' }).cards.yourType.allTypes.find((t) => t.name === 'The Ringleader');
+  assert.equal(myOrderName(make(4, 1), { name: 'pat' }), 'Pat Example');
+  assert.equal(myOrderName(make(4, 1), { name: 'Pat', orderName: '' }), null); // picked "None of these"
+  assert.equal(ring(make(6, 2, 1), { name: 'Pat' }).qualifies, true); // 6 vs 2
+  assert.equal(ring(make(5, 2), { name: 'Pat' }).qualifies, false); // 5 vs 2
+  assert.equal(ring(make(3, 0), { name: 'Pat' }).qualifies, true); // nobody else, 3 orders
+  assert.equal(ring(make(2, 0), { name: 'Pat' }).qualifies, false); // nobody else, only 2
+  assert.equal(ring(make(6, 2), {}).qualifies, false); // unknown who the user is
 });

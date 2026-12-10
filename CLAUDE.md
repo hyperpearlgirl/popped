@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 39 tests passed as of Dec 9, 2026 (late).
+- Run `npm test` (Node 22, built-in test runner) before every push. All 39 tests passed as of Dec 9, 2026 (late, after The Ringleader 3x rule).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -110,7 +110,7 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Open decisions (the code uses the default shown)
 
 - **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
-- **The Ringleader:** plain ratio scoring, so It's Better with Friends (50% bar) usually outscores it (80% bar) for the same person. Owner to decide whether Ringleader should win when both qualify. Who placed each order comes from the name under "A-List Entourage Order" in app screenshots (`orderedBy`); the user's own name is picked on the review screen (`settings.orderName`).
+- **The Ringleader:** plain ratio scoring (your orders ÷ 3 × the next person's). It can still lose to It's Better with Friends for the same person; owner hasn't said whether it should win when both qualify. Who placed each order comes from the name under "A-List Entourage Order" in app screenshots (`orderedBy`); the user's own name is picked on the review screen (`settings.orderName`).
 - **Accessibility Rocks!:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
@@ -134,7 +134,7 @@ The review screen has a "What was read from each file" section that shows the ra
 2. First in Line (per film)
 3. A24 Cult Member (10+ A24 screenings, repeats count)
 4. It's Better with Friends
-5. The Ringleader (added Dec 9: 80%+ of Entourage orders placed by the user; text, 3-order minimum, and spot are placeholders)
+5. The Ringleader (added Dec 9: the user placed 3x as many Entourage orders as anyone else, or 3+ with nobody else; text and spot are placeholders)
 6. I Like What I Like
 7. The Gambler
 8. The Way Nolan Intended (3+ screenings of any Nolan films)

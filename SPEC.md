@@ -179,7 +179,7 @@ Each type has a threshold. The app picks the type the user exceeds by the most (
 | First in Line | You saw # movies early or on opening weekend. | 40%+ of films |
 | A24 Cult Member | You saw ## A24 screenings this year. | 10+ A24 viewings |
 | It's Better with Friends | You saw ##% of your movies as part of an entourage (or bought extra tickets). | 50%+ with company |
-| The Ringleader | *(DRAFT)* You organized ##% of your Entourage orders. | 80%+ of Entourage orders placed by the user (3+ orders; placeholder). Only the AMC app screenshots show who placed an order. The user's name on orders is picked on the review screen (preselected by first name). |
+| The Ringleader | *(DRAFT)* You placed ## Entourage orders, #x as many as anyone else. *(DRAFT, nobody else ordered: You placed all ## Entourage orders.)* | The user placed 3x as many Entourage orders as whoever placed the next most (owner, Dec 9); with nobody else, 3+ orders. Only the AMC app screenshots show who placed an order. The user's name on orders is picked on the review screen (preselected by first name). |
 | I Like What I Like | You saw ## movies 3 or more times. | 2+ movies seen 3+ times |
 | The Gambler | You saw # Screen Unseen movies. *(wording adjusts: Screen / Scream / Screen and Scream)* | 3+ Unseens |
 | The Way Nolan Intended | You saw # Christopher Nolan screenings. | 3+ viewings of Nolan films |

@@ -24,8 +24,7 @@ export const THRESHOLDS = {
   firstInLinePct: 0.40,         // share of films seen early or opening weekend
   a24Viewings: 10,
   withCompanyPct: 0.50,
-  ringleaderPct: 0.80,          // share of Entourage orders the user placed
-  ringleaderOrders: 3,          // fewest Entourage orders before it can count (placeholder)
+  ringleaderTimes: 3,           // user placed 3x as many Entourage orders as anyone else (and 3+ orders)
   repeatFilms: 2,               // films seen 3+ times
   repeatTimes: 3,
   unseens: 3,

@@ -67,11 +67,18 @@ export const TYPES = [
     compute({ entries, orderName }) {
       // Entourage orders in the recap period, one per showing; a double feature is one order.
       const orders = [...new Map(entries.filter((e) => e.viewing.entourage && e.viewing.orderedBy).map((e) => [e.viewing.key, e.viewing])).values()];
-      if (!orderName || orders.length < T.ringleaderOrders) return { score: 0 };
-      const mine = orders.filter((v) => v.orderedBy === orderName).length;
-      const p = share(mine, orders.length);
+      if (!orderName) return { score: 0 };
+      const counts = new Map();
+      for (const v of orders) counts.set(v.orderedBy, (counts.get(v.orderedBy) ?? 0) + 1);
+      const mine = counts.get(orderName) ?? 0;
+      const topOther = Math.max(0, ...[...counts].filter(([n]) => n !== orderName).map(([, c]) => c));
+      // 3x as many orders as whoever placed the next most. With nobody else, 3+ orders.
+      const score = mine / (T.ringleaderTimes * Math.max(topOther, 1));
       // DRAFT text
-      return { score: p / T.ringleaderPct, text: `You organized ${pct(p)} of your Entourage orders.` };
+      const text = topOther
+        ? `You placed ${plural(mine, 'Entourage order')}, ${Math.floor((mine / topOther) * 10) / 10}x as many as anyone else.`
+        : `You placed all ${plural(mine, 'Entourage order')}.`;
+      return { score, text };
     },
   },
   {
