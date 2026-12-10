@@ -67,7 +67,6 @@ function kernels(recap) {
   return el('pc-kernels', `
     ${glow(1000, 460, -560, '6, 214, 160', 0.3)}
     <img class="sparkle" src="${A('sparkle.webp')}" alt="">
-    <h1 class="title">Kernels of Truth</h1>
     <div class="body">
       <div class="stack"><span class="label">Busiest month</span><span class="big">${esc(busiest)}</span></div>
       <div class="months">${months}</div>
@@ -78,7 +77,7 @@ function kernels(recap) {
     ${foot}`);
 }
 
-// ---------- 3 · Got your fill? ----------
+// ---------- 3 · Streaks ----------
 function fill(recap) {
   const m = recap.cards.makingTheMost;
   const box = (what, n, chip = '') =>
@@ -86,7 +85,7 @@ function fill(recap) {
   return el('pc-fill', `
     ${glow(1100, -500, 900, '255, 186, 120', 0.45)}
     <img class="star" src="${A('starburst.webp')}" alt="">
-    <h1 class="title">Got your fill?</h1>
+    <h1 class="title">Streaks</h1>
     <div class="body">
       ${box('Most movies in one week', m.mostInOneWeek?.count ?? 0)}
       ${box('Longest run of weeks in a row', m.longestStreakWeeks ?? 0)}
@@ -95,7 +94,7 @@ function fill(recap) {
     ${foot}`);
 }
 
-// ---------- 4 · Hot Spots ----------
+// ---------- 4 · Your Theaters ----------
 const shortTheater = (name) => String(name).replace(/^AMC\s+(DINE-IN\s+)?/i, '');
 
 // The map: home theater in the middle, dots for the 4 closest other theaters, zoomed to fit,
@@ -145,7 +144,7 @@ function hotSpots(recap) {
   if (t.oneTheater && t.home) {
     return el('pc-fan', `
       ${glow(1200, -60, 420, CYAN, 0.3, 65)}
-      <h1 class="title">Hot Spots</h1>
+      <h1 class="title">Your Theaters</h1>
       <img class="cert" src="${A('certificate-blank.webp')}" alt="">
       <div class="on-cert">
         <span class="accent">#1 Fan</span>
@@ -166,7 +165,7 @@ function hotSpots(recap) {
   return el('pc-spots', `
     ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
     <div class="body">
-      <div class="head"><h1 class="title">Hot Spots</h1><img src="${A('icon-pin.webp')}" alt=""></div>
+      <div class="head"><h1 class="title">Your Theaters</h1><img src="${A('icon-pin.webp')}" alt=""></div>
       ${map}
       <div class="rows">${rows}</div>
       ${far}
@@ -174,7 +173,7 @@ function hotSpots(recap) {
     ${foot}`);
 }
 
-// ---------- 5 · Flavacol Profile ----------
+// ---------- 5 · Your Faves ----------
 function faves(recap) {
   const f = recap.cards.faves;
   const mw = f.mostWatched[0];
@@ -184,21 +183,27 @@ function faves(recap) {
     ? `<div class="most"><span class="label">Most-watched</span><span class="film">${esc(f.mostWatched.map((x) => x.film.title).join(' · '))}</span><span class="name times">${esc(mw.times)} times</span></div>`
     : '';
   const any = mw || f.directors.length || f.actors.length || f.brands.length;
+  const score = (n, label) => (n != null ? `<div><span class="num">${esc(n)}%</span><span>${label}</span></div>` : '');
+  const sc = recap.cards.faves.scores ?? {};
+  const scores = sc.tomatometer != null || sc.audienceScore != null
+    ? `<div class="scores">${score(sc.tomatometer, 'average Tomatometer')}${score(sc.audienceScore, 'average audience score')}</div>`
+    : '';
   return el('pc-faves', `
     ${glow(900, 520, 1100, '255, 255, 255', 0.55)}
     <img class="salt" src="${A('salt-shaker.webp')}" alt="">
     <div class="body">
-      <h1 class="title">Flavacol Profile</h1>
+      <h1 class="title">Your Faves</h1>
       ${most}
       ${group('Top directors', f.directors)}
       ${group('Top actors', f.actors)}
       ${group('Top brands', f.brands, true)}
       ${any ? '' : '<p class="empty">Nothing hit 3 viewings yet.</p>' /* DRAFT */}
+      ${scores}
     </div>
     ${foot}`);
 }
 
-// ---------- 6 · Your Taste ----------
+// ---------- 6 · Genres ----------
 function taste(recap) {
   const g = recap.cards.genres;
   const max = Math.max(0.0001, ...g.breakdown.map((b) => b.pct));
@@ -211,14 +216,14 @@ function taste(recap) {
     ${glow(1000, -380, -300, CYAN, 0.22)}
     <img class="sparkle" src="${A('sparkle.webp')}" alt="">
     <div class="body">
-      <h1 class="title">Your Taste</h1>
+      <h1 class="title">Genres</h1>
       ${lead}
       <div class="bars">${bars}</div>
     </div>
     ${foot}`);
 }
 
-// ---------- 7 · Did you use the free refill? ----------
+// ---------- 7 · Special Showings ----------
 function refill(recap) {
   const s = recap.cards.special;
   const types = s.byType.slice(0, 4);
@@ -231,7 +236,7 @@ function refill(recap) {
     ${glow(900, 500, -320, '255, 255, 255', 0.6)}
     <img class="bucket" src="${A('bucket-full.webp')}" alt="">
     <div class="body">
-      <div class="head"><h1 class="title" style="white-space:nowrap">Did you use<br>the free refill?</h1></div>
+      <div class="head"><h1 class="title" style="white-space:nowrap">Special<br>Showings</h1></div>
       <div class="boxes" style="grid-template-columns: repeat(${Math.max(1, types.length)}, minmax(0, 1fr))">${boxes}</div>
       <div class="list">${rows}</div>
     </div>
@@ -241,7 +246,6 @@ function refill(recap) {
 // ---------- 8 · [Name]'s Profile ----------
 function profile(recap, { animated }) {
   const y = recap.cards.yourType;
-  const score = (n, label) => (n != null ? `<div><span class="num">${esc(n)}%</span><span>${label}</span></div>` : '');
   const badges = y.badges.length ? `<div class="badges">${y.badges.map((b) => `<span>${esc(b.label)}</span>`).join('')}</div>` : '';
   // Long single words (¿Dónde está la biblioteca?) and 3+ badges get smaller text so nothing overlaps.
   const longWord = Math.max(...y.type.name.split(/\s+/).map((w) => w.length)) >= 10;
@@ -251,10 +255,6 @@ function profile(recap, { animated }) {
       <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
       <span class="accent${longWord ? ' long' : ''}">${esc(y.type.name)}</span>
       <p>${esc(y.type.text)}</p>
-    </div>
-    <div class="scores">
-      ${score(y.scores.tomatometer, 'average Tomatometer')}
-      ${score(y.scores.audienceScore, 'average audience score')}
     </div>
     <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">
     ${badges}

@@ -33,11 +33,10 @@
 .pc-overview .stat .label { font-size: 34px; }
 .pc-overview .stat img { width: 140px; flex: none; }
 
-/* 2 · Kernels of Truth */
+/* 2 · Kernels of Truth (no title on the card) */
 .pc-kernels { background: linear-gradient(175deg, #075E5B 0%, #12456E 50%, #1B1464 100%); }
 .pc-kernels .sparkle { position: absolute; right: 90px; top: 200px; width: 64px; }
-.pc-kernels .title { position: absolute; left: 90px; right: 90px; top: 280px; font-size: 104px; white-space: nowrap; }
-.pc-kernels .body { top: 470px; bottom: 290px; }
+.pc-kernels .body { top: 300px; bottom: 290px; }
 .pc-kernels .label { color: #9FE8DA; }
 .pc-kernels .big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 92px; line-height: 1; }
 .pc-kernels .stack { display: flex; flex-direction: column; gap: 10px; }
@@ -56,7 +55,7 @@
 .pc-kernels .day span { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; }
 .pc-kernels .caption { margin: 0; font-size: 38px; font-weight: 500; }
 
-/* 3 · Got your fill? */
+/* 3 · Streaks */
 .pc-fill { background: linear-gradient(160deg, #B83E0A 0%, #B8245A 45%, #6A22A8 100%); }
 .pc-fill .star { position: absolute; right: 100px; top: 250px; width: 120px; filter: brightness(0) invert(1); opacity: 0.85; }
 .pc-fill .title { position: absolute; left: 90px; right: 90px; top: 340px; font-size: 124px; }
@@ -67,7 +66,7 @@
 .pc-fill .box .num { font-size: 210px; line-height: 0.85; color: #A8155C; }
 .pc-fill .chip { align-self: flex-start; font-size: 28px; background: #7B2CBF; color: #FFFFFF; padding: 8px 18px; border-radius: 999px; }
 
-/* 4 · Hot Spots */
+/* 4 · Your Theaters */
 .pc-spots { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); color: #F5EFFF; }
 .pc-spots .body { top: 260px; }
 .pc-spots .head { display: flex; align-items: center; gap: 28px; }
@@ -84,7 +83,7 @@
 .pc-spots .label { color: #FF8FC7; }
 .pc-spots .far .name { font-size: 54px; display: block; margin-top: 10px; }
 
-/* 4 · Hot Spots, one theater (#1 Fan) */
+/* 4 · Your Theaters, one theater (#1 Fan) */
 .pc-fan { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); }
 .pc-fan .title { position: absolute; left: 90px; right: 90px; top: 260px; font-size: 124px; }
 .pc-fan .cert { position: absolute; left: 100px; top: 440px; width: 880px; height: 1196px; }
@@ -94,7 +93,7 @@
 .pc-fan .on-cert .rule { width: 480px; height: 3px; background: #2A1066; }
 .pc-fan .on-cert .num { font-size: 80px; line-height: 1; color: #8A0F78; }
 
-/* 5 · Flavacol Profile */
+/* 5 · Your Faves */
 .pc-faves { background: linear-gradient(170deg, #FF8FC7 0%, #E0AAFF 55%, #B8A6FF 100%); color: #2B0A3D; }
 .pc-faves .salt { position: absolute; right: 50px; top: 170px; width: 430px; }
 .pc-faves .body { top: 480px; bottom: 290px; justify-content: flex-start; gap: 46px; }
@@ -108,8 +107,12 @@
 .pc-faves .chips span { font-size: 36px; font-weight: 600; background: #FFFFFF; color: #2B0A3D; border: 3px solid #2B0A3D; border-radius: 999px; padding: 10px 26px; }
 .pc-faves .chips.dark span { background: #2B0A3D; color: #FFFFFF; }
 .pc-faves .empty { font-size: 50px; font-weight: 600; }
+.pc-faves .scores { display: flex; gap: 60px; margin-top: auto; }
+.pc-faves .scores > div { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pc-faves .scores .num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 130px; line-height: 1; color: #2B0A3D; }
+.pc-faves .scores span:last-child { font-size: 36px; font-weight: 700; line-height: 1.15; }
 
-/* 6 · Your Taste */
+/* 6 · Genres */
 .pc-taste { background: linear-gradient(160deg, #1A3BA8 0%, #4A22B0 50%, #6A2BC4 100%); }
 .pc-taste .sparkle { position: absolute; right: 100px; top: 250px; width: 76px; }
 .pc-taste .title { font-size: 124px; }
@@ -124,7 +127,7 @@
 .pc-taste .track { height: 40px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
 .pc-taste .track div { height: 40px; border-radius: 999px; background: linear-gradient(90deg, #FF8FC7, #FFB86B); }
 
-/* 7 · Did you use the free refill? */
+/* 7 · Special Showings */
 .pc-refill { background: linear-gradient(165deg, #B8F2E6 0%, #A0C4FF 50%, #C3A6FF 100%); color: #1A0640; }
 .pc-refill .bucket { position: absolute; left: 90px; top: 250px; width: 230px; transform: rotate(-10deg); }
 .pc-refill .head { align-self: flex-end; width: 620px; text-align: right; }
@@ -145,16 +148,9 @@
 .pc-type .top .title { font-size: 96px; }
 .pc-type .top .accent { font-size: 128px; line-height: 0.98; color: #FFC2E0; }
 .pc-type .top p { margin: 0; font-size: 46px; line-height: 1.3; }
-.pc-type .scores { position: absolute; left: 90px; top: 1010px; width: 470px; display: flex; flex-direction: column; gap: 70px; }
-.pc-type .scores > div { display: flex; flex-direction: column; gap: 6px; }
-.pc-type .scores .num { font-size: 170px; line-height: 1; color: #FFE3F1; }
-.pc-type .scores span:last-child { font-size: 40px; font-weight: 700; line-height: 1.15; }
-.pc-type .guy { position: absolute; right: 50px; top: 930px; width: 540px; }
+.pc-type .guy { position: absolute; left: 270px; top: 900px; width: 540px; } /* centered now that the scores moved to Your Faves */
 .pc-type .badges { position: absolute; left: 90px; right: 90px; bottom: 270px; display: flex; flex-wrap: wrap; gap: 14px; }
 .pc-type .badges span { font-size: 32px; font-weight: 600; background: rgba(255, 255, 255, 0.92); color: #2B0A3D; border-radius: 999px; padding: 10px 24px; }
 .pc-type .top .accent.long { font-size: 100px; }
-.pc-type.many .scores { gap: 34px; }
-.pc-type.many .scores .num { font-size: 120px; }
-.pc-type.many .scores span:last-child { font-size: 34px; }
 .pc-type.many .badges { gap: 12px; }
 .pc-type.many .badges span { font-size: 28px; padding: 8px 20px; }

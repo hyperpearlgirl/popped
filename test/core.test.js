@@ -308,7 +308,7 @@ test('Kernels of Truth: 12 months in period order, weekday averages, name on the
   const titles = (r) => cardContents(r).map((c) => c.title);
   assert.equal(titles(cal).at(-1), "Ana's Profile");
   assert.equal(titles(recapFrom(rows)).at(-1), 'Your Profile');
-  assert.deepEqual(titles(cal).slice(0, 6), ['Your 2026 Popped! 🍿', 'Kernels of Truth', 'Got your fill?', 'Hot Spots', 'Flavacol Profile', 'Your Taste']);
+  assert.deepEqual(titles(cal).slice(0, 6), ['Your 2026 Popped! 🍿', '', 'Streaks', 'Your Theaters', 'Your Faves', 'Genres']);
 });
 
 test('tickets dated after today are upcoming and left out of the recap', async () => {

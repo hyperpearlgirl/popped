@@ -24,7 +24,7 @@ export function cardContents(recap) {
   const md = c.monthsAndDays;
   out.push({
     id: 'kernels',
-    title: 'Kernels of Truth',
+    title: '', // no title on this card (owner, Dec 9)
     months: md.months,
     weekdays: md.weekdays,
     rows: [
@@ -36,7 +36,7 @@ export function cardContents(recap) {
   const m = c.makingTheMost;
   out.push({
     id: 'most',
-    title: 'Got your fill?',
+    title: 'Streaks',
     rows: [
       ['Most movies in one week', m.mostInOneWeek ? String(m.mostInOneWeek.count) : '0'],
       ['Longest streak (weeks)', String(m.longestStreakWeeks)],
@@ -47,7 +47,7 @@ export function cardContents(recap) {
   const t = c.theaters;
   out.push({
     id: 'theaters',
-    title: 'Hot Spots',
+    title: 'Your Theaters',
     rows: t.oneTheater
       ? [[t.home?.name ?? '', `${t.home?.visits ?? 0} visits`]]
       : [
@@ -64,12 +64,15 @@ export function cardContents(recap) {
   for (const [label, list] of [['Directors', f.directors], ['Actors', f.actors], ['Brands', f.brands]]) {
     if (list.length) faveRows.push([label, list.map((x) => x.name).join(', ')]);
   }
-  out.push({ id: 'faves', title: 'Flavacol Profile', rows: faveRows.length ? faveRows : [['', 'Nothing hit 3 viewings yet']] });
+  if (!faveRows.length) faveRows.push(['', 'Nothing hit 3 viewings yet']);
+  if (f.scores?.tomatometer != null) faveRows.push(['Avg Tomatometer', `${f.scores.tomatometer}%`]);
+  if (f.scores?.audienceScore != null) faveRows.push(['Avg audience score', `${f.scores.audienceScore}%`]);
+  out.push({ id: 'faves', title: 'Your Faves', rows: faveRows });
 
   const g = c.genres;
   out.push({
     id: 'genres',
-    title: 'Your Taste',
+    title: 'Genres',
     rows: g.breakdown.map((b) => [b.genre, pct(b.pct)]),
     note: g.top ? `${g.top.line} ${pct(g.top.pct)} of the movies you saw were ${genrePlural(g.top.genre)}.` : '',
   });
@@ -77,7 +80,7 @@ export function cardContents(recap) {
   if (c.special.show) {
     out.push({
       id: 'special',
-      title: 'Did you use the free refill?',
+      title: 'Special Showings',
       rows: [
         ...c.special.byType.map((x) => [x.type, String(x.count)]),
         ...c.special.list.slice(0, 8).map((x) => [x.title, `${x.type} · ${shortDate(x.date)}`]),
@@ -92,8 +95,6 @@ export function cardContents(recap) {
     title: recap.name ? `${recap.name}'s Profile` : 'Your Profile',
     rows: [
       [y.type.name, ''],
-      ['Avg Tomatometer', y.scores.tomatometer != null ? `${y.scores.tomatometer}%` : '—'],
-      ['Avg audience score', y.scores.audienceScore != null ? `${y.scores.audienceScore}%` : '—'],
       ...(y.badges.length ? [['Badges', y.badges.map((b) => b.label).join(' · ')]] : []),
     ],
     note: y.type.text,

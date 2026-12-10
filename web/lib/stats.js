@@ -246,7 +246,7 @@ export function specialShowings(entries) {
   return { show: list.length > 0, byType, list };
 }
 
-// ---- Card 8 (scores; the type is in types.js) ----
+// ---- Card 5 (average scores, shown with the faves) ----
 export function averageScores(entries) {
   const films = filmsSeen(entries);
   const avg = (key) => {

@@ -110,20 +110,20 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - Number of different theaters
 - ("Seen with company" was dropped from this card on Dec 9, 2026.)
 
-### 2. Kernels of Truth
+### 2. Kernels of Truth (no title shown on the card, owner Dec 9, 2026)
 
 - Busiest month, with its movie count ("October (9 movies)")
 - **Month grid:** 2×6, one square per month of the recap period in order. A month's square is bigger the more movies were seen that month.
 - Favorite day of the week, with its movie count ("Fridays (14)")
 - **Day-of-week grid:** one square per weekday, Monday first (the owner's design), each a popcorn bucket. The weekday with the highest average is fully opaque; every other day's bucket is opaque from the bottom up in proportion to its average (average ÷ top average), with the rest semi-transparent; a day with no movies is all semi-transparent (owner, Dec 9). Average = movies ÷ how many of that weekday fell in the period, up to today.
 
-### 3. Got your fill?
+### 3. Streaks (was "Got your fill?")
 
 - Most movies in one week
 - Longest run of weeks in a row with at least one movie
 - A-List members only: number of weeks with 4+ movies (A-List allows up to 4 a week)
 
-### 4. Hot Spots
+### 4. Your Theaters (was "Hot Spots")
 
 - **Map:** very simple map (land, water, state lines, highways) drawn in the browser from Natural Earth data (public domain, no credit needed). Not a street map. Centered on the user's most-visited theater, showing it plus the 4 theaters the user went to that are closest to it, zoomed to fit (owner, Dec 9, 2026). Any others are counted in a note like "+2 farther away." Map data: `web/data/basemap/` (2° tiles near AMC theaters, plus a whole-country file for wide views), built by `scripts/build-basemap.mjs`.
 - Top 3 theaters with visit counts
@@ -132,7 +132,9 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - If the user attended only one theater, the card shows the "#1 Fan" graphic instead of the map and top 3.
 - Theaters missing from the coordinates file still count in stats, are left off the map, and are reported (theater name only).
 
-### 5. Flavacol Profile
+### 5. Your Faves (was "Flavacol Profile")
+
+- Average Tomatometer and audience score, per film (moved here from card 8, Dec 9, 2026). Films without scores are left out of the averages.
 
 - **Most-watched movie:** only movies seen 3+ times. Show #1; if tied, show up to 3, picking the most recently seen. Hidden if no movie qualifies.
 - **Top directors, actors, brands:**
@@ -143,13 +145,13 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
   - Brands: see brand list below.
   - A category with no one at 3+ viewings is hidden.
 
-### 6. Your Taste
+### 6. Genres (was "Your Taste")
 
 - Top genre with its line from the genre table: "[Line] ##% of the movies you saw were [genre, plural]." (Owner's wording, Dec 9: westerns, dramas, comedies. Other plurals in `genres.js` are draft.)
 - Genre breakdown: percent of films in each genre, top 5 shown. A film can have several genres, so the percentages add up to more than 100%. A pie chart won't work; bars or a list will.
 - Per film (each film counts once), like the Faves categories.
 
-### 7. Did you use the free refill? (only if the user has any)
+### 7. Special Showings (was "Did you use the free refill?"; only if the user has any)
 
 - Count of special screenings by type, including Screen Unseen and Scream Unseen
 - List of those screenings
@@ -158,7 +160,6 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 - The name comes from an optional field on the review screen. Without a name, the title is "Your Profile" (draft).
 - Moviegoer type name and text (see below)
-- Average Tomatometer and audience score, per film. Films without scores are left out of the averages.
 - **Badges** (every one earned is shown; labels are the owner's wording):
   - **Burbank Trinity:** at least one viewing at each of AMC Burbank 16, AMC Burbank Town Center 6, and AMC Burbank Town Center 8, and 5+ viewings across the three.
   - **Saw The Odyssey:** any viewing of Christopher Nolan's The Odyssey (July 17, 2026; TMDB 1368337).
