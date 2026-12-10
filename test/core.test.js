@@ -133,7 +133,7 @@ test('Giftcard type: three films, then four', () => {
     ['Sense and Sensibility', '2026-10-20', 'AMC Glendale 18'],
     ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
   ], { today: '2026-12-08' });
-  const g = three.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const g = three.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
   assert.equal(g.qualifies, true);
   assert.match(g.text, /Werwulf\.$/);
 
@@ -143,7 +143,7 @@ test('Giftcard type: three films, then four', () => {
     ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
     ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
   ], { today: '2026-12-31' });
-  assert.match(four.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard').text, /Nosferatu/);
+  assert.match(four.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard').text, /Nosferatu/);
 });
 
 test('Giftcard ignores Screen Unseen viewings', () => {
@@ -152,7 +152,7 @@ test('Giftcard ignores Screen Unseen viewings', () => {
     ['Elsinore', '2026-11-22'],
   ]);
   // Fake a Screen Unseen of Sense and Sensibility by marking the entry.
-  const g = r.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const g = r.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
   assert.equal(g.qualifies, false);
 });
 
@@ -164,10 +164,10 @@ test('Nolan counts all Nolan screenings; Burbank Trinity badge needs all three t
     ['Elsinore', '2026-11-22', 'AMC Burbank 16'],
     ['Werwulf', '2026-12-26', 'AMC Burbank 16'],
   ]);
-  const t = Object.fromEntries(r.cards.yourType.allTypes.map((x) => [x.name, x]));
+  const t = Object.fromEntries(r.cards.types.allTypes.map((x) => [x.name, x]));
   assert.equal(t['The Way Nolan Intended'].qualifies, true);
   assert.equal(t['Burbank Holy Trinity'], undefined);
-  assert.deepEqual(r.cards.yourType.badges.map((b) => b.id), ['burbank']);
+  assert.deepEqual(r.cards.types.badges.map((b) => b.id), ['burbank']);
 });
 
 test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
@@ -177,9 +177,9 @@ test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
     ['Elsinore', '2026-11-22'],
     ['Elsinore', '2026-11-26'],                    // Thursday, same A-List week
   ]);
-  assert.deepEqual(r.cards.yourType.badges.map((b) => b.id), ['four-in-a-week', 'kips-bay']);
+  assert.deepEqual(r.cards.types.badges.map((b) => b.id), ['four-in-a-week', 'kips-bay']);
   const none = recapFrom([['Elsinore', '2026-11-20'], ['Elsinore', '2026-11-27']]);
-  assert.deepEqual(none.cards.yourType.badges, []);
+  assert.deepEqual(none.cards.types.badges, []);
   const { BADGES } = await import('../web/lib/badges.js');
   const odyssey = BADGES.find((b) => b.id === 'odyssey');
   // As Nolan Intended: The Odyssey in IMAX 70mm only; "Truly" at Universal CityWalk.
@@ -205,11 +205,11 @@ test('out-of-state badge: a theater outside CA and NY', () => {
     { name: 'AMC Rivercenter 11', state: 'TX', lat: 29.42, lon: -98.48 },
   ];
   const home = recapFrom([['Elsinore', '2026-11-20', 'AMC Burbank 16'], ['Elsinore', '2026-11-27', 'AMC Kips Bay 15']], { theaters });
-  assert.ok(!home.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+  assert.ok(!home.cards.types.badges.some((b) => b.id === 'out-of-state'));
   const away = recapFrom([['Elsinore', '2026-11-20', 'AMC Rivercenter 11']], { theaters });
-  assert.ok(away.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+  assert.ok(away.cards.types.badges.some((b) => b.id === 'out-of-state'));
   const unknown = recapFrom([['Elsinore', '2026-11-20', 'AMC Somewhere 9']], { theaters });
-  assert.ok(!unknown.cards.yourType.badges.some((b) => b.id === 'out-of-state'));
+  assert.ok(!unknown.cards.types.badges.some((b) => b.id === 'out-of-state'));
 });
 
 test('subtitles type ignores dubbed showings', () => {
@@ -217,10 +217,10 @@ test('subtitles type ignores dubbed showings', () => {
     ['Spirited Away (Dubbed)', '2026-04-01'],
     ['Spirited Away (Subtitled)', '2026-04-08'],
   ]);
-  assert.match(r.cards.yourType.allTypes.find((t) => t.name === '¿Dónde está la biblioteca?').text, /^You saw 1 movie/);
+  assert.match(r.cards.types.allTypes.find((t) => t.name === '¿Dónde está la biblioteca?').text, /^You saw 1 movie/);
 });
 
-test('cards: overview, weeks, faves, special', () => {
+test('cards: intro, weeks, faves, special', () => {
   const rows = [
     ['Interstellar', '2026-06-05', 'AMC Burbank 16', { tickets: 2 }],
     ['Interstellar', '2026-06-06'],
@@ -231,19 +231,19 @@ test('cards: overview, weeks, faves, special', () => {
   ];
   const r = recapFrom(rows, { settings: { aList: true } });
   const c = r.cards;
-  assert.equal(c.overview.totalMovies, 6);
-  assert.equal(c.overview.withCompanyPct, 1 / 6);
-  assert.equal(c.makingTheMost.mostInOneWeek.count, 4);
-  assert.equal(c.makingTheMost.longestStreakWeeks, 2);
-  assert.equal(c.makingTheMost.aListBigWeeks, 1);
+  assert.equal(c.intro.totalMovies, 6);
+  assert.equal(c.intro.withCompanyPct, 1 / 6);
+  assert.equal(c.streaks.mostInOneWeek.count, 4);
+  assert.equal(c.streaks.longestStreakWeeks, 2);
+  assert.equal(c.streaks.aListBigWeeks, 1);
   assert.equal(c.faves.mostWatched[0].film.title, 'Interstellar');
   assert.equal(c.faves.mostWatched[0].times, 4);
   assert.equal(c.special.byType[0].type, 'Early Access');
-  assert.equal(c.theaters.oneTheater, true);
-  assert.equal(c.monthsAndDays.busiestMonth.month, 'June');
+  assert.equal(c.theater.oneTheater, true);
+  assert.equal(c.calendar.busiestMonth.month, 'June');
   assert.equal(r.lowCount, true);
   // Werwulf early access counts toward First in Line (1 of 3 films)
-  const fil = c.yourType.allTypes.find((t) => t.name === 'First in Line');
+  const fil = c.types.allTypes.find((t) => t.name === 'First in Line');
   assert.match(fil.text, /^You saw 1 movie early/);
 });
 
@@ -252,7 +252,7 @@ test('fallback is Ya Basic', () => {
     ['Elsinore', '2026-03-01', 'AMC A'],
     ['Interstellar', '2026-03-02', 'AMC B'],
   ]);
-  assert.equal(r.cards.yourType.type.name, 'Ya Basic');
+  assert.equal(r.cards.types.type.name, 'Ya Basic');
 });
 
 test('recap period: calendar year by default, or December through November', () => {
@@ -268,10 +268,10 @@ test('recap period setting decides which tickets count', () => {
     ['Elsinore', '2026-12-05'],
     ['Elsinore', '2026-12-12'],
   ];
-  assert.equal(recapFrom(rows).cards.overview.totalMovies, 3);
-  assert.equal(recapFrom(rows, { settings: { period: 'calendar' } }).cards.overview.totalMovies, 3);
+  assert.equal(recapFrom(rows).cards.intro.totalMovies, 3);
+  assert.equal(recapFrom(rows, { settings: { period: 'calendar' } }).cards.intro.totalMovies, 3);
   const decToNov = recapFrom(rows, { settings: { period: 'decToNov' } });
-  assert.equal(decToNov.cards.overview.totalMovies, 2);
+  assert.equal(decToNov.cards.intro.totalMovies, 2);
   assert.equal(decToNov.period.start, '2025-12-01');
   assert.equal(decToNov.period.end, '2026-11-30');
 });
@@ -284,10 +284,10 @@ test('Giftcard type counts Werwulf even outside a December-November recap', () =
     ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
   ];
   const r = recapFrom(rows, { settings: { period: 'decToNov' } });
-  const giftcard = r.cards.yourType.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const giftcard = r.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
   assert.ok(giftcard.qualifies);
   assert.match(giftcard.text, /Nosferatu blanket/);
-  assert.equal(r.cards.overview.totalMovies, 3);
+  assert.equal(r.cards.intro.totalMovies, 3);
 });
 
 test('Kernels of Truth: 12 months in period order, weekday averages, name on the last card', async () => {
@@ -298,7 +298,7 @@ test('Kernels of Truth: 12 months in period order, weekday averages, name on the
     ['Elsinore', '2025-12-05'], // Friday, only in the Dec–Nov period
   ];
   const cal = recapFrom(rows, { settings: { name: '  Ana ' } });
-  const md = cal.cards.monthsAndDays;
+  const md = cal.cards.calendar;
   assert.equal(md.months.length, 12);
   assert.equal(md.months[0].month, 'January');
   assert.equal(md.months[0].count, 2);
@@ -312,7 +312,7 @@ test('Kernels of Truth: 12 months in period order, weekday averages, name on the
   assert.equal(md.favoriteDay.day, 'Friday');
   assert.equal(cal.name, 'Ana');
 
-  const dn = recapFrom(rows, { settings: { period: 'decToNov' } }).cards.monthsAndDays;
+  const dn = recapFrom(rows, { settings: { period: 'decToNov' } }).cards.calendar;
   assert.deepEqual(dn.months.map((m) => m.month.slice(0, 3)), ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
   assert.equal(dn.months[0].year, 2025);
 

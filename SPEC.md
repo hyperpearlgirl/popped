@@ -79,7 +79,7 @@ Each row also has:
 - **Don't include:** removes it from all stats.
 - **Not accurate:** opens the same options as an unmatched movie (below). Corrections made this way stay on the user's device and are never reported, including ones entered by hand.
 
-Global settings at the top: an optional name field (for card 8), A-List checkbox, the recap period choice, and the under-12 note if it applies.
+Global settings at the top: an optional name field (for card 9), A-List checkbox, the recap period choice, and the under-12 note if it applies.
 
 Unmatched movies are sorted to the top with their options open:
 
@@ -134,7 +134,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 ### 5. Your Faves (was "Flavacol Profile")
 
-- Average Tomatometer and audience score, per film (moved here from card 8, Dec 9, 2026). Films without scores are left out of the averages.
+- Average Tomatometer and audience score, per film (moved here from the profile card, Dec 9, 2026). Films without scores are left out of the averages.
 
 - **Most-watched movie:** only movies seen 3+ times. Show #1; if tied, show up to 3, picking the most recently seen. Hidden if no movie qualifies.
 - **Top directors, actors, brands:**
@@ -206,7 +206,7 @@ Rules:
   - The override file can fix films where TMDB's language is wrong.
   - "Open Caption" showings are English captions, not translation, and don't count.
 - **No Plebeians, thanks:** counts tickets marked as a private theater rental. Detected from the ticket text if AMC's history shows rentals (to be confirmed from samples); users can also pick "Private rental" as the special screening type on the review screen.
-- **Burbank Holy Trinity** and **Thanks for the memories** are no longer types; they became badges on card 8 (Dec 9, 2026).
+- **Burbank Holy Trinity** and **Thanks for the memories** are no longer types; they became badges on card 9 (Dec 9, 2026).
 - **HAGS:** viewings dated May 1 through August 31.
 - **Keeping it Clean:** uses the film's US rating (TMDB US certification; the Screen Unseen list's rating as a backup). Viewings of unrated films are left out of the percentage.
 - **First in Line** is per film: films with at least one viewing that was early or on opening weekend, divided by all distinct films seen. Repeat viewings don't add to either number.
@@ -371,7 +371,7 @@ Work that doesn't depend on card designs comes first.
 ## Still open
 
 - **Design motif:** popcorn, popcorn kernels, and popcorn buckets.
-- **Design direction (Dec 9, 2026):** the owner's cover design as is; for the cards, Design B's gradient look plus the owner's Canva graphics (popcorn bucket character, popcorn photos, kernel, bucket, icons, rosette, salt shaker); the map in Design A's style but in the new colors. Her palette: pink #FD9DC3, lavender #8E8DF3, royal blue #2438C8, cerulean #026BB4, mint #8EE0BE, cream #FFF3DB, navy #1B1240, red-orange #E8472B, orange #FFB86B. Fonts (owner, Dec 9): Fraunces for card titles and the "Popped" wordmark, Syne for text that accents a title (e.g. the type name, "#1 Fan", the genre line), Oswald for numbers and names, IBM Plex Mono for labels, Work Sans for body text. Colors and backgrounds follow Design B's gradients and glows; text meets WCAG contrast at phone size. The popcorn bucket character is her animated GIF. Saved cards are only still images (PNG) or animated GIFs, never video (owner, Dec 9); which one card 8 uses is still open, so for now every card saves as a PNG with the still popcorn guy, and he moves only on screen. The site's own screens (upload, review, recap) use the cards' colors and fonts.
+- **Design direction (Dec 9, 2026):** the owner's cover design as is; for the cards, Design B's gradient look plus the owner's Canva graphics (popcorn bucket character, popcorn photos, kernel, bucket, icons, rosette, salt shaker); the map in Design A's style but in the new colors. Her palette: pink #FD9DC3, lavender #8E8DF3, royal blue #2438C8, cerulean #026BB4, mint #8EE0BE, cream #FFF3DB, navy #1B1240, red-orange #E8472B, orange #FFB86B. Fonts (owner, Dec 9): Fraunces for card titles and the "Popped" wordmark, Syne for text that accents a title (e.g. the type name, "#1 Fan", the genre line), Oswald for numbers and names, IBM Plex Mono for labels, Work Sans for body text. Colors and backgrounds follow Design B's gradients and glows; text meets WCAG contrast at phone size. The popcorn bucket character is her animated GIF. Saved cards are only still images (PNG) or animated GIFs, never video (owner, Dec 9); which one card 9 uses is still open, so for now every card saves as a PNG with the still popcorn guy, and he moves only on screen. The site's own screens (upload, review, recap) use the cards' colors and fonts.
 - **Site address:** not chosen. The owner may buy popped.fyi; don't show it yet.
 - **Badges:** placement on the last card not decided.
 - **Fonts the owner likes:** Fraunces, Syne, Oswald, IBM Plex Mono, Work Sans. All five are free Google Fonts under the SIL Open Font License, so they can be stored in the repo and used for any text, including text that changes. All have the characters the cards need (¿, ×, ·, accented letters). None has emoji or Japanese, so those need a backup font.
@@ -388,7 +388,8 @@ Work that doesn't depend on card designs comes first.
 ### Decided
 
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
-- **Badges on card 8:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
+- **Card numbers and slugs (owner, Dec 10, 2026):** 1 title (the cover), 2 intro, 3 calendar, 4 streaks, 5 theater, 6 faves, 7 genres, 8 special, 9 types. Used for card ids, saved file names, recap keys, styles, and the Figma file.
+- **Badges on card 9:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
 - **Live TMDB lookups:** yes, with OMDb as the fallback. Separate browser keys go in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.

@@ -95,7 +95,7 @@ test('The Ringleader: 3x as many Entourage orders as anyone else', async () => {
     for (let i = 0; i < kim; i++) rows.push(row(n++, 'Kim Test'));
     return mergeTickets(rows, '2026-12-09');
   };
-  const ring = (viewings, settings) => buildRecap({ viewings, settings, today: '2026-12-09' }).cards.yourType.allTypes.find((t) => t.name === 'The Ringleader');
+  const ring = (viewings, settings) => buildRecap({ viewings, settings, today: '2026-12-09' }).cards.types.allTypes.find((t) => t.name === 'The Ringleader');
   assert.equal(myOrderName(make(4, 1), { name: 'pat' }), 'Pat Example');
   assert.equal(myOrderName(make(4, 1), { name: 'Pat', orderName: '' }), null); // picked "None of these"
   assert.equal(ring(make(6, 2, 1), { name: 'Pat' }).qualifies, true); // 6 vs 2
@@ -112,8 +112,8 @@ test("The Ringleader beats It's Better with Friends; otherwise it becomes a badg
   for (let n = 1; n <= 8; n++) rows.push({ rawTitle: `Film ${n}`, date: `2026-03-${String(n).padStart(2, '0')}`, time: '19:00', theater: 'AMC Example Plaza 12', entourage: true, aList: true, orderedBy: n <= 6 ? 'Pat Example' : 'Sam Sample', source: 'x.png' });
   const recap = buildRecap({ viewings: mergeTickets(rows, '2026-12-09'), settings: { name: 'Pat' }, today: '2026-12-09' });
   // Friends scores 2 (100% ÷ 50%), Ringleader 1 (6 ÷ 3×2): Ringleader still wins.
-  assert.equal(recap.cards.yourType.type.name, 'The Ringleader');
-  assert.ok(!recap.cards.yourType.badges.some((b) => b.id === 'ringleader'));
+  assert.equal(recap.cards.types.type.name, 'The Ringleader');
+  assert.ok(!recap.cards.types.badges.some((b) => b.id === 'ringleader'));
   const allTypes = [{ name: 'The Ringleader', qualifies: true }];
   assert.ok(earnedBadges({ entries: [], type: { name: 'HAGS' }, allTypes }).some((b) => b.id === 'ringleader'));
   assert.ok(!earnedBadges({ entries: [], type: { name: 'The Ringleader' }, allTypes }).some((b) => b.id === 'ringleader'));

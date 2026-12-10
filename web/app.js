@@ -395,21 +395,21 @@ async function generate() {
     theaterIndex: data.theaterIndex,
     today,
   });
-  for (const name of recap.cards.theaters.missingTheaters) sendReport({ kind: 'theater', theater: name });
+  for (const name of recap.cards.theater.missingTheaters) sendReport({ kind: 'theater', theater: name });
   // The simple map under Hot Spots (a few small files for the area around the home theater).
-  const map = recap.cards.theaters.map;
+  const map = recap.cards.theater.map;
   if (map) map.base = await loadBasemap(mapView(map));
   if (state.sample) applySampleExtremes(recap, state.sample);
   recap.typeArt = TYPE_ART || samplesEnabled();
   if (state.sampleType) {
     // Design check: show this type on the profile card (its real text if the tickets give one).
-    const t = [...recap.cards.yourType.allTypes, FALLBACK].find((x) => x.name === state.sampleType);
-    recap.cards.yourType.type = { name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
+    const t = [...recap.cards.types.allTypes, FALLBACK].find((x) => x.name === state.sampleType);
+    recap.cards.types.type = { name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
   }
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));
-  text.set('cover', `Popped ${RECAP_YEAR}`);
+  text.set('title', `Popped ${RECAP_YEAR}`);
   const wrap = $('#cards');
   wrap.replaceChildren(...views.map((v, i) => cardPreview(v, i, text.get(v.id) ?? '')));
   $('#save-all').onclick = () => shareCards(views);

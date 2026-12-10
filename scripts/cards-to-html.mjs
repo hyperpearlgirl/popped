@@ -1,7 +1,7 @@
 // Design hand-off to Figma: renders the short and long sample cards and the 17 type cards
 // in headless Chrome and writes self-contained HTML (fonts, graphics and type pictures
 // inlined; partly filled buckets pre-cropped) for Figma's html_to_figma import, one
-// file per batch: samples.html (17 cards) and types.html (17 cards).
+// file per batch: samples.html (18 cards: short and long, 9 each) and types.html (17 cards).
 // Needs: the site running (`npm run serve`), web/assets/ copied from popped-assets, and
 // Playwright with Chrome. Usage: PLAYWRIGHT=<path to playwright index.mjs> node scripts/cards-to-html.mjs [outDir]
 // Type-card texts below fill each type's template (types.js) at the number that just earns it (DRAFT numbers).
@@ -83,7 +83,8 @@ async function grab(selector, names) {
   }, { selector, names });
 }
 
-const CARD_NAMES = { cover: 'Cover', overview: '1 Your Popped', kernels: '2 Kernels of Truth', most: '3 Streaks', theaters: '4 Your Theaters', faves: '5 Your Faves', genres: '6 Genres', special: '7 Special Showings', type: '8 Profile' };
+// Card slugs and numbers (owner, Dec 10).
+const CARD_NAMES = { title: '1 Title', intro: '2 Intro', calendar: '3 Calendar', streaks: '4 Streaks', theater: '5 Theater', faves: '6 Faves', genres: '7 Genres', special: '8 Special', types: '9 Types' };
 
 async function loadSample(kind) {
   await page.goto(`${SITE}/?sample=${kind}`);
@@ -114,7 +115,7 @@ const docs = {};
 for (const kind of ['short', 'long']) {
   await loadSample(kind);
   const ids = await page.$$eval('.card-frame .pc', (els) => els.map((e) => [...e.classList].find((c) => c.startsWith('pc-'))));
-  const map = { 'pc-cover': 'cover', 'pc-overview': 'overview', 'pc-kernels': 'kernels', 'pc-fill': 'most', 'pc-spots': 'theaters', 'pc-fan': 'theaters', 'pc-faves': 'faves', 'pc-taste': 'genres', 'pc-refill': 'special', 'pc-type': 'type' };
+  const map = { 'pc-title': 'title', 'pc-intro': 'intro', 'pc-calendar': 'calendar', 'pc-streaks': 'streaks', 'pc-theater': 'theater', 'pc-theater-one': 'theater', 'pc-faves': 'faves', 'pc-genres': 'genres', 'pc-special': 'special', 'pc-types': 'types' };
   const names = ids.map((c) => `${kind === 'short' ? 'Short' : 'Long'} · ${CARD_NAMES[map[c]]}`);
   docs[kind] = await grab('.card-frame .pc', names);
   console.log(kind, names.join(' | '));
@@ -127,9 +128,9 @@ docs.types = [];
 const texts = [];
 for (const t of types) {
   await page.selectOption('#sample-type', t);
-  await page.waitForFunction((t) => document.querySelector('.pc-type .accent')?.textContent === t, t, { timeout: 30000 });
+  await page.waitForFunction((t) => document.querySelector('.pc-types .accent')?.textContent === t, t, { timeout: 30000 });
   await page.waitForTimeout(300);
-  let [h] = await grab('.card-frame .pc-type', [`Type · ${t}`]);
+  let [h] = await grab('.card-frame .pc-types', [`Type · ${t}`]);
   // Each type's own text, filled in at the number that just earns it (same wording as types.js).
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
   if (!(t in TYPE_TEXT)) throw new Error('no text for ' + t);

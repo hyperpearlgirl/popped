@@ -12,18 +12,18 @@ export function cardContents(recap) {
   const out = [];
 
   out.push({
-    id: 'overview',
+    id: 'intro',
     title: `Your ${recap.year} Popped! 🍿`,
     rows: [
-      ['Movies', String(c.overview.totalMovies)],
-      ['Hours watched', String(c.overview.totalHours)],
-      ['Theaters', String(c.overview.theaterCount)],
+      ['Movies', String(c.intro.totalMovies)],
+      ['Hours watched', String(c.intro.totalHours)],
+      ['Theaters', String(c.intro.theaterCount)],
     ],
   });
 
-  const md = c.monthsAndDays;
+  const md = c.calendar;
   out.push({
-    id: 'kernels',
+    id: 'calendar',
     title: '', // no title on this card (owner, Dec 9)
     months: md.months,
     weekdays: md.weekdays,
@@ -33,9 +33,9 @@ export function cardContents(recap) {
     ],
   });
 
-  const m = c.makingTheMost;
+  const m = c.streaks;
   out.push({
-    id: 'most',
+    id: 'streaks',
     title: 'Streaks',
     rows: [
       ['Most movies in one week', m.mostInOneWeek ? String(m.mostInOneWeek.count) : '0'],
@@ -44,9 +44,9 @@ export function cardContents(recap) {
     ],
   });
 
-  const t = c.theaters;
+  const t = c.theater;
   out.push({
-    id: 'theaters',
+    id: 'theater',
     title: 'Your Theaters',
     rows: t.oneTheater
       ? [[t.home?.name ?? '', `${t.home?.visits ?? 0} visits`]]
@@ -88,9 +88,9 @@ export function cardContents(recap) {
     });
   }
 
-  const y = c.yourType;
+  const y = c.types;
   out.push({
-    id: 'type',
+    id: 'types',
     // The owner's title is "[Name]'s Profile". DRAFT: the no-name version.
     title: recap.name ? `${recap.name}'s Profile` : 'Your Profile',
     rows: [

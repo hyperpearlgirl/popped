@@ -28,9 +28,10 @@ export function sampleTickets(kind, { films, theaters, year, today }) {
   });
 
   if (kind === 'short') {
-    // 3 movies with the shortest titles, at the theater with the shortest name.
+    // 3 movies with the shortest titles, at the theater with the shortest name; the first is
+    // a Q&A (the shortest special showing label) so the Special card shows up too.
     const theater = [...placed].sort((a, b) => a.name.length - b.name.length)[0];
-    byLength.slice(0, 3).forEach((f, i) => row(f, theater, laterOf(f.releaseDate, `${year}-0${3 + i * 3}-14`, today)));
+    byLength.slice(0, 3).forEach((f, i) => row(f, theater, laterOf(f.releaseDate, `${year}-0${3 + i * 3}-14`, today), i === 0 ? ' Q&A' : ''));
     return { rows, settings: { name: 'Al', period: 'calendar', aList: false, aListTouched: true } };
   }
 
@@ -62,7 +63,7 @@ const laterOf = (a, b, today) => {
 
 // What tickets can't force: the shortest or longest type and badges.
 export function applySampleExtremes(recap, kind) {
-  const y = recap.cards.yourType;
+  const y = recap.cards.types;
   if (kind === 'short') {
     y.type = { name: 'HAGS', text: 'Hi.' };
     y.badges = [];

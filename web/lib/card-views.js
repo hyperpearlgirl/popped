@@ -26,16 +26,16 @@ function el(cls, html) {
   return d;
 }
 
-// ---------- 0 · Cover ----------
-function cover() {
-  return el('pc-cover', `<img src="${A('cover.jpg')}" alt="">`);
+// ---------- 1 · Title (cover) ----------
+function titleCard() {
+  return el('pc-title', `<img src="${A('cover.jpg')}" alt="">`);
 }
 
-// ---------- 1 · Your 2026 Popped! ----------
-function overview(recap) {
-  const o = recap.cards.overview;
+// ---------- 2 · Intro (Your 2026 Popped!) ----------
+function intro(recap) {
+  const o = recap.cards.intro;
   const stat = (n, label, icon) => `<div class="stat"><div><span class="num">${esc(n)}</span><span class="label">${label}</span></div><img src="${A(icon)}" alt=""></div>`;
-  return el('pc-overview', `
+  return el('pc-intro', `
     ${glow(900, 420, -260, PINK, 0.55)}${glow(700, -260, 1180, CYAN, 0.45)}
     <img class="spill-top" src="${A('popcorn-spill-top.webp')}" alt="">
     <img class="spill-bottom" src="${A('popcorn-spill-bottom.webp')}" alt="">
@@ -48,9 +48,9 @@ function overview(recap) {
     ${foot}`);
 }
 
-// ---------- 2 · Kernels of Truth ----------
-function kernels(recap) {
-  const md = recap.cards.monthsAndDays;
+// ---------- 3 · Calendar (Kernels of Truth) ----------
+function calendar(recap) {
+  const md = recap.cards.calendar;
   const top = md.busiestMonth?.month;
   const months = md.months.map((m) => {
     const s = m.count ? Math.round(80 + 70 * m.size) : 56;
@@ -65,7 +65,7 @@ function kernels(recap) {
   }).join('');
   const busiest = md.busiestMonth ? `${md.busiestMonth.month} (${md.busiestMonth.count} ${md.busiestMonth.count === 1 ? 'movie' : 'movies'})` : '—';
   const fav = md.favoriteDay ? `${md.favoriteDay.day}s (${md.favoriteDay.count})` : '—';
-  return el('pc-kernels', `
+  return el('pc-calendar', `
     ${glow(1000, 460, -560, '6, 214, 160', 0.3)}
     <img class="sparkle" src="${A('sparkle.webp')}" alt="">
     <div class="body">
@@ -78,12 +78,12 @@ function kernels(recap) {
     ${foot}`);
 }
 
-// ---------- 3 · Streaks ----------
-function fill(recap) {
-  const m = recap.cards.makingTheMost;
+// ---------- 4 · Streaks ----------
+function streaks(recap) {
+  const m = recap.cards.streaks;
   const box = (what, n, chip = '') =>
     `<div class="box"><div>${chip ? `<span class="label chip">${chip}</span>` : ''}<span class="what">${what}</span></div><span class="num">${esc(n)}</span></div>`;
-  return el('pc-fill', `
+  return el('pc-streaks', `
     ${glow(1100, -500, 900, '255, 186, 120', 0.45)}
     <img class="star" src="${A('starburst.webp')}" alt="">
     <h1 class="title">Streaks</h1>
@@ -95,7 +95,7 @@ function fill(recap) {
     ${foot}`);
 }
 
-// ---------- 4 · Your Theaters ----------
+// ---------- 5 · Theater (Your Theaters) ----------
 const shortTheater = (name) => String(name).replace(/^AMC\s+(DINE-IN\s+)?/i, '');
 
 // The map: home theater in the middle, dots for the 4 closest other theaters, zoomed to fit,
@@ -140,10 +140,10 @@ function mapSvg(map, home) {
   </svg>`;
 }
 
-function hotSpots(recap) {
-  const t = recap.cards.theaters;
+function theater(recap) {
+  const t = recap.cards.theater;
   if (t.oneTheater && t.home) {
-    return el('pc-fan', `
+    return el('pc-theater-one', `
       ${glow(1200, -60, 420, CYAN, 0.3, 65)}
       <h1 class="title">Your Theaters</h1>
       <img class="cert" src="${A('certificate-blank.webp')}" alt="">
@@ -163,7 +163,7 @@ function hotSpots(recap) {
   const far = t.farthest
     ? `<div class="far"><span class="label">Farthest from home</span><span class="name">${esc(t.farthest.name)} · ${esc(t.farthest.miles.toLocaleString('en-US'))} miles</span></div>`
     : '';
-  return el('pc-spots', `
+  return el('pc-theater', `
     ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
     <div class="body">
       <div class="head"><h1 class="title">Your Theaters</h1><img src="${A('icon-pin.webp')}" alt=""></div>
@@ -174,7 +174,7 @@ function hotSpots(recap) {
     ${foot}`);
 }
 
-// ---------- 5 · Your Faves ----------
+// ---------- 6 · Faves (Your Faves) ----------
 function faves(recap) {
   const f = recap.cards.faves;
   const mw = f.mostWatched[0];
@@ -204,8 +204,8 @@ function faves(recap) {
     ${foot}`);
 }
 
-// ---------- 6 · Genres ----------
-function taste(recap) {
+// ---------- 7 · Genres ----------
+function genres(recap) {
   const g = recap.cards.genres;
   const max = Math.max(0.0001, ...g.breakdown.map((b) => b.pct));
   const bars = g.breakdown.slice(0, 5).map((b) =>
@@ -213,7 +213,7 @@ function taste(recap) {
   const lead = g.top
     ? `<div class="lead"><span class="accent">${esc(g.top.line)}</span><div class="row"><span class="num">${pct(g.top.pct)}</span><p>of the movies you saw were ${esc(genrePlural(g.top.genre))}.</p></div></div>`
     : '';
-  return el('pc-taste', `
+  return el('pc-genres', `
     ${glow(1000, -380, -300, CYAN, 0.22)}
     <img class="sparkle" src="${A('sparkle.webp')}" alt="">
     <div class="body">
@@ -224,8 +224,8 @@ function taste(recap) {
     ${foot}`);
 }
 
-// ---------- 7 · Special Showings ----------
-function refill(recap) {
+// ---------- 8 · Special (Special Showings) ----------
+function special(recap) {
   const s = recap.cards.special;
   const types = s.byType.slice(0, 4);
   const boxes = types.map((x) => `<div><span class="num">${esc(x.count)}</span><span class="label">${esc(x.type)}</span></div>`).join('');
@@ -233,7 +233,7 @@ function refill(recap) {
   const more = s.list.length - shown.length;
   const rows = shown.map((x) => `<div><span class="name">${esc(x.title)}</span><span class="meta">${esc(x.type)} · ${esc(shortDate(x.date))}</span></div>`).join('') +
     (more > 0 ? `<div><span class="meta">+${more} more</span></div>` /* DRAFT */ : '');
-  return el('pc-refill', `
+  return el('pc-special', `
     ${glow(900, 500, -320, '255, 255, 255', 0.6)}
     <img class="bucket" src="${A('bucket-full.webp')}" alt="">
     <div class="body">
@@ -244,13 +244,13 @@ function refill(recap) {
     ${foot}`);
 }
 
-// ---------- 8 · [Name]'s Profile ----------
-function profile(recap, { animated }) {
-  const y = recap.cards.yourType;
+// ---------- 9 · Types ([Name]'s Profile) ----------
+function types(recap, { animated }) {
+  const y = recap.cards.types;
   const badges = y.badges.length ? `<div class="badges">${y.badges.map((b) => `<span>${esc(b.label)}</span>`).join('')}</div>` : '';
   // Long single words (¿Dónde está la biblioteca?) and 3+ badges get smaller text so nothing overlaps.
   const longWord = Math.max(...y.type.name.split(/\s+/).map((w) => w.length)) >= 10;
-  return el(`pc-type${y.badges.length >= 3 ? ' many' : ''}`, `
+  return el(`pc-types${y.badges.length >= 3 ? ' many' : ''}`, `
     ${glow(900, -300, -200, PINK, 0.25)}${glow(800, 520, 1150, CYAN, 0.4)}
     <div class="top">
       <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
@@ -268,15 +268,15 @@ function profile(recap, { animated }) {
 // All cards in order. `animated` makes the popcorn guy move (on screen only; saved cards are still images).
 export function cardViews(recap, { animated = true } = {}) {
   const out = [
-    { id: 'cover', make: () => cover() },
-    { id: 'overview', make: () => overview(recap) },
-    { id: 'kernels', make: () => kernels(recap) },
-    { id: 'most', make: () => fill(recap) },
-    { id: 'theaters', make: () => hotSpots(recap) },
+    { id: 'title', make: () => titleCard() },
+    { id: 'intro', make: () => intro(recap) },
+    { id: 'calendar', make: () => calendar(recap) },
+    { id: 'streaks', make: () => streaks(recap) },
+    { id: 'theater', make: () => theater(recap) },
     { id: 'faves', make: () => faves(recap) },
-    { id: 'genres', make: () => taste(recap) },
-    ...(recap.cards.special.show ? [{ id: 'special', make: () => refill(recap) }] : []),
-    { id: 'type', make: (opts = { animated }) => profile(recap, opts) },
+    { id: 'genres', make: () => genres(recap) },
+    ...(recap.cards.special.show ? [{ id: 'special', make: () => special(recap) }] : []),
+    { id: 'types', make: (opts = { animated }) => types(recap, opts) },
   ];
   return out;
 }
