@@ -123,7 +123,9 @@ export function parseRtPage(html) {
   const ld = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => { try { return JSON.parse(m[1]); } catch { return null; } })
     .find((j) => j && (j['@type'] === 'Movie' || j['@type']?.includes?.('Movie')));
+  // Dec 2026 pages: "audienceScore":{..."scorePercent":"92%"...} (the Popcornmeter). Older pages used "score".
   const audience =
+    html.match(/"audienceScore"\s*:\s*\{[^}]*?"scorePercent"\s*:\s*"(\d{1,3})%"/)?.[1] ??
     html.match(/"audienceScore"\s*:\s*\{[^}]*?"score"\s*:\s*"?(\d{1,3})"?/)?.[1] ??
     html.match(/audiencescore="(\d{1,3})"/i)?.[1] ??
     null;
@@ -131,6 +133,7 @@ export function parseRtPage(html) {
   const rating = ld?.aggregateRating;
   const critics =
     (rating && /tomatometer/i.test(rating.name ?? '') && rating.ratingValue != null ? String(rating.ratingValue) : null) ??
+    html.match(/"criticsScore"\s*:\s*\{[^}]*?"scorePercent"\s*:\s*"(\d{1,3})%"/)?.[1] ??
     html.match(/"criticsScore"\s*:\s*\{[^}]*?"score"\s*:\s*"?(\d{1,3})"?/)?.[1] ??
     html.match(/tomatometerscore="(\d{1,3})"/i)?.[1] ??
     null;

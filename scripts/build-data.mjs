@@ -19,6 +19,8 @@ const TMDB_KEY = process.env.TMDB_API_KEY;
 const OMDB_KEY = process.env.OMDB_API_KEY;
 const RT_ON = process.env.RT_SCRAPE !== '0';
 const OMDB_DAILY_BUDGET = 900;
+// Bump when parseRtPage changes, so every saved Rotten Tomatoes page is read again.
+const RT_READER_VERSION = 2;
 // How many of each month's most popular US releases to include. Raise it to cover more films;
 // the first run after raising it takes longer.
 const FILMS_PER_MONTH = Number(process.env.FILMS_PER_MONTH || 80);
@@ -116,8 +118,8 @@ async function main() {
     for (const id of ids) {
       const c = cache[id];
       if (!c?.film?.releaseDate || c.film.releaseDate > today) continue;
-      // Pages saved before the build read the Tomatometer get one more visit.
-      const stale = c.rt && !('tomatometer' in c.rt);
+      // Pages read by an older version of the page reader get one more visit.
+      const stale = c.rt && c.rtReader !== RT_READER_VERSION;
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.rtAt) < 6 : c.rtAt;
       if (fresh && !stale) continue;
       if (outOfTime()) { console.warn('Rotten Tomatoes: out of time, stopping early. The next run continues.'); break; }
@@ -125,7 +127,7 @@ async function main() {
       try {
         const rt = await rottenTomatoes(c.film.title, Number(c.film.releaseDate.slice(0, 4)));
         c.rtAt = new Date().toISOString();
-        if (rt) { c.rt = rt; ok++; failsInARow = 0; } else failsInARow++;
+        if (rt) { c.rt = rt; c.rtReader = RT_READER_VERSION; ok++; failsInARow = 0; } else failsInARow++;
       } catch (err) {
         failsInARow++;
       }

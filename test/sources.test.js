@@ -36,6 +36,10 @@ test('Rotten Tomatoes page: Tomatometer and audience score', () => {
   const rt2 = parseRtPage(`<script>{"criticsScore":{"certified":true,"score":"91"},"audienceScore":{"score":"80"}}</script>`);
   assert.equal(rt2.tomatometer, 91);
   assert.equal(rt2.audienceScore, 80);
+  // Dec 2026 page shape: scores as "scorePercent".
+  const rt4 = parseRtPage(`<script>{"criticsScore":{"certified":true,"scorePercent":"88%","title":"Tomatometer"},"audienceScore":{"averageRating":"4.6","scorePercent":"92%","title":"Popcornmeter"}}</script>`);
+  assert.equal(rt4.tomatometer, 88);
+  assert.equal(rt4.audienceScore, 92);
   // A film with no reviews yet.
   const rt3 = parseRtPage(`<script type="application/ld+json">${JSON.stringify({ '@type': 'Movie', name: 'New Film' })}</script>`);
   assert.equal(rt3.tomatometer, null);
