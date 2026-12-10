@@ -120,16 +120,21 @@ async function main() {
       if (!c?.film?.releaseDate || c.film.releaseDate > today) continue;
       // Pages read by an older version of the page reader get one more visit.
       const stale = c.rt && c.rtReader !== RT_READER_VERSION;
+      // A page that wasn't found (a blocked request, or a different web address) is tried
+      // again after 30 days, and once more now for films that were never retried.
+      const retryMiss = !c.rt && (!c.rtMissRetried || ageDays(c.rtAt) > 30);
       const fresh = daysSinceRelease(c.film.releaseDate) < 120 ? ageDays(c.rtAt) < 6 : c.rtAt;
-      if (fresh && !stale) continue;
+      if (fresh && !stale && !retryMiss) continue;
       if (outOfTime()) { console.warn('Rotten Tomatoes: out of time, stopping early. The next run continues.'); break; }
       tried++;
+      // Retries of earlier misses don't count toward the "nothing works" stop below.
+      const countMiss = () => { if (!retryMiss) failsInARow++; };
       try {
         const rt = await rottenTomatoes(c.film.title, Number(c.film.releaseDate.slice(0, 4)));
         c.rtAt = new Date().toISOString();
-        if (rt) { c.rt = rt; c.rtReader = RT_READER_VERSION; ok++; failsInARow = 0; } else failsInARow++;
+        if (rt) { c.rt = rt; c.rtReader = RT_READER_VERSION; ok++; failsInARow = 0; } else { c.rtMissRetried = true; countMiss(); }
       } catch (err) {
-        failsInARow++;
+        countMiss();
       }
       // If nothing works, Rotten Tomatoes probably changed its pages. Stop and keep going without it.
       if (failsInARow >= 25 && ok === 0) {
