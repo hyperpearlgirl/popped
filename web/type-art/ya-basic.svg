@@ -1,7 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="700" height="640" viewBox="0 0 700 640">
   <!-- Placeholder for the Ya Basic picture on the profile card. Replace this file (same name, 700 x 640). -->
   <rect x="6" y="6" width="688" height="628" rx="36" fill="#FFF3DB" fill-opacity="0.18" stroke="#FFF3DB" stroke-width="6" stroke-dasharray="24 18"/>
-  <text x="350" y="280" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#FFF3DB">Picture for</text>
-  <text x="350" y="340" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="800" fill="#FFF3DB">Ya Basic</text>
-  <text x="350" y="400" text-anchor="middle" font-family="Menlo, monospace" font-size="24" fill="#FFF3DB" fill-opacity="0.8">type-art/ya-basic.svg · 700 × 640</text>
 </svg>
