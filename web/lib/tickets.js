@@ -112,6 +112,7 @@ export function buildEntries(viewings, { edits = {}, matches = {}, period }) {
     if (e.exclude || v.refunded || v.upcoming) continue;
     if (period && (v.date < period.start || v.date > period.end)) continue;
     const withCompany = e.withCompany ?? v.withCompany;
+    const imax70 = e.imax70; // The Odyssey in IMAX 70mm, if the user ticked or unticked the box
     const specialType = e.specialType !== undefined ? e.specialType : v.specialType;
     const m = matches[v.key];
     const films = m?.films?.length ? m.films : v.parts.map(() => null);
@@ -123,6 +124,7 @@ export function buildEntries(viewings, { edits = {}, matches = {}, period }) {
         date: v.date,
         theater: v.theater,
         withCompany,
+        imax70,
         specialType,
         unseen: specialType === 'Scream Unseen' ? 'scream' : specialType === 'Screen Unseen' ? 'screen' : null,
         tags: v.tags,

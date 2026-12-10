@@ -50,8 +50,18 @@ export const KIPS_BAY_THEATER = 'AMC Kips Bay 15';
 
 export const NOLAN = 'Christopher Nolan';
 
-// "Saw The Odyssey" badge (Christopher Nolan, US release July 17, 2026).
+// The Odyssey (Christopher Nolan, US release July 17, 2026), for the As Nolan Intended badge.
 export const ODYSSEY = { tmdbId: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
+
+// AMC theaters that showed The Odyssey in true IMAX 70mm film (IMAX's list of 25 US theaters,
+// July 2026; these are the AMC ones). A ticket here is checked as IMAX 70mm on the review
+// screen; people can uncheck it (or check it for another theater).
+export const IMAX_70MM_THEATERS = [
+  'AMC Lincoln Square 13',
+  'AMC Metreon 16',
+  'AMC Rivercenter 11',
+  'Universal Cinema AMC at CityWalk Hollywood',
+];
 
 // Fall 2026 AMC & Focus Features Passport.
 export const PASSPORT = {

@@ -182,8 +182,17 @@ test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
   assert.deepEqual(none.cards.yourType.badges, []);
   const { BADGES } = await import('../web/lib/badges.js');
   const odyssey = BADGES.find((b) => b.id === 'odyssey');
-  assert.equal(odyssey.earned({ entries: [{ film: { id: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' } }] }), true);
-  assert.equal(odyssey.earned({ entries: [{ film: { id: 945801, title: "A Writer's Odyssey 2", releaseDate: '2025-10-01' } }] }), false);
+  // As Nolan Intended: The Odyssey in IMAX 70mm only.
+  const ody = { id: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
+  const at = (theater, extra = {}) => ({ film: ody, theater, viewing: { theater, tags: { formats: [] } }, ...extra });
+  const index = buildTheaterIndex([{ name: 'Universal Cinema AMC at CityWalk Hollywood', aliases: ['Universal Cinema - an AMC Theatre'], lat: 34.1, lon: -118.4 }]);
+  assert.equal(odyssey.label, 'As Nolan Intended');
+  assert.equal(odyssey.earned({ entries: [at('Universal Cinema - an AMC Theatre')], theaterIndex: index }), true);
+  assert.equal(odyssey.earned({ entries: [at('AMC Lincoln Square 13')] }), true);
+  assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16')] }), false); // not a 70mm theater
+  assert.equal(odyssey.earned({ entries: [at('AMC Lincoln Square 13', { imax70: false })] }), false); // unticked
+  assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16', { imax70: true })] }), true); // ticked by hand
+  assert.equal(odyssey.earned({ entries: [{ ...at('AMC Lincoln Square 13'), film: { id: 945801, title: "A Writer's Odyssey 2", releaseDate: '2025-10-01' } }] }), false);
 });
 
 test('out-of-state badge: a theater outside CA and NY', () => {

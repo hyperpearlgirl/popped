@@ -1,17 +1,26 @@
 // Badges shown on the last card, alongside the moviegoer type. Each badge is earned or not;
 // every badge earned is shown. Labels are the owner's wording.
 
-import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY } from './config.js';
+import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY, IMAX_70MM_THEATERS } from './config.js';
 import { theaterKey, findTheater } from './geo.js';
 import { normalizeTitle } from './text.js';
 import { weekCounts } from './stats.js';
 
 const HOME_STATES = ['CA', 'NY'];
 
-function isOdyssey(film) {
+export function isOdyssey(film) {
   if (!film) return false;
   if (film.id != null && Number(film.id) === ODYSSEY.tmdbId) return true;
   return normalizeTitle(film.title) === normalizeTitle(ODYSSEY.title) && (film.releaseDate ?? '').slice(0, 4) === ODYSSEY.releaseDate.slice(0, 4);
+}
+
+// Was this Odyssey viewing in IMAX 70mm? The review-screen box wins; otherwise yes if the
+// ticket says IMAX 70mm or the theater is one of the AMC IMAX 70mm theaters.
+export function odysseyIn70mm(viewing, theaterIndex, edit = {}) {
+  if (edit.imax70 !== undefined) return !!edit.imax70;
+  if (viewing.tags?.formats?.includes('IMAX 70mm')) return true;
+  const name = (theaterIndex && findTheater(theaterIndex, viewing.theater)?.name) ?? viewing.theater;
+  return IMAX_70MM_THEATERS.some((t) => theaterKey(t) === theaterKey(name));
 }
 
 export const BADGES = [
@@ -27,9 +36,10 @@ export const BADGES = [
   },
   {
     id: 'odyssey',
-    label: 'Saw The Odyssey',
-    earned({ entries }) {
-      return entries.some((e) => isOdyssey(e.film));
+    label: 'As Nolan Intended',
+    // Saw The Odyssey in true IMAX 70mm (owner, Dec 9).
+    earned({ entries, theaterIndex }) {
+      return entries.some((e) => isOdyssey(e.film) && odysseyIn70mm(e.viewing, theaterIndex, { imax70: e.imax70 }));
     },
   },
   {
