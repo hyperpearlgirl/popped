@@ -30,7 +30,11 @@ Everything happens in your browser. Your tickets never leave your device.
 5. **Run the first data build:** Actions → Build film data → Run workflow. It takes a while the first time; after that it runs every Thursday.
 6. **Theater locations:** already built from AMC's theater list. To add newer theaters from OpenStreetMap, go to Actions → Build theater locations → Run workflow, then merge the pull request it opens.
 7. **Missing-movie reports:** follow [apps-script/README.md](apps-script/README.md).
-8. **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening). The next "Build film data" run, weekly or started by hand, updates the site's copy.
+8. **Card graphics (private):** the Canva graphics are licensed, so they live in a separate **private** repo, `popped-assets`, and the deploy copies them in.
+   - Create the repo: github.com/new → name `popped-assets` → **Private** → no README → Create.
+   - Make a token: your photo → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token. Repository access: **Only select repositories** → `popped-assets`. Permissions → Repository permissions → **Contents: Read-only**. Set an expiration you'll remember (it has to be renewed then).
+   - Save it here: this repo's Settings → Secrets and variables → Actions → New repository secret → name `ASSETS_TOKEN`, paste the token.
+9. **Screen Unseen updates (by hand for 2026):** edit `data/screen-unseen.csv` on GitHub (one row per screening). The next "Build film data" run, weekly or started by hand, updates the site's copy.
 
 Settings people are likely to change (recap year, type thresholds, the Focus Features Passport films) are in `web/lib/config.js`.
 

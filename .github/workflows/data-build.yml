@@ -41,3 +41,4 @@ jobs:
   deploy:
     needs: build
     uses: ./.github/workflows/pages.yml
+    secrets: inherit

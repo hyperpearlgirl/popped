@@ -24,6 +24,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      # The card graphics are licensed and live in a private repo, so they're copied in
+      # here instead of being stored in this public one. Needs the ASSETS_TOKEN secret
+      # (read-only access to hyperpearlgirl/popped-assets). Without it the site still
+      # deploys, just with no pictures on the cards.
+      - name: Check for the graphics token
+        id: assets
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: |
+          if [ -n "$ASSETS_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::warning::ASSETS_TOKEN is not set, so the cards will have no pictures."; fi
+      - name: Copy in the card graphics
+        if: steps.assets.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: hyperpearlgirl/popped-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: web/assets
+      - name: Keep only the graphics
+        if: steps.assets.outputs.ok == 'true'
+        run: rm -rf web/assets/.git web/assets/.github
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

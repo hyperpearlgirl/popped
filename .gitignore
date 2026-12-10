@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 *.log
 .env
+
+# Licensed graphics live in the private hyperpearlgirl/popped-assets repo; the deploy copies them in.
+web/assets/

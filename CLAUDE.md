@@ -39,7 +39,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/cards.css` | Card styles, all at 1080 × 1920. The owner plans to change the designs before beta; edit here and in `card-views.js`. |
 | `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
 | `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
-| `web/assets/` | The owner's Canva graphics (cut out), her cover, the popcorn guy (animated WebP on screen, still PNG in saved cards). |
+| `web/assets/` | **Not in this repo** (git-ignored). The owner's licensed Canva graphics, her cover, and the popcorn guy live in the private repo `hyperpearlgirl/popped-assets`; `pages.yml` copies them in with the `ASSETS_TOKEN` secret. For local checks, copy them into `web/assets/` by hand. |
 | `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
@@ -84,6 +84,8 @@ The review screen has a "What was read from each file" section that shows the ra
 **Still a placeholder:** the Hot Spots map is dots on a cream panel (home in the middle, zoomed to fit, labels skipped when they'd overlap). The plan is Natural Earth data drawn in the browser, centered on the home theater, 25-mile radius.
 
 ## What the owner still needs to do
+
+0. **Private graphics (Dec 9):** create the private `popped-assets` repo and the `ASSETS_TOKEN` secret (README step 8), then tell Claude so it can push the graphics there. Until then the live cards have no pictures. Also consider making the design canvas private again; it shows the same graphics.
 
 1. Finish the README setup checklist on GitHub:
    - Turn on Pages (source: GitHub Actions)
