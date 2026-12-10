@@ -44,11 +44,11 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
 | `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
-| `web/data/` | Files the site downloads: `films.json` (empty until the first build), `screen-unseen.json`, `theaters.json`, `brands.json`. |
+| `web/data/` | Files the site downloads: `films.json` (rebuilt weekly), `screen-unseen.json`, `theaters.json`, `brands.json`. |
 | `data/` | Hand-edited sources: `screen-unseen.csv` (#61–109), `brands.json`, `overrides/`, `theaters-manual.json`. |
-| `scripts/` | Data build (TMDB, Wikidata, OMDb, Rotten Tomatoes), Screen Unseen parser, theaters builder, reports-to-pull-request job. |
+| `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes, OMDb as backup), Screen Unseen CSV → JSON, theaters builder, reports-to-pull-request job. |
 | `apps-script/` | Google Apps Script for anonymous missing-movie reports, with setup steps. |
-| `.github/workflows/` | Tests, Pages deploy, weekly data build, Screen Unseen issue form, daily reports, theaters build. |
+| `.github/workflows/` | Tests, Pages deploy (copies in the private graphics), weekly data build, daily reports, theaters build. |
 | `LICENSE` | PolyForm Noncommercial 1.0.0 for code. Designs and copy are all rights reserved. Third-party data stays under its owners' terms. |
 
 ## Status
@@ -58,12 +58,11 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 - All 15 types and the 5 badges
 - Title cleaning and ticket merging
 - Film and Screen Unseen matching
-- Megathread parser
 - The full flow in a headless browser, from upload through review to recap, with no errors
 
-**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls. Decided Dec 9: the Tomatometer now comes from the Rotten Tomatoes pages the build already visits (OMDb is only a backup). First run with it (Dec 10): 944 of 971 pages found, 590 films got a Tomatometer, but 0 got an audience score because Rotten Tomatoes now writes `"scorePercent":"92%"`. Fixed (reader version 2). Second run (Dec 10): 590 Tomatometer, 544 audience scores; ~230 films whose page was never found in the first build had never been retried (e.g. Sinners). Misses are now retried once per lookup change, then every 30 days. Third run: only 3 of 236 misses found, because pages for shared titles name the film "Sinners (2025)" and some drop "The" (sound_of_music). Fixed Dec 10 (RT_MISS_ROUND 2): fourth run 82 of 233 misses found, 645 Tomatometer / 612 audience. Sinners still empty: the old lookup had accepted "/m/sinners" (another film, no year, no scores). Pages with no year and no scores are now only a last resort, and RT_READER_VERSION 3 re-reads every page; check the next build.
+**First real data build (Dec 9, 2026):** worked in about an hour. 1,219 films, `films.json` 491 KB. Rotten Tomatoes found 948 of 1,176. OMDb returned 401 after 100 calls. Decided Dec 9: the Tomatometer now comes from the Rotten Tomatoes pages the build already visits (OMDb is only a backup). First run with it (Dec 10): 944 of 971 pages found, 590 films got a Tomatometer, but 0 got an audience score because Rotten Tomatoes now writes `"scorePercent":"92%"`. Fixed (reader version 2). Second run (Dec 10): 590 Tomatometer, 544 audience scores; ~230 films whose page was never found in the first build had never been retried (e.g. Sinners). Misses are now retried once per lookup change, then every 30 days. Third run: only 3 of 236 misses found, because pages for shared titles name the film "Sinners (2025)" and some drop "The" (sound_of_music). Fixed Dec 10 (RT_MISS_ROUND 2): fourth run 82 of 233 misses found, 645 Tomatometer / 612 audience. Sinners still empty: the old lookup had accepted "/m/sinners" (another film, no year, no scores). Pages with no year and no scores are now only a last resort (RT_READER_VERSION 3). Fifth run (Dec 10): 1,027 of 1,027 pages found; 712 films have a Tomatometer and 659 an audience score (the rest are mostly small or foreign films without scores); Sinners 97/96.
 
-**Card designs:** two drafts on the Design canvas https://claude.ai/artifact/LTvWPMGRyyL4H4KHyPTwX9 (now public). Page "Design A": cream/butter/teal with drawn popcorn. Page "Design B (gradients)": Wrapped-style gradients (purple, pink, teal, blue; not yellow-led) with picture slots for the owner's Canva popcorn images. The owner said the main color should not be yellow and she'll make popcorn images in Canva.
+**Card designs:** the Design canvas https://claude.ai/artifact/LTvWPMGRyyL4H4KHyPTwX9 has pages A–D; Design D is the one built into the site.
 
 **Written but never run against the real services** (my workspace couldn't reach them):
 - Reports job
@@ -100,7 +99,6 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Suggested next tasks, in order
 
 1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
-2. Confirm the Rotten Tomatoes Tomatometer step worked on the next data build.
 3. Build the theater map.
 4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
 
@@ -163,4 +161,4 @@ The review screen has a "What was read from each file" section that shows the ra
 
 **Double features and marathons:** each film counts as a movie, and the ticket counts as one special screening.
 
-**Screen Unseen updates:** the owner edits `data/screen-unseen.csv` by hand for the rest of 2026 (decided Dec 9). The weekly data build regenerates `web/data/screen-unseen.json`. The issue form was deleted; its workflow and the megathread parser are unused.
+**Screen Unseen updates:** the owner edits `data/screen-unseen.csv` by hand for the rest of 2026 (decided Dec 9). The weekly data build regenerates `web/data/screen-unseen.json`. The issue form, its workflow, and the megathread parser were removed Dec 10.
