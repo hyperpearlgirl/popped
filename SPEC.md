@@ -387,7 +387,8 @@ Work that doesn't depend on card designs comes first.
 ### Decided
 
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
-- **Badges on card 8:** Burbank Trinity, Saw The Odyssey, Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
+- **Badges on card 8:** Burbank Trinity, Saw The Odyssey, Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
+- **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
 - **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).

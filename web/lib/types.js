@@ -205,6 +205,14 @@ export function scoreTypes(ctx) {
 
 export function pickType(ctx) {
   const scored = scoreTypes(ctx);
-  const winners = scored.filter((s) => s.qualifies).sort((a, b) => b.score - a.score || a.order - b.order);
+  let contenders = scored.filter((s) => s.qualifies);
+  // The Ringleader beats It's Better with Friends when both qualify (owner, Dec 9):
+  // it takes Friends' place, with whichever score is higher.
+  const ring = contenders.find((s) => s.name === 'The Ringleader');
+  const friends = contenders.find((s) => s.name === "It's Better with Friends");
+  if (ring && friends) {
+    contenders = contenders.filter((s) => s !== friends && s !== ring).concat({ ...ring, score: Math.max(ring.score, friends.score), order: friends.order });
+  }
+  const winners = contenders.sort((a, b) => b.score - a.score || a.order - b.order);
   return { type: winners[0] ?? { ...FALLBACK, fallback: true }, all: scored };
 }

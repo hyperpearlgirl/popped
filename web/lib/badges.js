@@ -54,6 +54,14 @@ export const BADGES = [
     },
   },
   {
+    id: 'ringleader',
+    label: 'The Ringleader',
+    // Qualified for The Ringleader type but another type won (owner, Dec 9).
+    earned({ type, allTypes }) {
+      return !!allTypes?.find((t) => t.name === 'The Ringleader')?.qualifies && type?.name !== 'The Ringleader';
+    },
+  },
+  {
     id: 'kips-bay',
     label: 'Went to the Kips Bay AMC before it closed',
     earned({ entries }) {

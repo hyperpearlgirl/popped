@@ -241,11 +241,13 @@ function profile(recap, { animated }) {
   const y = recap.cards.yourType;
   const score = (n, label) => (n != null ? `<div><span class="num">${esc(n)}%</span><span>${label}</span></div>` : '');
   const badges = y.badges.length ? `<div class="badges">${y.badges.map((b) => `<span>${esc(b.label)}</span>`).join('')}</div>` : '';
-  return el('pc-type', `
+  // Long single words (¿Dónde está la biblioteca?) and 3+ badges get smaller text so nothing overlaps.
+  const longWord = Math.max(...y.type.name.split(/\s+/).map((w) => w.length)) >= 10;
+  return el(`pc-type${y.badges.length >= 3 ? ' many' : ''}`, `
     ${glow(900, -300, -200, PINK, 0.25)}${glow(800, 520, 1150, CYAN, 0.4)}
     <div class="top">
       <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
-      <span class="accent">${esc(y.type.name)}</span>
+      <span class="accent${longWord ? ' long' : ''}">${esc(y.type.name)}</span>
       <p>${esc(y.type.text)}</p>
     </div>
     <div class="scores">

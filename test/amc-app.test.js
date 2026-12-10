@@ -104,3 +104,17 @@ test('The Ringleader: 3x as many Entourage orders as anyone else', async () => {
   assert.equal(ring(make(2, 0), { name: 'Pat' }).qualifies, false); // nobody else, only 2
   assert.equal(ring(make(6, 2), {}).qualifies, false); // unknown who the user is
 });
+
+test("The Ringleader beats It's Better with Friends; otherwise it becomes a badge", async () => {
+  const { buildRecap } = await import('../web/lib/recap.js');
+  const { earnedBadges } = await import('../web/lib/badges.js');
+  const rows = [];
+  for (let n = 1; n <= 8; n++) rows.push({ rawTitle: `Film ${n}`, date: `2026-03-${String(n).padStart(2, '0')}`, time: '19:00', theater: 'AMC Example Plaza 12', entourage: true, aList: true, orderedBy: n <= 6 ? 'Pat Example' : 'Sam Sample', source: 'x.png' });
+  const recap = buildRecap({ viewings: mergeTickets(rows, '2026-12-09'), settings: { name: 'Pat' }, today: '2026-12-09' });
+  // Friends scores 2 (100% ÷ 50%), Ringleader 1 (6 ÷ 3×2): Ringleader still wins.
+  assert.equal(recap.cards.yourType.type.name, 'The Ringleader');
+  assert.ok(!recap.cards.yourType.badges.some((b) => b.id === 'ringleader'));
+  const allTypes = [{ name: 'The Ringleader', qualifies: true }];
+  assert.ok(earnedBadges({ entries: [], type: { name: 'HAGS' }, allTypes }).some((b) => b.id === 'ringleader'));
+  assert.ok(!earnedBadges({ entries: [], type: { name: 'The Ringleader' }, allTypes }).some((b) => b.id === 'ringleader'));
+});
