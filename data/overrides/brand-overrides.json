@@ -1,4 +1,12 @@
 {
   "_note": "Fix brand matches by TMDB ID. 'add' and 'remove' are lists of brand names from brands.json. Example: \"12345\": { \"add\": [\"A24\"], \"remove\": [] }",
-  "films": {}
+  "films": {
+    "1599230": {
+      "add": [
+        "Focus Features"
+      ],
+      "remove": [],
+      "note": "Elsinore: Focus Features is the US distributor (Wikidata lists StudioCanal). Checked Dec 9, 2026."
+    }
+  }
 }
