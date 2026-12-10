@@ -38,7 +38,7 @@ Updated Dec 10, 2026.
 
 1. **Missing-movie reports:** follow [apps-script/README.md](apps-script/README.md), then put the web app address in `web/lib/config.js` → `REPORT_URL` (empty for now, so no reports are sent).
 2. **Delete the old `OMDB_API_KEY` secret** (Settings → Secrets and variables → Actions). OMDb is no longer used.
-3. **Renew `ASSETS_TOKEN` before it expires:** your photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → regenerate, then paste the new one into this repo's `ASSETS_TOKEN` secret. If it expires, the site deploys without the graphics.
+3. **Renew `ASSETS_TOKEN` before it expires:** your photo → Settings → Developer settings → Personal access tokens → Fine-grained tokens → regenerate, then paste the new one into this repo's `ASSETS_TOKEN` secret. If it expires, the site stops updating until it's renewed.
 4. **Make the design canvas private again**, since it shows the licensed graphics.
 
 **Ongoing**
