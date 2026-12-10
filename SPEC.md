@@ -162,7 +162,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 - Moviegoer type name and text (see below)
 - **Badges** (every one earned is shown; labels are the owner's wording):
   - **Burbank Trinity:** at least one viewing at each of AMC Burbank 16, AMC Burbank Town Center 6, and AMC Burbank Town Center 8, and 5+ viewings across the three.
-  - **As Nolan Truly Intended** (was Saw The Odyssey; changed Dec 9, 2026): saw Christopher Nolan's The Odyssey (July 17, 2026; TMDB 1368337) in true IMAX 70mm. The review screen shows an "IMAX 70mm" box (draft label) on Odyssey tickets only, ticked when the ticket says IMAX 70mm or the theater is one of the four AMC IMAX 70mm theaters (Lincoln Square 13, Metreon 16, Rivercenter 11, Universal CityWalk; `IMAX_70MM_THEATERS` in `config.js`). People can untick it, or tick it for another theater.
+  - **As Nolan Intended** (was Saw The Odyssey; changed Dec 9, 2026; called **As Nolan Truly Intended** when the 70mm viewing was at Universal CityWalk): saw Christopher Nolan's The Odyssey (July 17, 2026; TMDB 1368337) in true IMAX 70mm. The review screen shows an "IMAX 70mm" box (draft label) on Odyssey tickets only, ticked when the ticket says IMAX 70mm or the theater is one of the four AMC IMAX 70mm theaters (Lincoln Square 13, Metreon 16, Rivercenter 11, Universal CityWalk; `IMAX_70MM_THEATERS` in `config.js`). People can untick it, or tick it for another theater.
   - **Saw 4+ films in one week:** 4+ movies in any A-List week (Friday–Thursday), even once. Anyone can earn it, A-List or not.
   - **Saw a movie outside CA and NY** (draft label): any viewing at a theater in a state other than California or New York, using the theater's state from the theater file. Theaters it can't place don't count.
   - **Went to the Kips Bay AMC before it closed:** any viewing at AMC Kips Bay 15.
@@ -388,7 +388,7 @@ Work that doesn't depend on card designs comes first.
 ### Decided
 
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
-- **Badges on card 8:** Burbank Trinity, As Nolan Truly Intended (The Odyssey in IMAX 70mm), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
+- **Badges on card 8:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
 - **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
 - **Live TMDB lookups:** yes. A separate, TMDB-only key goes in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.

@@ -1,7 +1,7 @@
 // Badges shown on the last card, alongside the moviegoer type. Each badge is earned or not;
 // every badge earned is shown. Labels are the owner's wording.
 
-import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY, IMAX_70MM_THEATERS } from './config.js';
+import { THRESHOLDS as T, BURBANK_THEATERS, KIPS_BAY_THEATER, ODYSSEY, IMAX_70MM_THEATERS, ODYSSEY_TRULY_THEATER } from './config.js';
 import { theaterKey, findTheater } from './geo.js';
 import { normalizeTitle } from './text.js';
 import { weekCounts } from './stats.js';
@@ -16,12 +16,17 @@ export function isOdyssey(film) {
 
 // Was this Odyssey viewing in IMAX 70mm? The review-screen box wins; otherwise yes if the
 // ticket says IMAX 70mm or the theater is one of the AMC IMAX 70mm theaters.
+const sameTheater = (theaterIndex, ticketName, listName) =>
+  theaterKey((theaterIndex && findTheater(theaterIndex, ticketName)?.name) ?? ticketName) === theaterKey(listName);
+
 export function odysseyIn70mm(viewing, theaterIndex, edit = {}) {
   if (edit.imax70 !== undefined) return !!edit.imax70;
   if (viewing.tags?.formats?.includes('IMAX 70mm')) return true;
-  const name = (theaterIndex && findTheater(theaterIndex, viewing.theater)?.name) ?? viewing.theater;
-  return IMAX_70MM_THEATERS.some((t) => theaterKey(t) === theaterKey(name));
+  return IMAX_70MM_THEATERS.some((t) => sameTheater(theaterIndex, viewing.theater, t));
 }
+
+const odyssey70 = ({ entries, theaterIndex }) =>
+  entries.filter((e) => isOdyssey(e.film) && odysseyIn70mm(e.viewing, theaterIndex, { imax70: e.imax70 }));
 
 export const BADGES = [
   {
@@ -36,10 +41,14 @@ export const BADGES = [
   },
   {
     id: 'odyssey',
-    label: 'As Nolan Truly Intended',
-    // Saw The Odyssey in true IMAX 70mm (owner, Dec 9).
-    earned({ entries, theaterIndex }) {
-      return entries.some((e) => isOdyssey(e.film) && odysseyIn70mm(e.viewing, theaterIndex, { imax70: e.imax70 }));
+    label: 'As Nolan Intended',
+    // Saw The Odyssey in true IMAX 70mm (owner, Dec 9). At Universal CityWalk it's
+    // "As Nolan Truly Intended"; at the other IMAX 70mm theaters, "As Nolan Intended".
+    labelFor(ctx) {
+      return odyssey70(ctx).some((e) => sameTheater(ctx.theaterIndex, e.theater, ODYSSEY_TRULY_THEATER)) ? 'As Nolan Truly Intended' : 'As Nolan Intended';
+    },
+    earned(ctx) {
+      return odyssey70(ctx).length > 0;
     },
   },
   {
@@ -81,5 +90,5 @@ export const BADGES = [
 ];
 
 export function earnedBadges(ctx) {
-  return BADGES.filter((b) => b.earned(ctx)).map(({ id, label }) => ({ id, label }));
+  return BADGES.filter((b) => b.earned(ctx)).map((b) => ({ id: b.id, label: b.labelFor ? b.labelFor(ctx) : b.label }));
 }
