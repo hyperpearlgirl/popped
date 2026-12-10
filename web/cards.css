@@ -1,0 +1,154 @@
+/* Card designs ("Design D" from the design canvas). Every card is drawn at 1080 × 1920
+   and scaled down on screen; the saved image is the full size. Change looks here. */
+
+.pc {
+  width: 1080px; height: 1920px; position: relative; overflow: hidden; box-sizing: border-box;
+  font-family: 'Work Sans', system-ui, sans-serif; color: #FFFFFF; line-height: 1.25;
+}
+.pc *, .pc *::before, .pc *::after { box-sizing: border-box; }
+.pc img { display: block; }
+.pc .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+.pc .title { margin: 0; font-family: 'Fraunces', serif; font-weight: 800; letter-spacing: -2px; line-height: 1; font-size: 120px; }
+.pc .accent { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: -2px; line-height: 1.02; }
+.pc .label { font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; font-size: 32px; }
+.pc .num { font-family: 'Oswald', sans-serif; font-weight: 700; line-height: 0.9; }
+.pc .name { font-family: 'Oswald', sans-serif; font-weight: 500; }
+.pc .body { position: absolute; left: 90px; right: 90px; top: 280px; bottom: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.pc .foot { position: absolute; left: 90px; right: 90px; bottom: 130px; border-top: 3px solid currentColor; padding-top: 26px; }
+.pc .foot span { font-family: 'Fraunces', serif; font-weight: 800; font-size: 52px; }
+
+/* 0 · Cover (the owner's own design) */
+.pc-cover { background: #2B0B8F; }
+.pc-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 1 · Your 2026 Popped! */
+.pc-overview { background: linear-gradient(165deg, #2B0B8F 0%, #7209B7 48%, #F72585 100%); }
+.pc-overview .spill-top { position: absolute; right: 0; top: 0; width: 420px; }
+.pc-overview .spill-bottom { position: absolute; left: 0; top: 900px; width: 400px; opacity: 0.95; }
+.pc-overview .title { position: absolute; left: 90px; top: 300px; width: 560px; font-size: 140px; }
+.pc-overview .stats { position: absolute; right: 90px; top: 860px; display: flex; flex-direction: column; gap: 70px; align-items: flex-end; }
+.pc-overview .stat { display: flex; align-items: center; gap: 36px; }
+.pc-overview .stat > div { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.pc-overview .stat .num { font-size: 190px; }
+.pc-overview .stat .label { font-size: 34px; }
+.pc-overview .stat img { width: 140px; flex: none; }
+
+/* 2 · Kernels of Truth */
+.pc-kernels { background: linear-gradient(175deg, #075E5B 0%, #12456E 50%, #1B1464 100%); }
+.pc-kernels .sparkle { position: absolute; right: 90px; top: 200px; width: 64px; }
+.pc-kernels .title { position: absolute; left: 90px; right: 90px; top: 280px; font-size: 104px; white-space: nowrap; }
+.pc-kernels .body { top: 470px; bottom: 290px; }
+.pc-kernels .label { color: #9FE8DA; }
+.pc-kernels .big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 92px; line-height: 1; }
+.pc-kernels .stack { display: flex; flex-direction: column; gap: 10px; }
+.pc-kernels .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 16px; }
+.pc-kernels .month { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: 210px; }
+.pc-kernels .month img { object-fit: contain; }
+.pc-kernels .month span { font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 500; }
+.pc-kernels .month.top span { font-weight: 600; }
+.pc-kernels .month.none img { opacity: 0.25; }
+.pc-kernels .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; }
+.pc-kernels .day { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pc-kernels .day .tile { width: 100%; aspect-ratio: 1; border-radius: 24px; background: rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; }
+.pc-kernels .day .bucket { position: relative; width: 76%; height: 76%; }
+.pc-kernels .day .bucket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pc-kernels .day .bucket .empty { opacity: 0.3; }
+.pc-kernels .day span { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 600; }
+.pc-kernels .caption { margin: 0; font-size: 38px; font-weight: 500; }
+
+/* 3 · Got your fill? */
+.pc-fill { background: linear-gradient(160deg, #B83E0A 0%, #B8245A 45%, #6A22A8 100%); }
+.pc-fill .star { position: absolute; right: 100px; top: 250px; width: 120px; filter: brightness(0) invert(1); opacity: 0.85; }
+.pc-fill .title { position: absolute; left: 90px; right: 90px; top: 340px; font-size: 124px; }
+.pc-fill .body { top: 560px; justify-content: flex-start; gap: 50px; }
+.pc-fill .box { background: #FFF1E6; color: #2B0A3D; border-radius: 44px; padding: 44px 52px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.pc-fill .box > div { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.pc-fill .box .what { font-size: 50px; font-weight: 600; line-height: 1.15; }
+.pc-fill .box .num { font-size: 210px; line-height: 0.85; color: #A8155C; }
+.pc-fill .chip { align-self: flex-start; font-size: 28px; background: #7B2CBF; color: #FFFFFF; padding: 8px 18px; border-radius: 999px; }
+
+/* 4 · Hot Spots */
+.pc-spots { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); color: #F5EFFF; }
+.pc-spots .body { top: 260px; }
+.pc-spots .head { display: flex; align-items: center; gap: 28px; }
+.pc-spots .head .title { font-size: 116px; }
+.pc-spots .head img { width: 104px; }
+.pc-spots .map { position: relative; width: 900px; height: 600px; border-radius: 40px; overflow: hidden; background: #FFF3DB; }
+.pc-spots .map svg { display: block; }
+.pc-spots .pill { position: absolute; right: 20px; bottom: 20px; background: #2A1066; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; padding: 10px 20px; border-radius: 999px; }
+.pc-spots .rows { display: flex; flex-direction: column; gap: 22px; }
+.pc-spots .row { display: flex; align-items: baseline; gap: 26px; }
+.pc-spots .row .num { font-size: 64px; color: #FF8FC7; width: 48px; flex: none; line-height: 1; }
+.pc-spots .row .name { font-size: 48px; flex: 1; min-width: 0; line-height: 1.1; }
+.pc-spots .row .visits { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 500; white-space: nowrap; }
+.pc-spots .label { color: #FF8FC7; }
+.pc-spots .far .name { font-size: 54px; display: block; margin-top: 10px; }
+
+/* 4 · Hot Spots, one theater (#1 Fan) */
+.pc-fan { background: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%); }
+.pc-fan .title { position: absolute; left: 90px; right: 90px; top: 260px; font-size: 124px; }
+.pc-fan .cert { position: absolute; left: 100px; top: 440px; width: 880px; height: 1196px; }
+.pc-fan .on-cert { position: absolute; left: 160px; right: 160px; top: 1000px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; color: #2A1066; }
+.pc-fan .on-cert .accent { font-size: 150px; line-height: 1; color: #B8105E; }
+.pc-fan .on-cert .name { font-size: 72px; line-height: 1.1; }
+.pc-fan .on-cert .rule { width: 480px; height: 3px; background: #2A1066; }
+.pc-fan .on-cert .num { font-size: 80px; line-height: 1; color: #8A0F78; }
+
+/* 5 · Flavacol Profile */
+.pc-faves { background: linear-gradient(170deg, #FF8FC7 0%, #E0AAFF 55%, #B8A6FF 100%); color: #2B0A3D; }
+.pc-faves .salt { position: absolute; right: 50px; top: 170px; width: 430px; }
+.pc-faves .body { top: 480px; bottom: 290px; justify-content: flex-start; gap: 46px; }
+.pc-faves .title { font-size: 104px; white-space: nowrap; }
+.pc-faves .most { background: #7B2CBF; color: #FFFFFF; border-radius: 44px; padding: 36px 48px; display: flex; flex-direction: column; gap: 8px; }
+.pc-faves .most .film { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 100px; line-height: 1.05; }
+.pc-faves .most .times { font-size: 50px; }
+.pc-faves .group { display: flex; flex-direction: column; gap: 16px; }
+.pc-faves .group .label { color: #4A1F66; }
+.pc-faves .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.pc-faves .chips span { font-size: 36px; font-weight: 600; background: #FFFFFF; color: #2B0A3D; border: 3px solid #2B0A3D; border-radius: 999px; padding: 10px 26px; }
+.pc-faves .chips.dark span { background: #2B0A3D; color: #FFFFFF; }
+.pc-faves .empty { font-size: 50px; font-weight: 600; }
+
+/* 6 · Your Taste */
+.pc-taste { background: linear-gradient(160deg, #1A3BA8 0%, #4A22B0 50%, #6A2BC4 100%); }
+.pc-taste .sparkle { position: absolute; right: 100px; top: 250px; width: 76px; }
+.pc-taste .title { font-size: 124px; }
+.pc-taste .lead { display: flex; flex-direction: column; gap: 16px; }
+.pc-taste .lead .accent { font-size: 84px; line-height: 1.1; }
+.pc-taste .lead .row { display: flex; align-items: center; gap: 30px; }
+.pc-taste .lead .num { font-size: 230px; color: #FFB86B; }
+.pc-taste .lead p { margin: 0; font-size: 50px; font-weight: 500; line-height: 1.2; }
+.pc-taste .bars { display: flex; flex-direction: column; gap: 34px; }
+.pc-taste .bar { display: flex; flex-direction: column; gap: 12px; }
+.pc-taste .bar .label { display: flex; justify-content: space-between; font-size: 34px; letter-spacing: 2px; }
+.pc-taste .track { height: 40px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.pc-taste .track div { height: 40px; border-radius: 999px; background: linear-gradient(90deg, #FF8FC7, #FFB86B); }
+
+/* 7 · Did you use the free refill? */
+.pc-refill { background: linear-gradient(165deg, #B8F2E6 0%, #A0C4FF 50%, #C3A6FF 100%); color: #1A0640; }
+.pc-refill .bucket { position: absolute; left: 90px; top: 250px; width: 230px; transform: rotate(-10deg); }
+.pc-refill .head { align-self: flex-end; width: 620px; text-align: right; }
+.pc-refill .head .title { font-size: 76px; }
+.pc-refill .boxes { display: grid; gap: 20px; }
+.pc-refill .boxes > div { background: #3A0CA3; color: #FFFFFF; border-radius: 36px; padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 10px; }
+.pc-refill .boxes .num { font-size: 120px; line-height: 1; color: #B8F2E6; }
+.pc-refill .boxes .label { font-size: 28px; letter-spacing: 2px; line-height: 1.25; }
+.pc-refill .list { background: rgba(255, 255, 255, 0.7); border-radius: 36px; padding: 8px 40px; }
+.pc-refill .list > div { display: flex; flex-direction: column; gap: 4px; padding: 13px 0; border-bottom: 3px dashed rgba(26, 6, 64, 0.2); }
+.pc-refill .list > div:last-child { border-bottom: 0; }
+.pc-refill .list .name { font-size: 42px; line-height: 1.1; }
+.pc-refill .list .meta { font-family: 'IBM Plex Mono', monospace; font-size: 27px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+/* 8 · [Name]'s Profile */
+.pc-type { background: linear-gradient(195deg, #2B0B8F 0%, #7209B7 48%, #D81E7A 100%); }
+.pc-type .top { position: absolute; left: 90px; right: 90px; top: 280px; display: flex; flex-direction: column; gap: 26px; }
+.pc-type .top .title { font-size: 96px; }
+.pc-type .top .accent { font-size: 128px; line-height: 0.98; color: #FFC2E0; }
+.pc-type .top p { margin: 0; font-size: 46px; line-height: 1.3; }
+.pc-type .scores { position: absolute; left: 90px; top: 1010px; width: 470px; display: flex; flex-direction: column; gap: 70px; }
+.pc-type .scores > div { display: flex; flex-direction: column; gap: 6px; }
+.pc-type .scores .num { font-size: 170px; line-height: 1; color: #FFE3F1; }
+.pc-type .scores span:last-child { font-size: 40px; font-weight: 700; line-height: 1.15; }
+.pc-type .guy { position: absolute; right: 50px; top: 930px; width: 540px; }
+.pc-type .badges { position: absolute; left: 90px; right: 90px; bottom: 270px; display: flex; flex-wrap: wrap; gap: 14px; }
+.pc-type .badges span { font-size: 32px; font-weight: 600; background: rgba(255, 255, 255, 0.92); color: #2B0A3D; border-radius: 999px; padding: 10px 24px; }

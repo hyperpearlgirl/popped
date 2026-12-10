@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 35 tests passed as of Dec 9, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 35 tests passed as of Dec 9, 2026 (late).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 ### How the owner likes answers
@@ -34,7 +34,12 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/stats.js` | The stats for each card. |
 | `web/lib/types.js` | The 15 moviegoer types and the Ya Basic fallback. |
 | `web/lib/badges.js` | The 5 badges on card 8. |
-| `web/lib/cards.js` | **Placeholder** card content and image drawing. The owner's designs replace `drawCard()`. |
+| `web/lib/cards.js` | `cardContents()`: what each card says, as plain text (screen-reader descriptions, tests). |
+| `web/lib/card-views.js` | The cards as page elements in the Design D look, built from the recap (`cardViews()`). Wording marked DRAFT is mine. |
+| `web/cards.css` | Card styles, all at 1080 × 1920. The owner plans to change the designs before beta; edit here and in `card-views.js`. |
+| `web/lib/card-export.js` | Saves a card as a 1080 × 1920 PNG with modern-screenshot (loaded from jsDelivr only when saving). |
+| `web/fonts/`, `web/fonts.css` | The five OFL fonts (latin subset), self-hosted. |
+| `web/assets/` | The owner's Canva graphics (cut out), her cover, the popcorn guy (animated WebP on screen, still PNG in saved cards). |
 | `web/lib/parsers/amc.js` | **First-draft** AMC ticket text reader, written before seeing real screenshots. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
@@ -74,9 +79,9 @@ Expect fixes on their first real runs.
 
 The review screen has a "What was read from each file" section that shows the raw OCR text, which is useful for tuning the reader.
 
-**Placeholder until the owner's designs exist:**
-- Card visuals
-- The theater map: the plan is Natural Earth data drawn in the browser, centered on the home theater, 25-mile radius
+**Cards and site look (Dec 9, 2026):** the site now draws Design D for every card (cover first) and the upload/review/recap screens use the same colors and fonts. Checked in headless Chrome with the owner's real saved pages: 9 cards, all saved as 1080 × 1920 PNGs, no errors. The owner will change the designs before beta testing.
+
+**Still a placeholder:** the Hot Spots map is dots on a cream panel (home in the middle, zoomed to fit, labels skipped when they'd overlap). The plan is Natural Earth data drawn in the browser, centered on the home theater, 25-mile radius.
 
 ## What the owner still needs to do
 
@@ -95,7 +100,7 @@ The review screen has a "What was read from each file" section that shows the ra
 1. If app screenshots are still wanted: tune `parsers/amc.js` and OCR cropping against real ones.
 2. Confirm the Rotten Tomatoes Tomatometer step worked on the next data build.
 3. Build the theater map.
-4. Swap in the owner's designs in `cards.js`, keeping `cardContents()` as the content list.
+4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
 
 ## Open decisions (the code uses the default shown)
 

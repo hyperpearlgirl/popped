@@ -1,0 +1,274 @@
+// The cards as page elements, in the "Design D" look (styles in cards.css).
+// Each card is built at 1080 × 1920; the recap screen scales it down, and saving
+// captures it at full size (card-export.js). cardContents() in cards.js stays the plain
+// list of what each card says (used for the image descriptions).
+//
+// Wording marked DRAFT below is mine, not the owner's.
+
+import { genrePlural } from './genres.js';
+
+const A = (f) => `assets/${f}`;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pct = (x) => `${Math.round(x * 100)}%`;
+const shortDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+const glow = (size, left, top, rgb, alpha, stop = 70) =>
+  `<div class="glow" style="width:${size}px;height:${size}px;left:${left}px;top:${top}px;background:radial-gradient(circle, rgba(${rgb}, ${alpha}) 0%, rgba(${rgb}, 0) ${stop}%)"></div>`;
+const foot = '<div class="foot"><span>Popped</span></div>';
+const PINK = '255, 143, 199';
+const CYAN = '76, 201, 240';
+
+function el(cls, html) {
+  const d = document.createElement('div');
+  d.className = `pc ${cls}`;
+  d.innerHTML = html;
+  return d;
+}
+
+// ---------- 0 · Cover ----------
+function cover() {
+  return el('pc-cover', `<img src="${A('cover.jpg')}" alt="">`);
+}
+
+// ---------- 1 · Your 2026 Popped! ----------
+function overview(recap) {
+  const o = recap.cards.overview;
+  const stat = (n, label, icon) => `<div class="stat"><div><span class="num">${esc(n)}</span><span class="label">${label}</span></div><img src="${A(icon)}" alt=""></div>`;
+  return el('pc-overview', `
+    ${glow(900, 420, -260, PINK, 0.55)}${glow(700, -260, 1180, CYAN, 0.45)}
+    <img class="spill-top" src="${A('popcorn-spill-top.png')}" alt="">
+    <img class="spill-bottom" src="${A('popcorn-spill-bottom.png')}" alt="">
+    <h1 class="title">Your ${esc(recap.year)} Popped!</h1>
+    <div class="stats">
+      ${stat(o.totalMovies, o.totalMovies === 1 ? 'movie' : 'movies', 'icon-ticket.png')}
+      ${stat(o.totalHours, 'hours watched', 'icon-hourglass.png')}
+      ${stat(o.theaterCount, o.theaterCount === 1 ? 'theater' : 'theaters', 'icon-pin.png')}
+    </div>
+    ${foot}`);
+}
+
+// ---------- 2 · Kernels of Truth ----------
+function kernels(recap) {
+  const md = recap.cards.monthsAndDays;
+  const top = md.busiestMonth?.month;
+  const months = md.months.map((m) => {
+    const s = m.count ? Math.round(80 + 70 * m.size) : 56;
+    const cls = m.count ? (m.month === top ? 'month top' : 'month') : 'month none';
+    return `<div class="${cls}"><img src="${A('kernel.png')}" alt="" style="width:${s}px;height:${s}px"><span>${esc(m.month.slice(0, 3))}</span></div>`;
+  }).join('');
+  const days = md.weekdays.map((d) => {
+    const cut = Math.round((1 - d.shade) * 1000) / 10;
+    return `<div class="day"><div class="tile"><div class="bucket"><img class="empty" src="${A('bucket-full.png')}" alt="">` +
+      (d.shade > 0 ? `<img src="${A('bucket-full.png')}" alt="" style="clip-path: inset(${cut}% 0 0 0)">` : '') +
+      `</div></div><span>${esc(d.day.slice(0, 1))}</span></div>`;
+  }).join('');
+  const busiest = md.busiestMonth ? `${md.busiestMonth.month} (${md.busiestMonth.count} ${md.busiestMonth.count === 1 ? 'movie' : 'movies'})` : '—';
+  const fav = md.favoriteDay ? `${md.favoriteDay.day}s (${md.favoriteDay.count})` : '—';
+  return el('pc-kernels', `
+    ${glow(1000, 460, -560, '6, 214, 160', 0.3)}
+    <img class="sparkle" src="${A('sparkle.png')}" alt="">
+    <h1 class="title">Kernels of Truth</h1>
+    <div class="body">
+      <div class="stack"><span class="label">Busiest month</span><span class="big">${esc(busiest)}</span></div>
+      <div class="months">${months}</div>
+      <div class="stack"><span class="label">Favorite day</span><span class="big">${esc(fav)}</span></div>
+      <div class="days">${days}</div>
+      <p class="caption">Fuller bucket = more movies that day</p>
+    </div>
+    ${foot}`);
+}
+
+// ---------- 3 · Got your fill? ----------
+function fill(recap) {
+  const m = recap.cards.makingTheMost;
+  const box = (what, n, chip = '') =>
+    `<div class="box"><div>${chip ? `<span class="label chip">${chip}</span>` : ''}<span class="what">${what}</span></div><span class="num">${esc(n)}</span></div>`;
+  return el('pc-fill', `
+    ${glow(1100, -500, 900, '255, 186, 120', 0.45)}
+    <img class="star" src="${A('starburst.png')}" alt="">
+    <h1 class="title">Got your fill?</h1>
+    <div class="body">
+      ${box('Most movies in one week', m.mostInOneWeek?.count ?? 0)}
+      ${box('Longest run of weeks in a row', m.longestStreakWeeks ?? 0)}
+      ${m.aListBigWeeks != null ? box('Weeks with 4+ movies', m.aListBigWeeks, 'A-List') : ''}
+    </div>
+    ${foot}`);
+}
+
+// ---------- 4 · Hot Spots ----------
+const shortTheater = (name) => String(name).replace(/^AMC\s+(DINE-IN\s+)?/i, '');
+
+// Simple map: home theater in the middle, dots for the other theaters within the map
+// radius (25 miles), zoomed to fit them. (The real map with roads and coast comes later.)
+function mapSvg(map, home) {
+  const W = 900, H = 600, R = 250;
+  const c = map.center;
+  const lonMiles = 69.17 * Math.cos((c.lat * Math.PI) / 180);
+  // Zoom to fit the theaters that are on the map (at least 5 miles across).
+  const off = map.theaters.map((t) => ({ t, dx: (t.location.lon - c.lon) * lonMiles, dy: (t.location.lat - c.lat) * 69.17 }));
+  const radiusMiles = Math.max(5, ...off.map((o) => Math.hypot(o.dx, o.dy))) * 1.1;
+  const pts = off.map(({ t, dx, dy }) => ({ ...t, x: W / 2 + (dx / radiusMiles) * R, y: H / 2 - (dy / radiusMiles) * R, home: t.name === home.name }));
+  const maxV = Math.max(1, ...pts.map((p) => p.visits));
+  const blobs = pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(30 + 70 * Math.sqrt(p.visits / maxV)).toFixed(1)}" fill="#FF8FC7" fill-opacity="0.35"/>`).join('');
+  // Labels: try right, left, above, below; skip a label that would overlap another.
+  const boxes = [];
+  const hit = (b) => b.x < 8 || b.y < 8 || b.x + b.w > W - 8 || b.y + b.h > H - 64 || boxes.some((o) => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
+  const labels = [];
+  for (const p of pts) boxes.push(p.home ? { x: p.x - 24, y: p.y - 32, w: 48, h: 58 } : { x: p.x - 11, y: p.y - 11, w: 22, h: 22 });
+  for (const p of [...pts].sort((a, b) => (b.home - a.home) || (b.visits - a.visits))) {
+    const short = shortTheater(p.name);
+    const name = short.length > 22 ? `${short.slice(0, 21).trimEnd()}…` : short;
+    const text = name.toUpperCase();
+    const w = text.length * 15 + 4, h = 30;
+    const tries = [[p.x + 18, p.y - h / 2], [p.x - 18 - w, p.y - h / 2], [p.x - w / 2, p.y - 22 - h], [p.x - w / 2, p.y + 22]];
+    if (p.home) tries.unshift([p.x - w / 2, p.y + 44]);
+    const options = tries.map(([x, y]) => ({ x, y, w, h }));
+    // The home theater always gets its label; others are skipped if there's no room.
+    const spot = options.find((b) => !hit(b)) ?? (p.home ? options[0] : null);
+    if (!spot) continue;
+    boxes.push(spot);
+    labels.push(`<text x="${spot.x.toFixed(1)}" y="${(spot.y + 23).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="25" font-weight="${p.home ? 600 : 500}" fill="#1B1240">${esc(text)}</text>`);
+  }
+  const dots = pts.map((p) => p.home
+    ? `<image href="${A('bucket-full.png')}" x="${(p.x - 22).toFixed(1)}" y="${(p.y - 30).toFixed(1)}" width="44" height="53"/>`
+    : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="#F72585" stroke="#FFF3DB" stroke-width="3"/>`).join('');
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${blobs}
+    <circle cx="${W / 2}" cy="${H / 2}" r="${R}" fill="none" stroke="#1B1240" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="10 12"/>
+    ${dots}${labels.join('')}
+  </svg>`;
+}
+
+function hotSpots(recap) {
+  const t = recap.cards.theaters;
+  if (t.oneTheater && t.home) {
+    return el('pc-fan', `
+      ${glow(1200, -60, 420, CYAN, 0.3, 65)}
+      <h1 class="title">Hot Spots</h1>
+      <img class="cert" src="${A('certificate-blank.png')}" alt="">
+      <div class="on-cert">
+        <span class="accent">#1 Fan</span>
+        <span class="name">${esc(t.home.name)}</span>
+        <div class="rule"></div>
+        <span class="num">${esc(t.home.visits)} ${t.home.visits === 1 ? 'visit' : 'visits'}</span>
+      </div>
+      ${foot}`);
+  }
+  const rows = t.top3.map((x, i) =>
+    `<div class="row"><span class="num">${i + 1}</span><span class="name">${esc(x.name)}</span><span class="visits">${esc(x.visits)} ${x.visits === 1 ? 'visit' : 'visits'}</span></div>`).join('');
+  const map = t.map
+    ? `<div class="map">${mapSvg(t.map, t.home)}${t.map.fartherCount ? `<div class="pill">+${t.map.fartherCount} farther away</div>` : ''}</div>`
+    : '';
+  const far = t.farthest
+    ? `<div class="far"><span class="label">Farthest from home</span><span class="name">${esc(t.farthest.name)} · ${esc(t.farthest.miles.toLocaleString('en-US'))} miles</span></div>`
+    : '';
+  return el('pc-spots', `
+    ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
+    <div class="body">
+      <div class="head"><h1 class="title">Hot Spots</h1><img src="${A('icon-pin.png')}" alt=""></div>
+      ${map}
+      <div class="rows">${rows}</div>
+      ${far}
+    </div>
+    ${foot}`);
+}
+
+// ---------- 5 · Flavacol Profile ----------
+function faves(recap) {
+  const f = recap.cards.faves;
+  const mw = f.mostWatched[0];
+  const chips = (list, dark = false) => `<div class="chips${dark ? ' dark' : ''}">${list.map((x) => `<span>${esc(x.name)}</span>`).join('')}</div>`;
+  const group = (label, list, dark) => (list.length ? `<div class="group"><span class="label">${label}</span>${chips(list, dark)}</div>` : '');
+  const most = mw
+    ? `<div class="most"><span class="label">Most-watched</span><span class="film">${esc(f.mostWatched.map((x) => x.film.title).join(' · '))}</span><span class="name times">${esc(mw.times)} times</span></div>`
+    : '';
+  const any = mw || f.directors.length || f.actors.length || f.brands.length;
+  return el('pc-faves', `
+    ${glow(900, 520, 1100, '255, 255, 255', 0.55)}
+    <img class="salt" src="${A('salt-shaker.png')}" alt="">
+    <div class="body">
+      <h1 class="title">Flavacol Profile</h1>
+      ${most}
+      ${group('Top directors', f.directors)}
+      ${group('Top actors', f.actors)}
+      ${group('Top brands', f.brands, true)}
+      ${any ? '' : '<p class="empty">Nothing hit 3 films yet.</p>' /* DRAFT */}
+    </div>
+    ${foot}`);
+}
+
+// ---------- 6 · Your Taste ----------
+function taste(recap) {
+  const g = recap.cards.genres;
+  const max = Math.max(0.0001, ...g.breakdown.map((b) => b.pct));
+  const bars = g.breakdown.slice(0, 5).map((b) =>
+    `<div class="bar"><div class="label"><span>${esc(b.genre)}</span><span>${pct(b.pct)}</span></div><div class="track"><div style="width:${Math.round((b.pct / max) * 100)}%"></div></div></div>`).join('');
+  const lead = g.top
+    ? `<div class="lead"><span class="accent">${esc(g.top.line)}</span><div class="row"><span class="num">${pct(g.top.pct)}</span><p>of the movies you saw were ${esc(genrePlural(g.top.genre))}.</p></div></div>`
+    : '';
+  return el('pc-taste', `
+    ${glow(1000, -380, -300, CYAN, 0.22)}
+    <img class="sparkle" src="${A('sparkle.png')}" alt="">
+    <div class="body">
+      <h1 class="title">Your Taste</h1>
+      ${lead}
+      <div class="bars">${bars}</div>
+    </div>
+    ${foot}`);
+}
+
+// ---------- 7 · Did you use the free refill? ----------
+function refill(recap) {
+  const s = recap.cards.special;
+  const types = s.byType.slice(0, 4);
+  const boxes = types.map((x) => `<div><span class="num">${esc(x.count)}</span><span class="label">${esc(x.type)}</span></div>`).join('');
+  const shown = s.list.slice(0, 6);
+  const more = s.list.length - shown.length;
+  const rows = shown.map((x) => `<div><span class="name">${esc(x.title)}</span><span class="meta">${esc(x.type)} · ${esc(shortDate(x.date))}</span></div>`).join('') +
+    (more > 0 ? `<div><span class="meta">+${more} more</span></div>` /* DRAFT */ : '');
+  return el('pc-refill', `
+    ${glow(900, 500, -320, '255, 255, 255', 0.6)}
+    <img class="bucket" src="${A('bucket-full.png')}" alt="">
+    <div class="body">
+      <div class="head"><h1 class="title" style="white-space:nowrap">Did you use<br>the free refill?</h1></div>
+      <div class="boxes" style="grid-template-columns: repeat(${Math.max(1, types.length)}, minmax(0, 1fr))">${boxes}</div>
+      <div class="list">${rows}</div>
+    </div>
+    ${foot}`);
+}
+
+// ---------- 8 · [Name]'s Profile ----------
+function profile(recap, { animated }) {
+  const y = recap.cards.yourType;
+  const score = (n, label) => (n != null ? `<div><span class="num">${esc(n)}%</span><span>${label}</span></div>` : '');
+  const badges = y.badges.length ? `<div class="badges">${y.badges.map((b) => `<span>${esc(b.label)}</span>`).join('')}</div>` : '';
+  return el('pc-type', `
+    ${glow(900, -300, -200, PINK, 0.25)}${glow(800, 520, 1150, CYAN, 0.4)}
+    <div class="top">
+      <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
+      <span class="accent">${esc(y.type.name)}</span>
+      <p>${esc(y.type.text)}</p>
+    </div>
+    <div class="scores">
+      ${score(y.scores.tomatometer, 'average Tomatometer')}
+      ${score(y.scores.audienceScore, 'average audience score')}
+    </div>
+    <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.png')}" alt="">
+    ${badges}
+    ${foot}`);
+}
+
+// All cards in order. `animated` makes the popcorn guy move (on screen only; saved cards are still images).
+export function cardViews(recap, { animated = true } = {}) {
+  const out = [
+    { id: 'cover', make: () => cover() },
+    { id: 'overview', make: () => overview(recap) },
+    { id: 'kernels', make: () => kernels(recap) },
+    { id: 'most', make: () => fill(recap) },
+    { id: 'theaters', make: () => hotSpots(recap) },
+    { id: 'faves', make: () => faves(recap) },
+    { id: 'genres', make: () => taste(recap) },
+    ...(recap.cards.special.show ? [{ id: 'special', make: () => refill(recap) }] : []),
+    { id: 'type', make: (opts = { animated }) => profile(recap, opts) },
+  ];
+  return out;
+}

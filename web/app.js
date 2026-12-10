@@ -1,6 +1,6 @@
 // Popped app: upload → review → recap.
 
-import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES, SITE_ADDRESS } from './lib/config.js';
+import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES } from './lib/config.js';
 import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } from './lib/dates.js';
 import { parseAmcLines } from './lib/parsers/amc.js';
 import { looksLikeAmcWebHtml, parseAmcWebHtml, rowsToLines } from './lib/parsers/amc-web.js';
@@ -14,7 +14,9 @@ import { prefillFromText } from './lib/prefill.js';
 import { load, save, clearAll } from './lib/storage.js';
 import { sendReport } from './lib/report.js';
 import { liveLookup, liveLookupAvailable } from './lib/live.js';
-import { cardContents, drawCard, canvasToFile } from './lib/cards.js';
+import { cardContents } from './lib/cards.js';
+import { cardViews } from './lib/card-views.js';
+import { cardToFile } from './lib/card-export.js';
 
 const today = todayLocal();
 const $ = (sel) => document.querySelector(sel);
@@ -358,58 +360,64 @@ async function generate() {
     today,
   });
   for (const name of recap.cards.theaters.missingTheaters) sendReport({ kind: 'theater', theater: name });
-  const cards = cardContents(recap);
+  const views = cardViews(recap);
+  // Plain-text version of each card, read out by screen readers.
+  const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));
+  text.set('cover', `Popped ${RECAP_YEAR}`);
   const wrap = $('#cards');
-  wrap.replaceChildren(...cards.map((c) => cardPreview(c)));
-  $('#save-all').onclick = () => saveAll(cards);
+  wrap.replaceChildren(...views.map((v, i) => cardPreview(v, i, text.get(v.id) ?? '')));
+  $('#save-all').onclick = () => shareCards(views);
   show('recap');
+  fitCards();
   window.scrollTo(0, 0);
 }
 
-function cardPreview(card) {
-  return h('section', { class: 'card' },
-    h('h2', {}, card.title),
-    card.months ? monthGrid(card.months) : null,
-    card.weekdays ? weekdayGrid(card.weekdays) : null,
-    h('dl', {}, card.rows.flatMap(([k, val]) => [h('dt', {}, k), h('dd', {}, val)])),
-    card.note ? h('p', { class: 'note' }, card.note) : null,
-    h('button', { onclick: () => shareCards([card]) }, 'Save image'),
-  );
-}
-
-// 2×6 grid; each month's square grows with its movie count.
-function monthGrid(months) {
-  return h('div', { class: 'month-grid' }, months.map((m) =>
-    h('div', { class: 'mg-cell', title: `${m.month} ${m.year}: ${m.count}` },
-      h('span', { class: 'mg-box', style: `width:${m.count ? 25 + 55 * m.size : 5}%` }),
-      h('span', { class: 'mg-label' }, m.month.slice(0, 3)),
-    )));
-}
-
-// One bucket per weekday. The busiest day is full; other days fill from the bottom in
-// proportion to their average, and a day with no movies stays all faded.
-function weekdayGrid(days) {
-  return h('div', { class: 'day-grid' }, days.map((d) =>
-    h('div', { class: 'dg-cell', title: `${d.day}: ${d.count} movies, ${d.average.toFixed(2)} on average` },
-      h('span', { class: 'dg-box' }, h('span', { class: 'dg-fill', style: `height:${Math.round(d.shade * 100)}%` })),
-      h('span', { class: 'mg-label' }, d.day.slice(0, 3)),
-    )));
-}
-
-async function shareCards(cards) {
-  const files = await Promise.all(cards.map((c, i) => canvasToFile(drawCard(c, { siteAddress: SITE_ADDRESS }), `popped-${RECAP_YEAR}-${i + 1}-${c.id}.png`)));
-  if (navigator.canShare?.({ files })) {
-    try { await navigator.share({ files, title: `My ${RECAP_YEAR} Popped` }); return; } catch (err) { if (err.name === 'AbortError') return; }
-  }
-  for (const f of files) {
-    const a = h('a', { href: URL.createObjectURL(f), download: f.name });
-    document.body.append(a);
-    a.click();
-    a.remove();
+// Cards are 1080 × 1920; scale each to the width of its frame.
+function fitCards() {
+  for (const frame of document.querySelectorAll('.card-frame')) {
+    const card = frame.firstElementChild;
+    if (card) card.style.transform = `scale(${frame.clientWidth / 1080})`;
   }
 }
+window.addEventListener('resize', fitCards);
+new ResizeObserver(fitCards).observe(document.body);
 
-const saveAll = (cards) => shareCards(cards);
+function cardPreview(view, i, label) {
+  const frame = h('div', { class: 'card-frame', role: 'img', 'aria-label': label });
+  frame.append(view.make());
+  const btn = h('button', { class: 'ghost' }, 'Save image');
+  btn.onclick = () => shareCards([view], i, btn);
+  return h('section', { class: 'card' }, frame, btn);
+}
+
+const fileName = (view, i) => `popped-${RECAP_YEAR}-${String(i + 1).padStart(2, '0')}-${view.id}.png`;
+
+async function shareCards(views, start = 0, btn = $('#save-all')) {
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Saving…'; // DRAFT
+  try {
+    const files = [];
+    for (const [k, v] of views.entries()) files.push(await cardToFile(v, fileName(v, start + k)));
+    if (navigator.canShare?.({ files })) {
+      try { await navigator.share({ files, title: `My ${RECAP_YEAR} Popped` }); return; } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    for (const f of files) {
+      const a = h('a', { href: URL.createObjectURL(f), download: f.name });
+      document.body.append(a);
+      a.click();
+      a.remove();
+    }
+  } catch (err) {
+    console.error(err);
+    window.alert("Couldn't save the image. Check your connection and try again."); // DRAFT
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+
 
 // ---------- screens ----------
 function show(id) {
