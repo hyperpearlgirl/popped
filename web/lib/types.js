@@ -186,6 +186,11 @@ export const TYPES = [
   },
 ];
 
+// File-name form of a type's name: "¿Dónde está la biblioteca?" → "donde-esta-la-biblioteca".
+export function typeSlug(name) {
+  return String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 export const FALLBACK = {
   name: 'Ya Basic',
   text: 'You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this.',

@@ -148,6 +148,7 @@
 .pc-type .top .title { font-size: 96px; }
 .pc-type .top .accent { font-size: 128px; line-height: 0.98; color: #FFC2E0; }
 .pc-type .top p { margin: 0; font-size: 46px; line-height: 1.3; }
+.pc-type .type-art { position: absolute; left: 190px; top: 880px; width: 700px; height: 640px; }
 .pc-type .guy { position: absolute; left: 190px; top: 880px; width: 700px; } /* centered; the picture includes the kernels he tosses, so it is wider than he is */
 .pc-type .badges { position: absolute; left: 90px; right: 90px; bottom: 270px; display: flex; flex-wrap: wrap; gap: 14px; }
 .pc-type .badges span { font-size: 32px; font-weight: 600; background: rgba(255, 255, 255, 0.92); color: #2B0A3D; border-radius: 999px; padding: 10px 24px; }

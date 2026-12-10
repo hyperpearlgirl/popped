@@ -1,6 +1,7 @@
 // Popped app: upload → review → recap.
 
-import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES } from './lib/config.js';
+import { RECAP_YEAR, MIN_MOVIES_FOR_BEST_RESULTS, SPECIAL_SCREENING_TYPES, TYPE_ART } from './lib/config.js';
+import { TYPES, FALLBACK } from './lib/types.js';
 import { todayLocal, parseLooseDate, MONTH_NAMES, recapPeriod, PERIOD_MODES } from './lib/dates.js';
 import { parseAmcLines } from './lib/parsers/amc.js';
 import { looksLikeAmcWebHtml, parseAmcWebHtml, rowsToLines } from './lib/parsers/amc-web.js';
@@ -399,6 +400,12 @@ async function generate() {
   const map = recap.cards.theaters.map;
   if (map) map.base = await loadBasemap(mapView(map));
   if (state.sample) applySampleExtremes(recap, state.sample);
+  recap.typeArt = TYPE_ART || samplesEnabled();
+  if (state.sampleType) {
+    // Design check: show this type on the profile card (its real text if the tickets give one).
+    const t = [...recap.cards.yourType.allTypes, FALLBACK].find((x) => x.name === state.sampleType);
+    recap.cards.yourType.type = { name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
+  }
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));
@@ -501,6 +508,9 @@ async function init() {
 
   if (samplesEnabled()) {
     $('#samples').hidden = false;
+    $('#type-picker').hidden = false;
+    $('#sample-type').append(...[...TYPES, FALLBACK].map((t) => h('option', { value: t.name }, t.name)));
+    $('#sample-type').addEventListener('change', (ev) => { state.sampleType = ev.target.value; generate(); });
     for (const b of document.querySelectorAll('[data-sample]')) b.addEventListener('click', () => loadSample(b.dataset.sample));
     const pick = new URLSearchParams(location.search).get('sample');
     if (pick === 'short' || pick === 'long') return loadSample(pick);

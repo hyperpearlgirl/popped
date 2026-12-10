@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 44 tests passed as of Dec 10, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 45 tests passed as of Dec 10, 2026.
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -107,7 +107,7 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Figma Make (Dec 10):** the owner may clone the repo into Figma Make (Mac beta) and send edits back as pull requests. `npm run dev` (same as `serve`, honors `PORT`) is there for Make's `.figma/make` setup. Before working, check for open PRs from her and pull; keep the site build-free (no React, bundler, or npm packages in `web/`).
 
-**Design samples (Dec 10):** on a local preview (localhost, e.g. Figma Make or `npm run dev`) or with `?samples`, the start screen shows "Shortest text" / "Longest text" buttons; `?sample=short` or `?sample=long` jumps straight to the cards. `web/lib/samples.js` makes tickets from the real film and theater data (3 shortest titles at the shortest-named theater; 30 longest titles seen twice at the longest-named theaters near CityWalk, with special showings), then sets the name, type and badges to their shortest/longest (`applySampleExtremes`). Nothing is saved. The long sample shows the card 8 type text running into the popcorn guy, as of Dec 10.
+**Design samples (Dec 10):** on a local preview (localhost, e.g. Figma Make or `npm run dev`) or with `?samples`, the start screen shows "Shortest text" / "Longest text" buttons; `?sample=short` or `?sample=long` jumps straight to the cards. `web/lib/samples.js` makes tickets from the real film and theater data (3 shortest titles at the shortest-named theater; 30 longest titles seen twice at the longest-named theaters near CityWalk, with special showings), then sets the name, type and badges to their shortest/longest (`applySampleExtremes`). Nothing is saved. The long sample shows the card 8 type text running into the popcorn guy, as of Dec 10. **Type pictures (Dec 10):** each type has a slot for its own picture on the profile card, `web/type-art/<typeSlug>.svg` (17 placeholders, 700 × 640; `typeSlug()` in `types.js`; a test checks every type has one). `TYPE_ART` in `config.js` is false, so the live site still shows the popcorn guy; local previews always show the type pictures, and a "Show type" menu on the recap screen switches the profile card to any type. If her finished pictures use licensed Canva graphics, they belong in `popped-assets`, not `web/type-art/`.
 
 ## Open decisions (the code uses the default shown)
 

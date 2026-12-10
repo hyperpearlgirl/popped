@@ -398,3 +398,11 @@ test('TV screenings: two episodes per ticket, runtimes added, one showing each',
     globalThis.fetch = realFetch;
   }
 });
+
+test('every type has a picture file on the profile card', async () => {
+  const fs = await import('node:fs');
+  const { TYPES, FALLBACK, typeSlug } = await import('../web/lib/types.js');
+  assert.equal(typeSlug('¿Dónde está la biblioteca?'), 'donde-esta-la-biblioteca');
+  assert.equal(typeSlug("It's Better with Friends"), 'its-better-with-friends');
+  for (const t of [...TYPES, FALLBACK]) assert.ok(fs.existsSync(new URL(`../web/type-art/${typeSlug(t.name)}.svg`, import.meta.url)), t.name);
+});

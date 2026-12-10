@@ -6,6 +6,7 @@
 // Wording marked DRAFT below is mine, not the owner's.
 
 import { genrePlural } from './genres.js';
+import { typeSlug } from './types.js';
 import { MAP_W, MAP_H, mapView, project, basemapSvg } from './basemap.js';
 
 const A = (f) => `assets/${f}`;
@@ -256,7 +257,10 @@ function profile(recap, { animated }) {
       <span class="accent${longWord ? ' long' : ''}">${esc(y.type.name)}</span>
       <p>${esc(y.type.text)}</p>
     </div>
-    <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">
+    ${recap.typeArt
+      // One picture per type (web/type-art/<type>.svg); the placeholders are meant to be replaced.
+      ? `<img class="type-art" src="type-art/${typeSlug(y.type.name)}.svg" alt="">`
+      : `<img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">`}
     ${badges}
     ${foot}`);
 }

@@ -15,6 +15,11 @@ export const TMDB_BROWSER_KEY = '478c47937904706d66aa9053e7cb64ce';
 // looked up once per person.
 export const OMDB_BROWSER_KEY = '';
 
+// Each type gets its own picture on the profile card (web/type-art/<type>.svg, placeholders
+// for now). Off: the live site shows the dancing popcorn guy for every type. Local previews
+// (Figma Make, npm run dev) always show the type pictures so they can be designed.
+export const TYPE_ART = false;
+
 // Google Apps Script web app URL for missing-movie and missing-theater reports.
 // Leave empty to turn reports off.
 export const REPORT_URL = '';
