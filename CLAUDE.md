@@ -84,7 +84,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 ## What the owner still needs to do
 
-0. ~~Private graphics~~ Done Dec 9: `popped-assets` (private) holds the graphics, `ASSETS_TOKEN` is set, and the deploy copies them in (checked: upload 2.5 MB). The token expires on the date she picked; renew it then. Still open: make the design canvas private again (it shows the same graphics), and whether to rewrite history to drop commit 36d391e, which still has the graphics.
+0. ~~Private graphics~~ Done Dec 9: `popped-assets` (private) holds the graphics, `ASSETS_TOKEN` is set, and the deploy copies them in (checked: upload 2.5 MB). The token expires on the date she picked; renew it then. History rewritten Dec 10 (owner approved) with git filter-repo: `web/assets`, `scripts/debug`, and the temporary `rt-check.yml` are gone from every commit on main; commit hashes before that point changed. Still open: make the design canvas private again (it shows the same graphics).
 
 1. Finish the README setup checklist on GitHub:
    - Turn on Pages (source: GitHub Actions)
