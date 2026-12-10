@@ -17,7 +17,7 @@ import { sendReport } from './lib/report.js';
 import { liveLookup, liveLookupAvailable } from './lib/live.js';
 import { cardContents } from './lib/cards.js';
 import { cardViews } from './lib/card-views.js';
-import { isOdyssey, odysseyIn70mm } from './lib/badges.js';
+import { isOdyssey, odysseyIn70mm, at70mmTheater } from './lib/badges.js';
 import { loadBasemap, mapView } from './lib/basemap.js';
 import { cardToFile } from './lib/card-export.js';
 
@@ -240,8 +240,8 @@ function reviewRow(v) {
     filmNames ? h('div', { class: 'small' }, `→ ${filmNames}`) : null,
     h('div', { class: 'row-controls' },
       h('label', {}, h('input', { type: 'checkbox', checked: e.withCompany ?? v.withCompany, onchange: (ev) => update({ withCompany: ev.target.checked }) }), ' Seen with friends'),
-      // Only on The Odyssey: checked when the theater showed it in IMAX 70mm. DRAFT label.
-      (m.films ?? []).some((f) => isOdyssey(f))
+      // Only on The Odyssey at the four AMC IMAX 70mm theaters: checked, and people can untick it. DRAFT label.
+      (m.films ?? []).some((f) => isOdyssey(f)) && at70mmTheater(v, data.theaterIndex)
         ? h('label', {}, h('input', { type: 'checkbox', checked: odysseyIn70mm(v, data.theaterIndex, e), onchange: (ev) => update({ imax70: ev.target.checked }) }), ' IMAX 70mm')
         : null,
       h('label', {}, 'Special: ', specialSelect(e.specialType !== undefined ? e.specialType : v.specialType, (val) => update({ specialType: val || null }))),

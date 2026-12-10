@@ -190,12 +190,11 @@ test('badges: The Odyssey, 4+ films in one week, Kips Bay', async () => {
   const label = (entries, theaterIndex) => earnedBadges({ entries, theaterIndex }).find((x) => x.id === 'odyssey')?.label;
   assert.equal(label([at('Universal Cinema - an AMC Theatre')], index), 'As Nolan Truly Intended');
   assert.equal(label([at('AMC Lincoln Square 13')]), 'As Nolan Intended');
-  assert.equal(label([at('AMC Burbank 16', { imax70: true })]), 'As Nolan Intended');
   assert.equal(odyssey.earned({ entries: [at('Universal Cinema - an AMC Theatre')], theaterIndex: index }), true);
   assert.equal(odyssey.earned({ entries: [at('AMC Lincoln Square 13')] }), true);
   assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16')] }), false); // not a 70mm theater
   assert.equal(odyssey.earned({ entries: [at('AMC Lincoln Square 13', { imax70: false })] }), false); // unticked
-  assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16', { imax70: true })] }), true); // ticked by hand
+  assert.equal(odyssey.earned({ entries: [at('AMC Burbank 16', { imax70: true })] }), false); // only the four AMC 70mm theaters count
   assert.equal(odyssey.earned({ entries: [{ ...at('AMC Lincoln Square 13'), film: { id: 945801, title: "A Writer's Odyssey 2", releaseDate: '2025-10-01' } }] }), false);
 });
 

@@ -54,8 +54,8 @@ export const NOLAN = 'Christopher Nolan';
 export const ODYSSEY = { tmdbId: 1368337, title: 'The Odyssey', releaseDate: '2026-07-17' };
 
 // AMC theaters that showed The Odyssey in true IMAX 70mm film (IMAX's list of 25 US theaters,
-// July 2026; these are the AMC ones). A ticket here is checked as IMAX 70mm on the review
-// screen; people can uncheck it (or check it for another theater).
+// July 2026; these are the only AMCs, confirmed by the owner Dec 9). Odyssey tickets here get a
+// pre-checked "IMAX 70mm" box on the review screen that people can uncheck; no other theater counts.
 export const IMAX_70MM_THEATERS = [
   'AMC Lincoln Square 13',
   'AMC Metreon 16',

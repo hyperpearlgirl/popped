@@ -14,15 +14,17 @@ export function isOdyssey(film) {
   return normalizeTitle(film.title) === normalizeTitle(ODYSSEY.title) && (film.releaseDate ?? '').slice(0, 4) === ODYSSEY.releaseDate.slice(0, 4);
 }
 
-// Was this Odyssey viewing in IMAX 70mm? The review-screen box wins; otherwise yes if the
-// ticket says IMAX 70mm or the theater is one of the AMC IMAX 70mm theaters.
 const sameTheater = (theaterIndex, ticketName, listName) =>
   theaterKey((theaterIndex && findTheater(theaterIndex, ticketName)?.name) ?? ticketName) === theaterKey(listName);
 
-export function odysseyIn70mm(viewing, theaterIndex, edit = {}) {
-  if (edit.imax70 !== undefined) return !!edit.imax70;
-  if (viewing.tags?.formats?.includes('IMAX 70mm')) return true;
+// Only these four AMCs showed The Odyssey in IMAX 70mm (owner, Dec 9), so only tickets
+// there count; the review-screen box (shown only for them) can untick it.
+export function at70mmTheater(viewing, theaterIndex) {
   return IMAX_70MM_THEATERS.some((t) => sameTheater(theaterIndex, viewing.theater, t));
+}
+
+export function odysseyIn70mm(viewing, theaterIndex, edit = {}) {
+  return at70mmTheater(viewing, theaterIndex) && edit.imax70 !== false;
 }
 
 const odyssey70 = ({ entries, theaterIndex }) =>
