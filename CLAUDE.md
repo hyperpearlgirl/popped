@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - The history was squashed into one fresh commit on Dec 8, 2026 ("Popped: first upload"). Check `git log` for anything newer.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 41 tests passed as of Dec 9, 2026 (late).
+- Run `npm test` (Node 22, built-in test runner) before every push. All 42 tests passed as of Dec 9, 2026 (late).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -45,6 +45,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/parsers/amc-app.js` | Reads the AMC app's ticket list from screenshot OCR (tuned on the owner's 12 real screenshots, Dec 10). |
 | `web/lib/parsers/amc.js` | Generic ticket text reader; the fallback for PDFs and images that aren't the app list. |
 | `web/lib/ocr.js`, `web/lib/pdf.js` | Tesseract.js and pdf.js, loaded from jsDelivr only when needed. |
+| `web/lib/basemap.js` | Hot Spots map: centering, zoom, loading `web/data/basemap/` tiles, drawing land/water/roads. |
 | `web/lib/live.js` | Live TMDB lookups for films not in the data file. |
 | `web/lib/prefill.js` | Fills the "Input it yourself" form from screenshots of Wikipedia or Rotten Tomatoes. |
 | `web/data/` | Files the site downloads: `films.json` (rebuilt weekly), `screen-unseen.json`, `theaters.json`, `brands.json`. |
@@ -81,7 +82,7 @@ The review screen has a "What was read from each file" section that shows the ra
 
 **Cards and site look (Dec 9, 2026):** the site now draws Design D for every card (cover first) and the upload/review/recap screens use the same colors and fonts. Checked in headless Chrome with the owner's real saved pages: 9 cards, all saved as 1080 × 1920 PNGs, no errors. The owner will change the designs before beta testing.
 
-**Still a placeholder:** the Hot Spots map is dots on a cream panel (home in the middle, zoomed to fit, labels skipped when they'd overlap). The plan is Natural Earth data drawn in the browser, centered on the home theater, 25-mile radius.
+**Hot Spots map (Dec 9, 2026):** centered on the most-visited theater, with the 4 closest other theaters the user went to, zoomed to fit (`mapView()` in `basemap.js`); the rest go in "+N farther away." Under it is a very simple map from Natural Earth 1:10m (public domain): land, lakes, state lines, highways. `scripts/build-basemap.mjs` (run by hand; downloads go to the git-ignored `data/cache/naturalearth/`) writes `web/data/basemap/`: 2° × 2° tiles within 2 tiles of any AMC theater (~377 files, ~950 KB total, 1–14 KB each; a city view loads 1–4 of them) and `us.json` (58 KB) for views wider than about 6 tiles. `app.js` loads the tiles before drawing the cards; if they fail, the theaters show on a plain panel. Checked in headless Chrome for LA, Manhattan, and LA + NYC, including the saved PNG.
 
 ## What the owner still needs to do
 
@@ -100,7 +101,6 @@ The review screen has a "What was read from each file" section that shows the ra
 ## Suggested next tasks, in order
 
 1. Check the app reader on other phones (iPhone, smaller Androids) when testers send screenshots; the crop is in widths, so it should carry over.
-3. Build the theater map.
 4. Swap in the owner's revised designs (`cards.css`, `card-views.js`) when she sends them.
 
 **Slimmed down (Dec 10, owner asked for "as lightweight as possible"):** removed OMDb, the standalone Screen Unseen script (`build-screen-unseen.mjs`; the data build already makes the JSON, but new CSV rows no longer get TMDB IDs filled in automatically, so add `tmdb_id` by hand or the site matches by title), unused helpers (`toCsv`, `sameTheater`, `SITE_ADDRESS`), unused film fields (poster, imdbId, genreSource), and theater fields (city, source; coordinates rounded to 4 decimals). Site data files are written compact. Pictures went from 2.1 MB to 0.84 MB. Kept on purpose: tests, docs, the build cache, and every user-facing feature.

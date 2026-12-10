@@ -5,3 +5,6 @@ node_modules/
 
 # Licensed graphics live in the private hyperpearlgirl/popped-assets repo; the deploy copies them in.
 web/assets/
+
+# Natural Earth downloads for scripts/build-basemap.mjs (large; only the built tiles are kept)
+data/cache/naturalearth/

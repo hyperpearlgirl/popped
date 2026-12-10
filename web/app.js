@@ -17,6 +17,7 @@ import { sendReport } from './lib/report.js';
 import { liveLookup, liveLookupAvailable } from './lib/live.js';
 import { cardContents } from './lib/cards.js';
 import { cardViews } from './lib/card-views.js';
+import { loadBasemap, mapView } from './lib/basemap.js';
 import { cardToFile } from './lib/card-export.js';
 
 const today = todayLocal();
@@ -385,6 +386,9 @@ async function generate() {
     today,
   });
   for (const name of recap.cards.theaters.missingTheaters) sendReport({ kind: 'theater', theater: name });
+  // The simple map under Hot Spots (a few small files for the area around the home theater).
+  const map = recap.cards.theaters.map;
+  if (map) map.base = await loadBasemap(mapView(map));
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));

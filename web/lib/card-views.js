@@ -6,6 +6,7 @@
 // Wording marked DRAFT below is mine, not the owner's.
 
 import { genrePlural } from './genres.js';
+import { MAP_W, MAP_H, mapView, project, basemapSvg } from './basemap.js';
 
 const A = (f) => `assets/${f}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -97,16 +98,15 @@ function fill(recap) {
 // ---------- 4 · Hot Spots ----------
 const shortTheater = (name) => String(name).replace(/^AMC\s+(DINE-IN\s+)?/i, '');
 
-// Simple map: home theater in the middle, dots for the other theaters within the map
-// radius (25 miles), zoomed to fit them. (The real map with roads and coast comes later.)
+// The map: home theater in the middle, dots for the 4 closest other theaters, zoomed to fit,
+// over a very simple map (land, water, state lines, highways; see basemap.js).
 function mapSvg(map, home) {
-  const W = 900, H = 600, R = 250;
-  const c = map.center;
-  const lonMiles = 69.17 * Math.cos((c.lat * Math.PI) / 180);
-  // Zoom to fit the theaters that are on the map (at least 5 miles across).
-  const off = map.theaters.map((t) => ({ t, dx: (t.location.lon - c.lon) * lonMiles, dy: (t.location.lat - c.lat) * 69.17 }));
-  const radiusMiles = Math.max(5, ...off.map((o) => Math.hypot(o.dx, o.dy))) * 1.1;
-  const pts = off.map(({ t, dx, dy }) => ({ ...t, x: W / 2 + (dx / radiusMiles) * R, y: H / 2 - (dy / radiusMiles) * R, home: t.name === home.name }));
+  const W = MAP_W, H = MAP_H;
+  const view = mapView(map);
+  const pts = map.theaters.map((t) => {
+    const [x, y] = project(view, t.location.lon, t.location.lat);
+    return { ...t, x, y, home: t.name === home.name };
+  });
   const maxV = Math.max(1, ...pts.map((p) => p.visits));
   const blobs = pts.map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(30 + 70 * Math.sqrt(p.visits / maxV)).toFixed(1)}" fill="#FF8FC7" fill-opacity="0.35"/>`).join('');
   // Labels: try right, left, above, below; skip a label that would overlap another.
@@ -126,14 +126,16 @@ function mapSvg(map, home) {
     const spot = options.find((b) => !hit(b)) ?? (p.home ? options[0] : null);
     if (!spot) continue;
     boxes.push(spot);
+    // A light backing keeps labels readable over roads and water.
+    labels.push(`<rect x="${(spot.x - 6).toFixed(1)}" y="${(spot.y - 1).toFixed(1)}" width="${w + 12}" height="${h + 4}" rx="8" fill="#FFF3DB" fill-opacity="0.85"/>`);
     labels.push(`<text x="${spot.x.toFixed(1)}" y="${(spot.y + 23).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="25" font-weight="${p.home ? 600 : 500}" fill="#1B1240">${esc(text)}</text>`);
   }
   const dots = pts.map((p) => p.home
     ? `<image href="${A('bucket-full.webp')}" x="${(p.x - 22).toFixed(1)}" y="${(p.y - 30).toFixed(1)}" width="44" height="53"/>`
     : `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="#F72585" stroke="#FFF3DB" stroke-width="3"/>`).join('');
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${basemapSvg(view, map.base)}
     ${blobs}
-    <circle cx="${W / 2}" cy="${H / 2}" r="${R}" fill="none" stroke="#1B1240" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="10 12"/>
     ${dots}${labels.join('')}
   </svg>`;
 }

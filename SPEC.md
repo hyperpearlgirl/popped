@@ -125,7 +125,7 @@ Within a card, a section with nothing to show is hidden. A whole card is shown u
 
 ### 4. Hot Spots
 
-- **Map:** simple styled map (coastline, shaded city areas, major highways, theater labels), drawn in the browser from Natural Earth data (public domain, no credit needed). Not a street map. Centered on the user's top theater. Theaters more than 25 miles from it are left off, with a note like "+2 farther away."
+- **Map:** very simple map (land, water, state lines, highways) drawn in the browser from Natural Earth data (public domain, no credit needed). Not a street map. Centered on the user's most-visited theater, showing it plus the 4 theaters the user went to that are closest to it, zoomed to fit (owner, Dec 9, 2026). Any others are counted in a note like "+2 farther away." Map data: `web/data/basemap/` (2° tiles near AMC theaters, plus a whole-country file for wide views), built by `scripts/build-basemap.mjs`.
 - Top 3 theaters with visit counts
 - Biggest distance (as the crow flies) between the home theater and another theater attended. Shown only if 25+ miles.
 - **Home theater** = most viewings; ties go to the most recent visit.

@@ -3,7 +3,7 @@
 import { aListWeekStart, addDays, daysBetween, monthOf, weekday, WEEKDAY_NAMES, MONTH_NAMES } from './dates.js';
 import { theaterKey, findTheater, milesBetween } from './geo.js';
 import { genreLine } from './genres.js';
-import { MAP_RADIUS_MILES, FAR_THEATER_MIN_MILES, THRESHOLDS } from './config.js';
+import { MAP_THEATERS, FAR_THEATER_MIN_MILES, THRESHOLDS } from './config.js';
 
 // Sort by count (high first), then most recently seen.
 const byCountThenRecent = (a, b) => b.count - a.count || b.lastSeen.localeCompare(a.lastSeen);
@@ -161,16 +161,21 @@ export function theaterStats(entries, theaterIndex) {
   const home = ranked[0] ?? null;
   const missing = ranked.filter((r) => !r.location).map((r) => r.name);
   let farthest = null;
-  const onMap = [];
+  let onMap = [];
   let fartherCount = 0;
   if (home?.location) {
+    // The map: the most-visited theater in the middle, plus the 4 theaters the user went to
+    // that are closest to it (owner, Dec 9).
+    const others = [];
     for (const r of ranked) {
-      if (!r.location) continue;
+      if (!r.location || r === home) continue;
       const miles = milesBetween(home.location, r.location);
-      if (miles <= MAP_RADIUS_MILES) onMap.push({ ...r, miles });
-      else fartherCount++;
-      if (r !== home && miles >= FAR_THEATER_MIN_MILES && (!farthest || miles > farthest.miles)) farthest = { name: r.name, miles: Math.round(miles) };
+      others.push({ ...r, miles });
+      if (miles >= FAR_THEATER_MIN_MILES && (!farthest || miles > farthest.miles)) farthest = { name: r.name, miles: Math.round(miles) };
     }
+    others.sort((a, b) => a.miles - b.miles);
+    onMap = [{ ...home, miles: 0 }, ...others.slice(0, MAP_THEATERS - 1)];
+    fartherCount = Math.max(0, others.length - (MAP_THEATERS - 1));
   }
   return {
     home,

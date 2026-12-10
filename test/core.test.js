@@ -320,3 +320,22 @@ test('tickets dated after today are upcoming and left out of the recap', async (
   assert.equal(v.find((x) => x.date === '2026-12-16').upcoming, true);
   assert.equal(v.find((x) => x.date === '2026-12-08').upcoming, false);
 });
+
+test('Hot Spots map: the most-visited theater plus the 4 closest others', async () => {
+  const { theaterStats } = await import('../web/lib/stats.js');
+  const { mapView, project, MAP_W, MAP_H } = await import('../web/lib/basemap.js');
+  const spots = [['Home 1', 34, -118, 5], ['Near 2', 34.01, -118, 1], ['Near 3', 34.02, -118, 1], ['Near 4', 34.03, -118, 1], ['Near 5', 34.04, -118, 1], ['Far 6', 40, -74, 3]];
+  const index = buildTheaterIndex(spots.map(([name, lat, lon]) => ({ name, lat, lon })));
+  const entries = [];
+  let n = 0;
+  for (const [name, , , k] of spots) for (let i = 0; i < k; i++) entries.push({ viewing: { key: String(n++) }, theater: name, date: '2026-05-01' });
+  const { map } = theaterStats(entries, index);
+  assert.deepEqual(map.theaters.map((t) => t.name), ['Home 1', 'Near 2', 'Near 3', 'Near 4', 'Near 5']);
+  assert.equal(map.fartherCount, 1);
+  const view = mapView(map);
+  assert.deepEqual(project(view, -118, 34).map(Math.round), [MAP_W / 2, MAP_H / 2]);
+  for (const t of map.theaters) {
+    const [x, y] = project(view, t.location.lon, t.location.lat);
+    assert.ok(x >= 0 && x <= MAP_W && y >= 0 && y <= MAP_H, t.name);
+  }
+});
