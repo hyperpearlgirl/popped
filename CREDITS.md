@@ -6,10 +6,8 @@ Third-party pieces used in Popped and the licenses they come under. The site foo
 
 Owner's wording (Dec 10, 2026), shown as is in the site footer:
 
-- place by Rusma Ratri Handini from [Noun Project](https://thenounproject.com/browse/icons/term/place/) (CC BY 3.0)
 - movie ticket by Three Six Five from [Noun Project](https://thenounproject.com/browse/icons/term/movie-ticket/) (CC BY 3.0)
 - hourglass by Leonardo Henrique Martini from [Noun Project](https://thenounproject.com/browse/icons/term/hourglass/) (CC BY 3.0)
-- Award by Adrien Coquet from [Noun Project](https://thenounproject.com/browse/icons/term/award/) (CC BY 3.0)
 
 Free Noun Project icons need this credit wherever they're used; icons bought with Noun Project Pro need none. The ticket and hourglass files are in `popped-assets/library/noun-project/` and the Figma library.
 
