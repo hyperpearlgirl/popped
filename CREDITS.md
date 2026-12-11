@@ -2,18 +2,9 @@
 
 Third-party pieces used in Popped and the licenses they come under. The site footer (`web/index.html`) shows the credits that the licenses require; keep both in step.
 
-## Icons (Noun Project, CC BY 3.0)
+## Icons
 
-Owner's wording (Dec 10, 2026):
-
-- sparkle by Sunrise from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
-- sparkle by Yaumil Fadhilah from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
-- shiny by Artna from [Noun Project](https://thenounproject.com/browse/icons/term/shiny/) (CC BY 3.0)
-- shiny by Bwaaraa from [Noun Project](https://thenounproject.com/browse/icons/term/shiny/) (CC BY 3.0)
-- sparkle by Titik Kornia Sari from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
-- sparkle by BnB Studio from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
-
-Free Noun Project icons need this credit wherever they're used (the site footer covers the site and saved cards). Icons bought with Noun Project Pro need no credit.
+None in use right now (the owner removed the Noun Project sparkle and shiny icons, Dec 10, 2026). Free Noun Project icons need a credit like "Icon Name by Creator Name from Noun Project (CC BY 3.0)" in the site footer and here; icons bought with Noun Project Pro need none.
 
 ## Data and services
 
