@@ -55,6 +55,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `scripts/` | Data build (TMDB, Wikidata, Rotten Tomatoes), theaters builder, map tiles builder, reports-to-pull-request job, local server. |
 | `apps-script/` | Google Apps Script for anonymous missing-movie reports, with setup steps. |
 | `.github/workflows/` | Tests, Pages deploy (copies in the private graphics), weekly data build, daily reports, theaters build. |
+| `CREDITS.md` | Third-party credits (Noun Project icons, data, fonts). Keep it in step with the site footer in `web/index.html`, which shows the credits licenses require. |
 | `LICENSE` | PolyForm Noncommercial 1.0.0 for code. Designs and copy are all rights reserved. Third-party data stays under its owners' terms. |
 
 ## Status
