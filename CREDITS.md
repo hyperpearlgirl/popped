@@ -8,6 +8,9 @@ Owner's wording (Dec 10, 2026):
 
 - sparkle by Sunrise from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
 - sparkle by Yaumil Fadhilah from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
+- shiny by Artna from [Noun Project](https://thenounproject.com/browse/icons/term/shiny/) (CC BY 3.0)
+- shiny by Bwaaraa from [Noun Project](https://thenounproject.com/browse/icons/term/shiny/) (CC BY 3.0)
+- sparkle by Titik Kornia Sari from [Noun Project](https://thenounproject.com/browse/icons/term/sparkle/) (CC BY 3.0)
 
 Free Noun Project icons need this credit wherever they're used (the site footer covers the site and saved cards). Icons bought with Noun Project Pro need no credit.
 
