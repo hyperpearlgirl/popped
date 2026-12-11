@@ -42,7 +42,8 @@ jobs:
           path: web/assets
       - name: Keep only the graphics
         if: steps.assets.outputs.ok == 'true'
-        run: rm -rf web/assets/.git web/assets/.github
+        # library/ holds the owner's design-only Canva elements (for Figma); never publish it.
+        run: rm -rf web/assets/.git web/assets/.github web/assets/library web/assets/README.md
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
