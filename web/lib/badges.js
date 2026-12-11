@@ -79,7 +79,7 @@ export const BADGES = [
     label: 'The Ringleader',
     // Qualified for The Ringleader type but another type won (owner, Dec 9).
     earned({ type, allTypes }) {
-      return !!allTypes?.find((t) => t.name === 'The Ringleader')?.qualifies && type?.name !== 'The Ringleader';
+      return !!allTypes?.find((t) => t.id === 'the-ringleader')?.qualifies && type?.id !== 'the-ringleader';
     },
   },
   {

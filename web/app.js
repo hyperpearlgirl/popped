@@ -404,7 +404,7 @@ async function generate() {
   if (state.sampleType) {
     // Design check: show this type on the profile card (its real text if the tickets give one).
     const t = [...recap.cards.types.allTypes, FALLBACK].find((x) => x.name === state.sampleType);
-    recap.cards.types.type = { name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
+    recap.cards.types.type = { id: t?.id, name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
   }
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.

@@ -93,23 +93,22 @@ async function loadSample(kind, extra = '') {
 }
 
 const TYPE_TEXT = {
-  'A-List Legend': 'You saw 4+ movies in 8 different weeks. We salute you.',
-  'First in Line': 'You saw 12 movies early or on opening weekend.',
+  'An A-List Legend': 'You saw 4+ movies in 8 different weeks. We salute you.',
+  'First in Line Fan': 'You saw 12 movies early or on opening weekend.',
   'A24 Cult Member': 'You saw 10 A24 screenings this year.',
-  "It's Better with Friends": 'You saw 50% of your movies as part of an entourage (or bought extra tickets).',
+  'Better with Company': 'You saw 50% of your movies as part of an entourage (or bought extra tickets).',
   'The Ringleader': 'You placed 6 Entourage orders, 3x as many as anyone else.',
-  'I Like What I Like': 'You saw 2 movies 3 or more times.',
+  'I Like What I Like, Man': 'You saw 2 movies 3 or more times.',
   'The Gambler': 'You saw 3 Screen Unseen movies.',
-  'The Way Nolan Intended': 'You saw 3 Christopher Nolan screenings.',
   'Better than the Book': 'You saw 4 movies based on books.',
   '¿Dónde está la biblioteca?': 'You saw 5 movies with subtitles.',
-  'No Plebeians, thanks': 'You rented out an entire theater once.',
-  "There's No Place Like Home": 'You saw 70% of your movies at AMC Burbank 16.',
+  'Free From the Riffraff': 'You rented out an entire theater once.',
+  'No Place Like Home': 'You saw 70% of your movies at AMC Burbank 16.',
   'HAGS': '60% of your movies were in May, June, July, and August.',
   'Keeping it Clean': '60% of your movies were rated G or PG.',
-  'Accessibility Rocks!': 'You saw 3 sensory-friendly or open caption screenings.',
-  'I Want That Giftcard': "You've earned $50 to spend at the Focus Features shop. Get that extra $50 by seeing Robert Eggers' lighthearted Christmas film, Werwulf.",
-  'Ya Basic': 'You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this.',
+  'Accessibility Queen': 'You saw 3 sensory-friendly or open caption screenings.',
+  'Focused on that Credit': "You've earned $50 to spend at the Focus Features shop. Get that extra $50 by seeing Robert Eggers' lighthearted Christmas film, Werwulf.",
+  'A Simple Film Enjoyer': 'You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this.',
 };
 const docs = {};
 for (const kind of ['short', 'long']) {

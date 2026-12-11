@@ -176,28 +176,26 @@ Each type has a threshold. The app picks the type the user exceeds by the most (
 
 | Type | Text | Qualifies at |
 | :---- | :---- | :---- |
-| A-List Legend | You saw 4+ movies in ## different weeks. We salute you. | 8+ weeks (A-List only) |
-| First in Line | You saw # movies early or on opening weekend. | 40%+ of films |
+| An A-List Legend | You saw 4+ movies in ## different weeks. We salute you. | 8+ weeks (A-List only) |
+| First in Line Fan | You saw # movies early or on opening weekend. | 40%+ of films |
 | A24 Cult Member | You saw ## A24 screenings this year. | 10+ A24 viewings |
-| It's Better with Friends | You saw ##% of your movies as part of an entourage (or bought extra tickets). | 50%+ with company |
+| Better with Company | You saw ##% of your movies as part of an entourage (or bought extra tickets). | 50%+ with company |
 | The Ringleader | *(DRAFT)* You placed ## Entourage orders, #x as many as anyone else. *(DRAFT, nobody else ordered: You placed all ## Entourage orders.)* | The user placed 3x as many Entourage orders as whoever placed the next most (owner, Dec 9); with nobody else, 3+ orders. Only the AMC app screenshots show who placed an order. The user's name on orders is picked on the review screen (preselected by first name). |
-| I Like What I Like | You saw ## movies 3 or more times. | 2+ movies seen 3+ times |
+| I Like What I Like, Man | You saw ## movies 3 or more times. | 2+ movies seen 3+ times |
 | The Gambler | You saw # Screen Unseen movies. *(wording adjusts: Screen / Scream / Screen and Scream)* | 3+ Unseens |
-| The Way Nolan Intended | You saw # Christopher Nolan screenings. | 3+ viewings of Nolan films |
 | Better than the Book | You saw # movies based on books. | 4+ films based on a book |
 | ¿Dónde está la biblioteca? | You saw # movies with subtitles. | 5+ films seen in a language other than English |
-| No Plebeians, thanks | You rented out an entire theater # times. | 1+ private theater rental |
-| There's No Place Like Home | You saw ##% of your movies at [theater]. | 70%+ at one theater |
+| Free From the Riffraff | You rented out an entire theater # times. | 1+ private theater rental |
+| No Place Like Home | You saw ##% of your movies at [theater]. | 70%+ at one theater |
 | HAGS | ##% of your movies were in May, June, July, and August. | Over 50% of viewings |
 | Keeping it Clean | ##% of your movies were rated G or PG. | 60%+ of viewings |
-| Accessibility Rocks! | You saw # sensory-friendly or open caption screenings. | 3+ such viewings **(default threshold)** |
-| I Want That Giftcard | Depends on whether they've seen Werwulf (see below). | Saw The Uprising, Sense and Sensibility, and Elsinore |
+| Accessibility Queen | You saw # sensory-friendly or open caption screenings. | 3+ such viewings **(default threshold)** |
+| Focused on that Credit | Depends on whether they've seen Werwulf (see below). | Saw The Uprising, Sense and Sensibility, and Elsinore |
 
 Rules:
 
 - **A24 viewings** = viewings of films that match A24 under the brand list rules (production company or US distributor, fixed by the brand override file). Repeat viewings of the same film each count. Re-releases of older A24 films count. (This is an exception to the per-film rule used for brands on the Faves card.)
-- **Text column** for the types from The Way Nolan Intended down is draft copy for the owner to revise.
-- **The Way Nolan Intended:** all viewings of films directed by Christopher Nolan (TMDB director), across any number of his films. Repeat viewings and re-releases of older Nolan films count. Score = Nolan viewings ÷ 3.
+- **Text column** for the types from Better than the Book down is draft copy for the owner to revise.
 - **Better than the Book:** distinct films with the TMDB keyword "based on novel or book" (fixed by the override file). Each film counts once.
 - **¿Dónde está la biblioteca?:** films the user saw in a language other than English, i.e., with subtitles. Each film counts once.
   - A film counts if its main language (TMDB original language) isn't English, unless the ticket says the showing was dubbed (e.g., "Dubbed," "English Dub").
@@ -205,13 +203,13 @@ Rules:
   - English-language films with some foreign-language scenes don't count.
   - The override file can fix films where TMDB's language is wrong.
   - "Open Caption" showings are English captions, not translation, and don't count.
-- **No Plebeians, thanks:** counts tickets marked as a private theater rental. Detected from the ticket text if AMC's history shows rentals (to be confirmed from samples); users can also pick "Private rental" as the special screening type on the review screen.
+- **Free From the Riffraff** (was No Plebeians, thanks)**:** counts tickets marked as a private theater rental. Detected from the ticket text if AMC's history shows rentals (to be confirmed from samples); users can also pick "Private rental" as the special screening type on the review screen.
 - **Burbank Holy Trinity** and **Thanks for the memories** are no longer types; they became badges on card 9 (Dec 9, 2026).
 - **HAGS:** viewings dated May 1 through August 31.
 - **Keeping it Clean:** uses the film's US rating (TMDB US certification; the Screen Unseen list's rating as a backup). Viewings of unrated films are left out of the percentage.
-- **First in Line** is per film: films with at least one viewing that was early or on opening weekend, divided by all distinct films seen. Repeat viewings don't add to either number.
-- **Accessibility Rocks!:** viewings whose ticket title includes a Sensory Friendly or Open Caption tag (recorded during title cleaning). Each viewing counts.
-- **I Want That Giftcard:** based on the fall 2026 AMC & Focus Features Passport promo (3 films = $50, 4 films = $100 in Focus Features Shop rewards).
+- **First in Line Fan** is per film: films with at least one viewing that was early or on opening weekend, divided by all distinct films seen. Repeat viewings don't add to either number.
+- **Accessibility Queen** (was Accessibility Rocks!)**:** viewings whose ticket title includes a Sensory Friendly or Open Caption tag (recorded during title cleaning). Each viewing counts.
+- **Focused on that Credit** (was I Want That Giftcard)**:** based on the fall 2026 AMC & Focus Features Passport promo (3 films = $50, 4 films = $100 in Focus Features Shop rewards).
   - **Uses all of the user's tickets,** not just the recap period, so Werwulf (Dec 25) counts for people who picked December through November. (Decided Dec 8, 2026.)
   - **Screen Unseen viewings don't count** toward this type (e.g., Sense and Sensibility was Screen Unseen #98 on Oct 5, 2026, and AMC didn't count it for the Passport). Those viewings still count as the film everywhere else.
   - **Qualifies only if** the user saw The Uprising (Sept 11, 2026), Sense and Sensibility (Oct 16, 2026; not the 1995 film), and Elsinore (Nov 20, 2026). Matched by TMDB ID. Anyone missing one of those three doesn't qualify.
@@ -222,7 +220,7 @@ Rules:
 
 - **Opening weekend** = from the day before the film's US release date through the first Sunday on or after it (TMDB US theatrical date). This covers Thursday previews and also films that open on a Wednesday. Early access and Screen Unseen screenings before release count. Re-releases don't count, which happens on its own because their tickets fall long after the original release date.
 - Repeating a stat from another card (e.g., "with company") is fine.
-- **Fallback:** if no type qualifies, the user gets **Ya Basic**, with the text: "You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this."
+- **Fallback:** if no type qualifies, the user gets **A Simple Film Enjoyer** (was Ya Basic), with the text: "You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this."
 
 ---
 
@@ -381,8 +379,8 @@ Work that doesn't depend on card designs comes first.
 
 ### Decisions needed (the code uses the default until decided)
 
-1. **Types that can't score much above 1.** The Way Nolan Intended, No Plebeians, and I Want That Giftcard still rarely win under ratio scoring. Burbank and Kips Bay moved to badges instead (Dec 9). **(default: no change for the rest)**
-2. **Accessibility Rocks! threshold.** **(default: 3+ viewings)**
+1. **Types that can't score much above 1.** Free From the Riffraff and Focused on that Credit still rarely win under ratio scoring. Burbank and Kips Bay moved to badges instead (Dec 9). **(default: no change for the rest)**
+2. **Accessibility Queen threshold.** **(default: 3+ viewings)**
 3. **Recap period labels.** The two choices currently read "January through December 2026" and "December 2025 through November 2026" (draft copy).
 
 ### Decided
@@ -390,12 +388,14 @@ Work that doesn't depend on card designs comes first.
 - **Spelling:** "No Plebeians, thanks" (Dec 9, 2026).
 - **Card numbers and slugs (owner, Dec 10, 2026):** 01 title (the cover), 02 intro, 03 calendar, 04 streaks, 05a theaters (map, several theaters), 05b theater-fan (#1 Fan, one theater), 06 faves, 07 genres, 08 special, 09 types. A recap shows 5a or 5b, not both. Used for card ids, saved file names (fixed numbers, e.g. popped-2026-05a-theaters.png), recap keys, styles, and the Figma file.
 - **Badges on card 9:** Burbank Trinity, As Nolan Intended (The Odyssey in IMAX 70mm; "As Nolan Truly Intended" at Universal CityWalk), Saw 4+ films in one week, Saw a movie outside CA and NY (draft label), The Ringleader (qualified for the type but another type won), Went to the Kips Bay AMC before it closed (Dec 9, 2026).
-- **The Ringleader vs. It's Better with Friends:** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
+- **The Ringleader vs. Better with Company (was It's Better with Friends):** when both qualify, The Ringleader takes Friends' place with the higher of the two scores (owner, Dec 9, 2026).
 - **Live TMDB lookups:** yes, with OMDb as the fallback. Separate browser keys go in the site code (see "Live lookups" under Backend).
 - **Double features and marathons:** each film counts as a movie; the ticket counts as one special screening.
 - **Card 2 (Kernels of Truth):** a 2×6 month grid and a day-of-week grid replace the calendar heat map (Dec 9, 2026).
 - **A24 type:** "A24 Cult Member," qualifies at 10+ A24 viewings (repeats count).
-- **Fallback type:** "Ya Basic," with fixed text (see Moviegoer types). It no longer uses the top-genre line.
-- **Type order (for ties):** A-List Legend, First in Line, A24 Cult Member, It's Better with Friends, The Ringleader (added Dec 9, 2026; spot is a placeholder), I Like What I Like, The Gambler, The Way Nolan Intended, Better than the Book, ¿Dónde está la biblioteca?, No Plebeians thanks, There's No Place Like Home, HAGS, Keeping it Clean, Accessibility Rocks!, I Want That Giftcard (first three Passport films required; text depends on Werwulf); Ya Basic is the fallback. Fancy Pants was removed.
-- **Seen with company** now appears only in the "It's Better with Friends" type text (dropped from card 1 on Dec 9, 2026). It still matters for that type, so the review screen keeps its checkbox.
+- **Fallback type:** "A Simple Film Enjoyer" (was "Ya Basic"), with fixed text (see Moviegoer types). It no longer uses the top-genre line.
+- **Type order (for ties):** An A-List Legend, First in Line Fan, A24 Cult Member, Better with Company, The Ringleader (added Dec 9, 2026; spot is a placeholder), I Like What I Like, Man, The Gambler, Better than the Book, ¿Dónde está la biblioteca?, Free From the Riffraff, No Place Like Home, HAGS, Keeping it Clean, Accessibility Queen, Focused on that Credit; fallback A Simple Film Enjoyer.
+- **Type names (owner, Dec 10, 2026, from her Figma edits):** A-List Legend → An A-List Legend; First in Line → First in Line Fan; It's Better with Friends → Better with Company; I Like What I Like → I Like What I Like, Man; No Plebeians, thanks → Free From the Riffraff; There's No Place Like Home → No Place Like Home; Accessibility Rocks! → Accessibility Queen; I Want That Giftcard → Focused on that Credit; Ya Basic → A Simple Film Enjoyer. Code uses each type's fixed `id` (the old name's slug), so names can change without breaking anything; type pictures are `web/type-art/<id>.svg`.
+- **The Way Nolan Intended is no longer a type** (owner, Dec 10, 2026): Nolan is a badge only (As Nolan Intended / As Nolan Truly Intended).
+- **Seen with company** now appears only in the "Better with Company" type text (dropped from card 1 on Dec 9, 2026). It still matters for that type, so the review screen keeps its checkbox.
 - **Genres** have their own card (6), after Faves. Removed from card 2 and the Faves card.

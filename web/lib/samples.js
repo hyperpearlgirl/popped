@@ -76,13 +76,14 @@ const laterOf = (a, b, today) => {
 export function applySampleExtremes(recap, kind) {
   const y = recap.cards.types;
   if (kind === 'short') {
-    y.type = { name: 'HAGS', text: 'Hi.' };
+    y.type = { id: 'hags', name: 'HAGS', text: 'Hi.' };
     y.badges = [];
   } else {
     // The type with the longest text, shown with its own text (owner, Dec 10: a name and text
     // from different types made no sense). Every type with every name length is in Figma.
     y.type = {
-      name: 'I Want That Giftcard',
+      id: 'i-want-that-giftcard',
+      name: 'Focused on that Credit',
       text: "You've earned $50 to spend at the Focus Features shop. Get that extra $50 by seeing Robert Eggers' lighthearted Christmas film, Werwulf.",
     };
     y.badges = [

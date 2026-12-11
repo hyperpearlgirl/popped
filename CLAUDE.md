@@ -7,7 +7,7 @@ Read this before working on the repo. Update it when status or decisions change.
 - Repo: **hyperpearlgirl/popped** (public). Push straight to `main` (the owner chose this).
 - **SPEC.md** in the repo is the source of truth for the app. Read it, the README, and `web/lib/config.js` before making changes.
 - Check `git log` and open pull requests (she may send edits from Figma Make) before starting.
-- Run `npm test` (Node 22, built-in test runner) before every push. All 46 tests passed as of Dec 10, 2026.
+- Run `npm test` (Node 22, built-in test runner) before every push. All 46 tests passed as of Dec 10, 2026 (evening).
 - To check the site in a browser: `npm run serve` (port 8080, or set `PORT`). A headless Chrome check with sample tickets injected into IndexedDB worked well last time.
 
 - **Never delete film or theater information used to build the cards** (owner, Dec 10): `web/data/films.json`, `web/data/theaters.json`, `web/data/screen-unseen.json`, `web/data/brands.json`, `data/cache/films.json`, `data/amc-theaters-list.csv`, `data/theaters-manual.json`, `data/screen-unseen.csv`, `data/overrides/`, and any field in them that the cards or matching use. When slimming, ask first.
@@ -34,7 +34,7 @@ A Wrapped-style yearly recap for AMC moviegoers. Users upload screenshots or PDF
 | `web/lib/tickets.js` | Merges ticket rows into viewings, and viewings into per-movie entries. |
 | `web/lib/match.js` | Matches viewings to films and to the Screen Unseen list. |
 | `web/lib/stats.js` | The stats for each card. |
-| `web/lib/types.js` | The 16 moviegoer types and the Ya Basic fallback; `typeSlug()` names each type's picture. |
+| `web/lib/types.js` | The 15 moviegoer types and the A Simple Film Enjoyer fallback; each has a fixed `id` that names its picture. |
 | `web/lib/badges.js` | The 6 badges on card 9 (Types). |
 | `web/lib/cards.js` | `cardContents()`: what each card says, as plain text (screen-reader descriptions, tests). |
 | `web/lib/card-views.js` | The cards as page elements in the Design D look, built from the recap (`cardViews()`). Wording marked DRAFT is mine. |
@@ -117,9 +117,9 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 ## Open decisions (the code uses the default shown)
 
-- **Low-scoring types:** Nolan, No Plebeians, and I Want That Giftcard score near 1, so they rarely win. Not decided; plain ratio scoring.
+- **Low-scoring types:** Free From the Riffraff and Focused on that Credit score near 1, so they rarely win. Not decided; plain ratio scoring.
 - **The Ringleader:** score = your orders ÷ (3 × the next person's). Decided Dec 9: it beats It's Better with Friends when both qualify (takes Friends' place with the higher score, in `pickType()`), and if it qualifies but another type wins, it's a badge. Who placed each order comes from the name under "A-List Entourage Order" in app screenshots (`orderedBy`); the user's own name is picked on the review screen (`settings.orderName`).
-- **Accessibility Rocks!:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
+- **Accessibility Queen:** the threshold (3+ viewings) and its spot in the order (last, before Giftcard) are placeholders.
 - **Werwulf's last day in theaters:** guessed as Feb 15, 2027 (`config.js`).
 - **Screen Unseen list:** #107 (Ink, Netflix) needs confirming, and #108 and #109 are still upcoming.
 - **Private rentals:** unknown whether AMC's history shows them. For now users can pick "Private rental" as the special screening type.
@@ -139,32 +139,33 @@ Done: Pages on, Actions can open pull requests (PRs #1–3 on Dec 9), `TMDB_API_
 
 **Design direction (Dec 9):** Design D on the canvas ("everything combined") is the working version (her hand edits, Design B's colors and glows, Fraunces titles and wordmark, Syne for title accents, weekday buckets filled from the bottom). Saved cards are PNG or GIF only, never video; card 9 still vs. GIF undecided. Design B's gradients + the owner's Canva graphics + Design A's map style in her colors; her cover as is. Site address undecided (maybe popped.fyi; don't show yet). Badge placement undecided.
 
-**Type order**, which also breaks ties:
-1. A-List Legend
-2. First in Line (per film)
+**Type order**, which also breaks ties (names renamed by the owner Dec 10 from her Figma edits; code uses fixed ids, the old slugs, e.g. `its-better-with-friends`, so pictures are `web/type-art/<id>.svg`):
+1. An A-List Legend (`a-list-legend`)
+2. First in Line Fan (`first-in-line`; per film)
 3. A24 Cult Member (10+ A24 screenings, repeats count)
-4. It's Better with Friends
+4. Better with Company (`its-better-with-friends`)
 5. The Ringleader (added Dec 9: the user placed 3x as many Entourage orders as anyone else, or 3+ with nobody else; text and spot are placeholders)
-6. I Like What I Like
+6. I Like What I Like, Man (`i-like-what-i-like`)
 7. The Gambler
-8. The Way Nolan Intended (3+ screenings of any Nolan films)
-9. Better than the Book
-10. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
-11. No Plebeians, thanks
-12. There's No Place Like Home
-13. HAGS
-14. Keeping it Clean
-15. Accessibility Rocks!
-16. I Want That Giftcard
-17. Ya Basic (fallback)
+8. Better than the Book
+9. ¿Dónde está la biblioteca? (seen with subtitles; dubbed showings don't count)
+10. Free From the Riffraff (`no-plebeians-thanks`)
+11. No Place Like Home (`theres-no-place-like-home`)
+12. HAGS
+13. Keeping it Clean
+14. Accessibility Queen (`accessibility-rocks`)
+15. Focused on that Credit (`i-want-that-giftcard`)
+16. A Simple Film Enjoyer (`ya-basic`, fallback)
+
+The Way Nolan Intended was removed as a type Dec 10 (owner): Nolan is only a badge (As Nolan Intended / Truly Intended).
 
 **Badges on card 9 (Types)** (Dec 9; labels are the owner's): Burbank Trinity (all three Burbank AMCs + 5+ viewings there), As Nolan Intended / As Nolan Truly Intended (renamed from Saw The Odyssey Dec 9; "Truly" only when the 70mm viewing was at Universal CityWalk: The Odyssey, TMDB 1368337, in IMAX 70mm only; the review screen's "IMAX 70mm" box on Odyssey tickets appears only for tickets at the 4 AMC 70mm theaters in `IMAX_70MM_THEATERS`, pre-ticked; people can untick it; no other theater counts), Saw 4+ films in one week (any week, anyone), Saw a movie outside CA and NY (draft label; uses the theater's state), Went to the Kips Bay AMC before it closed (any visit). The Ringleader badge (Dec 9) shows when the type qualified but another type won. Card 9 shrinks the badges when there are 3+, and long type words (biblioteca) get smaller text. Burbank Holy Trinity and Thanks for the memories are no longer types.
 
 **Your Faves** (Dec 9): directors, actors, and brands count every viewing (a film seen twice counts twice), minimum 3 viewings. The Genres card still counts each film once.
 
-**History-only films** count as Drama (confirmed Dec 9). **Spelling:** "No Plebeians, thanks" (Dec 9).
+**History-only films** count as Drama (confirmed Dec 9).
 
-**I Want That Giftcard** requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It checks all of the user's tickets, not just the recap period, so Werwulf counts in the December–November recap too. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
+**Focused on that Credit** (was I Want That Giftcard) requires The Uprising, Sense and Sensibility, and Elsinore, and Screen Unseen viewings don't count. It checks all of the user's tickets, not just the recap period, so Werwulf counts in the December–November recap too. It has two texts, both the owner's: one for people who saw all four films (the Nosferatu blanket line) and one for people missing Werwulf (the $50 line).
 
 **Removed:** Fancy Pants.
 

@@ -134,7 +134,7 @@ test('Giftcard type: three films, then four', () => {
     ['Sense and Sensibility', '2026-10-20', 'AMC Glendale 18'],
     ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
   ], { today: '2026-12-08' });
-  const g = three.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const g = three.cards.types.allTypes.find((t) => t.id === 'i-want-that-giftcard');
   assert.equal(g.qualifies, true);
   assert.match(g.text, /Werwulf\.$/);
 
@@ -144,7 +144,7 @@ test('Giftcard type: three films, then four', () => {
     ['Elsinore', '2026-11-22', 'AMC Glendale 18'],
     ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
   ], { today: '2026-12-31' });
-  assert.match(four.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard').text, /Nosferatu/);
+  assert.match(four.cards.types.allTypes.find((t) => t.id === 'i-want-that-giftcard').text, /Nosferatu/);
 });
 
 test('Giftcard ignores Screen Unseen viewings', () => {
@@ -153,11 +153,11 @@ test('Giftcard ignores Screen Unseen viewings', () => {
     ['Elsinore', '2026-11-22'],
   ]);
   // Fake a Screen Unseen of Sense and Sensibility by marking the entry.
-  const g = r.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const g = r.cards.types.allTypes.find((t) => t.id === 'i-want-that-giftcard');
   assert.equal(g.qualifies, false);
 });
 
-test('Nolan counts all Nolan screenings; Burbank Trinity badge needs all three theaters', () => {
+test('Nolan is a badge only, not a type (owner, Dec 10); Burbank Trinity badge needs all three theaters', () => {
   const r = recapFrom([
     ['Interstellar IMAX 70mm', '2026-03-01', 'AMC Burbank 16'],
     ['Interstellar', '2026-03-08', 'AMC Burbank Town Center 6'],
@@ -166,7 +166,7 @@ test('Nolan counts all Nolan screenings; Burbank Trinity badge needs all three t
     ['Werwulf', '2026-12-26', 'AMC Burbank 16'],
   ]);
   const t = Object.fromEntries(r.cards.types.allTypes.map((x) => [x.name, x]));
-  assert.equal(t['The Way Nolan Intended'].qualifies, true);
+  assert.ok(!r.cards.types.allTypes.some((x) => /nolan/i.test(x.id + x.name)));
   assert.equal(t['Burbank Holy Trinity'], undefined);
   assert.deepEqual(r.cards.types.badges.map((b) => b.id), ['burbank']);
 });
@@ -218,7 +218,7 @@ test('subtitles type ignores dubbed showings', () => {
     ['Spirited Away (Dubbed)', '2026-04-01'],
     ['Spirited Away (Subtitled)', '2026-04-08'],
   ]);
-  assert.match(r.cards.types.allTypes.find((t) => t.name === '¿Dónde está la biblioteca?').text, /^You saw 1 movie/);
+  assert.match(r.cards.types.allTypes.find((t) => t.id === 'donde-esta-la-biblioteca').text, /^You saw 1 movie/);
 });
 
 test('cards: intro, weeks, faves, special', () => {
@@ -244,7 +244,7 @@ test('cards: intro, weeks, faves, special', () => {
   assert.equal(c.calendar.busiestMonth.month, 'June');
   assert.equal(r.lowCount, true);
   // Werwulf early access counts toward First in Line (1 of 3 films)
-  const fil = c.types.allTypes.find((t) => t.name === 'First in Line');
+  const fil = c.types.allTypes.find((t) => t.id === 'first-in-line');
   assert.match(fil.text, /^You saw 1 movie early/);
 });
 
@@ -258,12 +258,13 @@ test('cards: each card has its slug and fixed number (5a theaters / 5b theater-f
   assert.equal(CARD_NUMBERS.types, '09');
 });
 
-test('fallback is Ya Basic', () => {
+test('fallback is A Simple Film Enjoyer (was Ya Basic)', () => {
   const r = recapFrom([
     ['Elsinore', '2026-03-01', 'AMC A'],
     ['Interstellar', '2026-03-02', 'AMC B'],
   ]);
-  assert.equal(r.cards.types.type.name, 'Ya Basic');
+  assert.equal(r.cards.types.type.id, 'ya-basic');
+  assert.equal(r.cards.types.type.name, 'A Simple Film Enjoyer');
 });
 
 test('recap period: calendar year by default, or December through November', () => {
@@ -295,7 +296,7 @@ test('Giftcard type counts Werwulf even outside a December-November recap', () =
     ['Werwulf', '2026-12-26', 'AMC Glendale 18'],
   ];
   const r = recapFrom(rows, { settings: { period: 'decToNov' } });
-  const giftcard = r.cards.types.allTypes.find((t) => t.name === 'I Want That Giftcard');
+  const giftcard = r.cards.types.allTypes.find((t) => t.id === 'i-want-that-giftcard');
   assert.ok(giftcard.qualifies);
   assert.match(giftcard.text, /Nosferatu blanket/);
   assert.equal(r.cards.intro.totalMovies, 3);
@@ -415,5 +416,6 @@ test('every type has a picture file on the profile card', async () => {
   const { TYPES, FALLBACK, typeSlug } = await import('../web/lib/types.js');
   assert.equal(typeSlug('¿Dónde está la biblioteca?'), 'donde-esta-la-biblioteca');
   assert.equal(typeSlug("It's Better with Friends"), 'its-better-with-friends');
-  for (const t of [...TYPES, FALLBACK]) assert.ok(fs.existsSync(new URL(`../web/type-art/${typeSlug(t.name)}.svg`, import.meta.url)), t.name);
+  for (const t of [...TYPES, FALLBACK]) assert.ok(fs.existsSync(new URL(`../web/type-art/${t.id}.svg`, import.meta.url)), t.name);
+  assert.equal(new Set([...TYPES, FALLBACK].map((t) => t.id)).size, TYPES.length + 1);
 });

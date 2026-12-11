@@ -1,8 +1,9 @@
 // Moviegoer types. Each type's score is (the user's number ÷ its threshold); a type
 // qualifies at a score of 1 or more (or above 1 where the rule says "over").
-// The highest score wins; ties go to the type listed first. Ya Basic is the fallback.
+// The highest score wins; ties go to the type listed first. A Simple Film Enjoyer (was Ya Basic) is the fallback.
+// Names are the owner's copy (renamed Dec 10) and can change; code and picture files use the fixed `id`.
 
-import { THRESHOLDS as T, NOLAN, PASSPORT } from './config.js';
+import { THRESHOLDS as T, PASSPORT } from './config.js';
 import { openingWindow, daysBetween, monthOf } from './dates.js';
 import { theaterKey } from './geo.js';
 import { normalizeTitle } from './text.js';
@@ -32,7 +33,8 @@ function passportFilm(films, cfg) {
 
 export const TYPES = [
   {
-    name: 'A-List Legend',
+    id: 'a-list-legend',
+    name: 'An A-List Legend',
     compute({ entries, aList }) {
       if (!aList) return null;
       const n = [...weekCounts(entries).values()].filter((c) => c >= T.aListWeekMovies).length;
@@ -40,7 +42,8 @@ export const TYPES = [
     },
   },
   {
-    name: 'First in Line',
+    id: 'first-in-line',
+    name: 'First in Line Fan',
     compute({ films }) {
       const dated = films.filter((f) => f.film.releaseDate);
       const early = dated.filter(seenEarly).length;
@@ -49,6 +52,7 @@ export const TYPES = [
     },
   },
   {
+    id: 'a24-cult-member',
     name: 'A24 Cult Member',
     compute({ entries }) {
       const n = entries.filter((e) => e.film?.brands?.includes('A24')).length;
@@ -56,13 +60,15 @@ export const TYPES = [
     },
   },
   {
-    name: "It's Better with Friends",
+    id: 'its-better-with-friends',
+    name: 'Better with Company',
     compute({ entries }) {
       const p = share(entries.filter((e) => e.withCompany).length, entries.length);
       return { score: p / T.withCompanyPct, text: `You saw ${pct(p)} of your movies as part of an entourage (or bought extra tickets).` };
     },
   },
   {
+    id: 'the-ringleader',
     name: 'The Ringleader',
     compute({ entries, orderName }) {
       // Entourage orders in the recap period, one per showing; a double feature is one order.
@@ -82,13 +88,15 @@ export const TYPES = [
     },
   },
   {
-    name: 'I Like What I Like',
+    id: 'i-like-what-i-like',
+    name: 'I Like What I Like, Man',
     compute({ films }) {
       const n = films.filter((f) => f.count >= T.repeatTimes).length;
       return { score: n / T.repeatFilms, text: `You saw ${plural(n, 'movie')} 3 or more times.` };
     },
   },
   {
+    id: 'the-gambler',
     name: 'The Gambler',
     compute({ entries }) {
       const screen = entries.filter((e) => e.unseen === 'screen').length;
@@ -99,13 +107,7 @@ export const TYPES = [
     },
   },
   {
-    name: 'The Way Nolan Intended',
-    compute({ entries }) {
-      const n = entries.filter((e) => e.film?.directors?.includes(NOLAN)).length;
-      return { score: n / T.nolanViewings, text: `You saw ${plural(n, 'Christopher Nolan screening')}.` };
-    },
-  },
-  {
+    id: 'better-than-the-book',
     name: 'Better than the Book',
     compute({ films }) {
       const n = films.filter((f) => f.film.basedOnBook).length;
@@ -113,6 +115,7 @@ export const TYPES = [
     },
   },
   {
+    id: 'donde-esta-la-biblioteca',
     name: '¿Dónde está la biblioteca?',
     compute({ films }) {
       const n = films.filter((f) =>
@@ -122,14 +125,16 @@ export const TYPES = [
     },
   },
   {
-    name: 'No Plebeians, thanks',
+    id: 'no-plebeians-thanks',
+    name: 'Free From the Riffraff',
     compute({ entries }) {
       const n = new Set(entries.filter((e) => e.specialType === 'Private rental').map((e) => e.viewing.key)).size;
       return { score: n / T.privateRentals, text: `You rented out an entire theater ${n === 1 ? 'once' : `${n} times`}.` };
     },
   },
   {
-    name: "There's No Place Like Home",
+    id: 'theres-no-place-like-home',
+    name: 'No Place Like Home',
     compute({ entries, theaters }) {
       const home = theaters?.home;
       if (!home) return { score: 0 };
@@ -139,6 +144,7 @@ export const TYPES = [
     },
   },
   {
+    id: 'hags',
     name: 'HAGS',
     strictlyOver: true,
     compute({ entries }) {
@@ -147,6 +153,7 @@ export const TYPES = [
     },
   },
   {
+    id: 'keeping-it-clean',
     name: 'Keeping it Clean',
     compute({ entries }) {
       const rated = entries.filter((e) => e.film?.certification && !['NR', 'Not Rated'].includes(e.film.certification));
@@ -155,14 +162,16 @@ export const TYPES = [
     },
   },
   {
-    name: 'Accessibility Rocks!',
+    id: 'accessibility-rocks',
+    name: 'Accessibility Queen',
     compute({ entries }) {
       const n = new Set(entries.filter((e) => e.tags?.openCaption || e.tags?.sensory).map((e) => e.viewing.key)).size;
       return { score: n / T.accessibilityViewings, text: `You saw ${n} sensory-friendly or open caption screenings.` };
     },
   },
   {
-    name: 'I Want That Giftcard',
+    id: 'i-want-that-giftcard',
+    name: 'Focused on that Credit',
     compute({ entries, allEntries, today }) {
       // Uses every ticket, not just the recap period (see recap.js).
       // Screen Unseen viewings didn't count toward the Passport.
@@ -192,7 +201,8 @@ export function typeSlug(name) {
 }
 
 export const FALLBACK = {
-  name: 'Ya Basic',
+  id: 'ya-basic',
+  name: 'A Simple Film Enjoyer',
   text: 'You come to AMC theaters to laugh, to cry. Somehow, heartbreak feels good in a place like this.',
 };
 
@@ -204,17 +214,17 @@ export function scoreTypes(ctx) {
     const r = t.compute(full) ?? { score: 0 };
     const score = Number.isFinite(r.score) ? r.score : 0;
     const qualifies = t.strictlyOver ? score > 1 : score >= 1;
-    return { name: t.name, order, score, qualifies, text: r.text ?? '' };
+    return { id: t.id, name: t.name, order, score, qualifies, text: r.text ?? '' };
   });
 }
 
 export function pickType(ctx) {
   const scored = scoreTypes(ctx);
   let contenders = scored.filter((s) => s.qualifies);
-  // The Ringleader beats It's Better with Friends when both qualify (owner, Dec 9):
+  // The Ringleader beats Better with Company (was It's Better with Friends) when both qualify (owner, Dec 9):
   // it takes Friends' place, with whichever score is higher.
-  const ring = contenders.find((s) => s.name === 'The Ringleader');
-  const friends = contenders.find((s) => s.name === "It's Better with Friends");
+  const ring = contenders.find((s) => s.id === 'the-ringleader');
+  const friends = contenders.find((s) => s.id === 'its-better-with-friends');
   if (ring && friends) {
     contenders = contenders.filter((s) => s !== friends && s !== ring).concat({ ...ring, score: Math.max(ring.score, friends.score), order: friends.order });
   }

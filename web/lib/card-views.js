@@ -258,8 +258,8 @@ function types(recap, { animated }) {
       <p>${esc(y.type.text)}</p>
     </div>
     ${recap.typeArt
-      // One picture per type (web/type-art/<type>.svg); the placeholders are meant to be replaced.
-      ? `<img class="type-art" src="type-art/${typeSlug(y.type.name)}.svg" alt="">`
+      // One picture per type (web/type-art/<type id>.svg); the placeholders are meant to be replaced.
+      ? `<img class="type-art" src="type-art/${y.type.id ?? typeSlug(y.type.name)}.svg" alt="">`
       : `<img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">`}
     ${badges}
     ${foot}`);
