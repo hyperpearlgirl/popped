@@ -13,7 +13,7 @@ Free Noun Project icons need this credit wherever they're used; icons bought wit
 
 ## Illustrations (Vecteezy, Free License)
 
-- Sportsman with golden cup and medal; fire flame set (4 flames). Files in `popped-assets/library/vecteezy/` (SVG converted from the EPS downloads) and the Figma library.
+- Sportsman with golden cup and medal; fire flame set (4 flames); certificate of participation template (Dec 15). Files in `popped-assets/library/vecteezy/` (SVG converted from the EPS downloads) and the Figma library.
 
 The Free License asks for "Vecteezy.com" with a link to vecteezy.com wherever the art is used. Footer line "Illustrations from Vecteezy.com" is DRAFT wording. A Vecteezy Pro license needs no credit.
 
