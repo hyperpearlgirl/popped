@@ -1,142 +1,35 @@
-/* Popped design kit: every color and gradient on the cards, in one place.
-   Change a value here and every card that uses it changes. Colors are hex (#RRGGBB)
-   or rgba(red, green, blue, opacity); gradients list their colors from start to end.
-   Fonts and sizes stay in cards.css. Open design-kit.html on a local preview to see them all. */
+/* Popped design kit: the colors every card is made from.
+   Change a color here and every card that uses it changes.
+   Colors are hex (#RRGGBB). Backgrounds list their colors from start to end.
+   Glows, see-through boxes and sparkles use these same colors.
+   Open design-kit.html on a local preview to see them all. */
 
 :root {
-  /* ---- Shared ---- */
-  --kit-white: #FFFFFF;
-  --kit-cream: #FBF2F1;          /* light text, "Popped" wordmark */
-  --kit-ink: #2B0A3D;            /* dark text on light boxes */
-  --kit-footer-line: currentColor;
+  /* ---- Colors ---- */
+  --white: #FFFFFF;
+  --cream: #FBF2F1;       /* light text, "Popped", certificate paper, map land */
+  --ink: #2B0A3D;         /* dark text, certificate lines */
+  --navy: #14123A;
+  --plum: #5A189A;
+  --violet: #7B2CBF;      /* chips and boxes */
+  --berry: #8A0F78;       /* Streaks numbers, visit count, ribbon */
+  --hot-pink: #F72585;    /* map dots */
+  --pink: #FF8FC7;
+  --lavender: #C3A6FF;
+  --periwinkle: #8F8EF4;
+  --sky: #A0C4FF;         /* also map water */
+  --mint: #9FE8DA;
+  --orange: #FFB86B;      /* certificate border, Genres number */
+  --gold: #D29A32;        /* certificate seal */
 
-  /* Her palette (SPEC.md) */
-  --kit-pink: #FF8FC7;
-  --kit-lavender: #C3A6FF;
-  --kit-periwinkle: #8F8EF4;
-  --kit-sky: #A0C4FF;
-  --kit-mint: #9FE8DA;
-  --kit-orange: #FFB86B;
-  --kit-navy: #14123A;
-
-  /* ---- 1 Title (cover) ---- */
-  --title-bg: #8F8EF4;
-  --title-text: var(--kit-cream);
-  --title-glow-center: rgba(190, 210, 250, 0.7);
-  --title-glow-corner: rgba(200, 140, 235, 0.5);
-  --title-star-1: #1A3BA8;
-  --title-star-2: #12456E;
-  --title-star-3: #14123A;
-  --title-star-4: #5A189A;
-  --title-star-5: #A32975;
-
-  /* ---- 2 Intro (The year flew by...) ---- */
-  --intro-bg: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), linear-gradient(154.5deg, #2B0A3D 7.7%, #7209B7 48.3%, #A9004D 92.3%);
-  --intro-text: var(--kit-cream);
-  --intro-label: var(--kit-white);
-  --intro-glow: rgba(255, 143, 199, 0.55);
-  --intro-star-big: var(--kit-pink);
-  --intro-star-small: var(--kit-lavender);
-
-  /* ---- 3 Calendar (Kernels of Truth) ---- */
-  --calendar-bg: linear-gradient(175deg, #075E5B 0%, #12456E 50%, #1B1464 100%);
-  --calendar-text: var(--kit-white);
-  --calendar-label: var(--kit-mint);
-  --calendar-big: var(--kit-cream);
-  --calendar-tile: rgba(255, 255, 255, 0.16);
-  --calendar-glow: rgba(6, 214, 160, 0.3);
-  --calendar-star-big: var(--kit-mint);
-  --calendar-star-small: var(--kit-periwinkle);
-
-  /* ---- 4 Streaks ---- */
-  --streaks-bg: linear-gradient(147deg, #0AB86D 8.5%, #2447B8 45.8%, #6A22A8 91.5%);
-  --streaks-text: var(--kit-white);
-  --streaks-glow: rgba(255, 186, 120, 0.45);
-  --streaks-box: rgba(255, 241, 230, 0.8);
-  --streaks-box-text: var(--kit-ink);
-  --streaks-num-1: #A8155C;
-  --streaks-num-2: #9B2478;
-  --streaks-num-3: #84228D;
-  --streaks-chip: #7B2CBF;
-  --streaks-chip-text: var(--kit-white);
-
-  /* ---- 5a Theaters (map) ---- */
-  --theaters-bg: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%);
-  --theaters-text: #F5EFFF;
-  --theaters-accent: var(--kit-pink);     /* row numbers, "Farthest from home" */
-  --theaters-glow: rgba(247, 37, 133, 0.38);
-  --theaters-pill: #2A1066;
-  --theaters-pill-text: var(--kit-white);
-  --map-land: #FFF3DB;
-  --map-water: #BFE6F2;
-  --map-road-major: #F7AFCF;
-  --map-road-minor: #FAD3E4;
-  --map-border: #1B1240;
-  --map-blob: rgba(255, 143, 199, 0.35);  /* circle around each theater, sized by visits */
-  --map-dot: #F72585;
-  --map-label: #1B1240;
-  --map-label-back: rgba(255, 243, 219, 0.85);
-
-  /* ---- 5b Theater Fan (#1 Fan certificate) ---- */
-  --fan-bg: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%);
-  --fan-text: var(--kit-white);
-  --fan-glow: rgba(76, 201, 240, 0.3);
-  --cert-mat: #EEC39A;          /* outer band (her orange) */
-  --cert-paper: #FFF6E6;        /* inside */
-  --cert-line: #8A4B2A;         /* border lines and corner stars */
-  --cert-pattern: rgba(138, 75, 42, 0.35);
-  --cert-title: #000000;        /* "#1 Fan" */
-  --cert-name: #2A1066;
-  --cert-visits: #8A0F78;
-  --cert-seal-light: #F7D57A;   /* gold seal: light and dark ends of its shine */
-  --cert-seal-dark: #D29A32;
-  --cert-seal-edge: #A8711A;
-  --cert-ribbon: #8A0F78;
-
-  /* ---- 6 Faves ---- */
-  --faves-bg: linear-gradient(160deg, #B83E0A 0%, #B8245A 45%, #6A22A8 100%);
-  --faves-text: var(--kit-cream);
-  --faves-label: var(--kit-white);
-  --faves-glow: rgba(255, 255, 255, 0.12);
-  --faves-chip: rgba(43, 10, 61, 0.55);
-  --faves-chip-text: var(--kit-white);
-  --faves-chip-border: var(--kit-cream);
-  --faves-chip-dark: #2B0A3D;           /* brand chips */
-  --faves-most: #7B2CBF;               /* most-watched box */
-  --faves-most-text: var(--kit-white);
-  --faves-star-1: var(--kit-pink);
-  --faves-star-2: var(--kit-sky);
-  --faves-star-3: var(--kit-lavender);
-
-  /* ---- 7 Genres ---- */
-  --genres-bg: linear-gradient(160deg, #1A3BA8 0%, #4A22B0 50%, #6A2BC4 100%);
-  --genres-text: var(--kit-white);
-  --genres-glow: rgba(76, 201, 240, 0.22);
-  --genres-big: var(--kit-orange);
-  --genres-track: rgba(255, 255, 255, 0.16);
-  --genres-bar: linear-gradient(90deg, #FF8FC7, #FFB86B);
-  --genres-star-big: var(--kit-pink);
-  --genres-star-small: var(--kit-lavender);
-
-  /* ---- 8 Special Showings ---- */
-  --special-bg: linear-gradient(165deg, #0D4A5C 0%, #1F2470 50%, #45198F 100%);
-  --special-text: var(--kit-cream);
-  --special-glow: rgba(184, 242, 230, 0.22);
-  --special-box: rgba(255, 255, 255, 0.12);
-  --special-box-text: var(--kit-white);
-  --special-num: #B8F2E6;
-  --special-list: rgba(255, 255, 255, 0.1);
-  --special-list-line: rgba(255, 255, 255, 0.22);
-  --special-meta: var(--kit-mint);
-  --special-star-big: var(--kit-mint);
-  --special-star-small: var(--kit-pink);
-
-  /* ---- 9 Types ([Name]'s Profile) ---- */
-  --types-bg: linear-gradient(200deg, #2A093C 0%, #3A1474 42%, #5530D0 100%);
-  --types-text: var(--kit-white);
-  --types-name: #FFC2E0;
-  --types-glow-top: rgba(255, 143, 199, 0.18);
-  --types-glow-bottom: rgba(76, 201, 240, 0.25);
-  --types-badge: rgba(255, 255, 255, 0.92);
-  --types-badge-text: var(--kit-ink);
+  /* ---- Backgrounds (one per card) ---- */
+  --bg-title: var(--periwinkle);
+  --bg-intro: linear-gradient(154.5deg, #220831 7.7%, #5B0792 48.3%, #87003E 92.3%);
+  --bg-calendar: linear-gradient(175deg, #075E5B 0%, #12456E 50%, #1B1464 100%);
+  --bg-streaks: linear-gradient(147deg, #0AB86D 8.5%, #2447B8 45.8%, #6A22A8 91.5%);
+  --bg-theaters: linear-gradient(180deg, #14123A 0%, #2A1066 55%, #5A189A 100%);   /* 5a and 5b */
+  --bg-faves: linear-gradient(160deg, #B83E0A 0%, #B8245A 45%, #6A22A8 100%);
+  --bg-genres: linear-gradient(160deg, #1A3BA8 0%, #4A22B0 50%, #6A2BC4 100%);
+  --bg-special: linear-gradient(165deg, #0D4A5C 0%, #1F2470 50%, #45198F 100%);
+  --bg-types: linear-gradient(200deg, #2A093C 0%, #3A1474 42%, #5530D0 100%);
 }

@@ -84,7 +84,7 @@ const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 // ---------- drawing ----------
 // Map colors come from the design kit (design-kit.css).
-const COLORS = { water: 'var(--map-water)', land: 'var(--map-land)', border: 'var(--map-border)', major: 'var(--map-road-major)', minor: 'var(--map-road-minor)' };
+const COLORS = { water: 'var(--sky)', land: 'var(--cream)', border: 'var(--navy)', major: 'var(--pink)', minor: 'color-mix(in srgb, var(--pink) 50%, var(--cream))' };
 
 function pathOf(view, pts, close) {
   if (pts.length < 2) return '';
