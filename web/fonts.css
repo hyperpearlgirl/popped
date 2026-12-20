@@ -1,5 +1,5 @@
 /* Fonts for the site and the cards. All SIL Open Font License; see fonts/LICENSE-*.txt. */
-@font-face { font-family: 'Fraunces'; font-weight: 800; font-style: normal; font-display: swap; src: url('fonts/fraunces-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('fonts/fraunces-latin-full-normal.woff2') format('woff2'); } /* variable: weight, optical size, SOFT, WONK */
 @font-face { font-family: 'Syne'; font-weight: 800; font-style: normal; font-display: swap; src: url('fonts/syne-latin-800-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Oswald'; font-weight: 500; font-style: normal; font-display: swap; src: url('fonts/oswald-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Oswald'; font-weight: 700; font-style: normal; font-display: swap; src: url('fonts/oswald-latin-700-normal.woff2') format('woff2'); }

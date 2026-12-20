@@ -406,6 +406,8 @@ async function generate() {
     const t = [...recap.cards.types.allTypes, FALLBACK].find((x) => x.name === state.sampleType);
     recap.cards.types.type = { id: t?.id, name: state.sampleType, text: t?.text || `Sample text for ${state.sampleType}.` /* DRAFT */ };
   }
+  // The profile card sizes the type name by measuring it, so its font has to be loaded.
+  await document.fonts.load('800 128px Syne').catch(() => {});
   const views = cardViews(recap);
   // Plain-text version of each card, read out by screen readers.
   const text = new Map(cardContents(recap).map((c) => [c.id, [c.title, ...c.rows.map((r) => r.filter(Boolean).join(': ')), c.note ?? ''].filter(Boolean).join('. ')]));

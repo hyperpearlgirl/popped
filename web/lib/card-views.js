@@ -17,7 +17,24 @@ const glow = (size, left, top, rgb, alpha, stop = 70) =>
   `<div class="glow" style="width:${size}px;height:${size}px;left:${left}px;top:${top}px;background:radial-gradient(circle, rgba(${rgb}, ${alpha}) 0%, rgba(${rgb}, 0) ${stop}%)"></div>`;
 const foot = '<div class="foot"><span>Popped</span></div>';
 const PINK = '255, 143, 199';
+// The owner's four-point sparkle (from her Figma cards), drawn at any size and color.
+const STAR = 'M52.7087 182.588C44.4112 107.463 30.5039 95.0766 0 91.2942C33.2384 87.0549 43.0383 62.745 52.7087 0C58.807 62.4292 67.639 87.4266 105.417 91.2942C66.2997 96.7414 54.7736 116.789 52.7087 182.588Z';
+const star = (left, top, w, h, color) =>
+  `<svg class="star" style="left:${left}px;top:${top}px" width="${w}" height="${h}" viewBox="0 0 105.417 182.588" preserveAspectRatio="none" aria-hidden="true"><path d="${STAR}" fill="${color}"/></svg>`;
+// Her pair of sparkles (a big one and a small one below it to the right), 134 × 223; placed by CSS.
+const sparkles = (big, small) =>
+  `<svg class="sparkles" width="134" height="223" viewBox="0 0 134 223" aria-hidden="true"><path d="${STAR}" fill="${big}"/><path d="${STAR}" fill="${small}" transform="translate(79 116) scale(0.5217 0.586)"/></svg>`;
 const CYAN = '76, 201, 240';
+
+// The largest font size (at most `max`) at which the widest word of `text` fits in `width` px.
+// Measured with the card font, so the fonts must be loaded first (app.js waits for them).
+let measureCtx = null;
+export function fitSize(text, font, max, width) {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  measureCtx.font = font;
+  const widest = Math.max(...String(text).split(/\s+/).map((w) => measureCtx.measureText(w).width));
+  return widest > width ? Math.floor((max * width) / widest) : max;
+}
 
 function el(cls, html) {
   const d = document.createElement('div');
@@ -27,23 +44,31 @@ function el(cls, html) {
 }
 
 // ---------- 1 · Title (cover) ----------
-function titleCard() {
-  return el('pc-title', `<img src="${A('cover.jpg')}" alt="">`);
+// Built from her Figma card 1 (Dec 20): the popcorn guy dances on screen; saved cards use the still.
+function titleCard(recap, { animated = true } = {}) {
+  return el('pc-title', `
+    ${glow(1000, 40, 490, '190, 210, 250', 0.7, 70)}${glow(900, -420, 1380, '200, 140, 235', 0.5, 70)}
+    ${star(86, 172, 36, 68, '#1A3BA8')}${star(120, 220, 76, 134, '#12456E')}${star(210, 216, 32, 62, '#14123A')}
+    ${star(854, 508, 84, 140, '#5A189A')}${star(928, 622, 42, 72, '#A32975')}
+    <h1 class="accent">Your<br>${esc(recap.year)}</h1>
+    <img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">
+    <span class="wordmark">Popped</span>`);
 }
 
 // ---------- 2 · Intro (Your 2026 Popped!) ----------
 function intro(recap) {
   const o = recap.cards.intro;
-  const stat = (n, label, icon) => `<div class="stat"><div><span class="num">${esc(n)}</span><span class="label">${label}</span></div><img src="${A(icon)}" alt=""></div>`;
+  const stat = (n, label, icon) => `<div class="stat"><div><span class="num">${esc(n)}</span><span class="label">${label}</span></div><span class="icon ${icon}"><img src="${A(`icon-${icon}.svg`)}" alt=""></span></div>`;
   return el('pc-intro', `
-    ${glow(900, 420, -260, PINK, 0.55)}${glow(700, -260, 1180, CYAN, 0.45)}
+    ${glow(900, 420, -260, PINK, 0.55)}
     <img class="spill-top" src="${A('popcorn-spill-top.webp')}" alt="">
     <img class="spill-bottom" src="${A('popcorn-spill-bottom.webp')}" alt="">
-    <h1 class="title">Your ${esc(recap.year)} Popped!</h1>
+    ${sparkles('#FF8FC7', '#C3A6FF')}
+    <h1 class="accent">The year flew by...</h1>
     <div class="stats">
-      ${stat(o.totalMovies, o.totalMovies === 1 ? 'movie' : 'movies', 'icon-ticket.webp')}
-      ${stat(o.totalHours, 'hours watched', 'icon-hourglass.webp')}
-      ${stat(o.theaterCount, o.theaterCount === 1 ? 'theater' : 'theaters', 'icon-pin.webp')}
+      ${stat(o.totalMovies, o.totalMovies === 1 ? 'movie' : 'movies', 'ticket')}
+      ${stat(o.totalHours, 'hours watched', 'hourglass')}
+      ${stat(o.theaterCount, o.theaterCount === 1 ? 'theater' : 'theaters', 'pin')}
     </div>
     ${foot}`);
 }
@@ -66,12 +91,13 @@ function calendar(recap) {
   const busiest = md.busiestMonth ? `${md.busiestMonth.month} (${md.busiestMonth.count} ${md.busiestMonth.count === 1 ? 'movie' : 'movies'})` : '—';
   const fav = md.favoriteDay ? `${md.favoriteDay.day}s (${md.favoriteDay.count})` : '—';
   return el('pc-calendar', `
-    ${glow(1000, 460, -560, '6, 214, 160', 0.3)}
-    <img class="sparkle" src="${A('sparkle.webp')}" alt="">
+    ${glow(1000, 415, -262, '6, 214, 160', 0.3)}
+    <img class="popcorn" src="${A('popcorn-calendar-top.webp')}" alt="">
+    ${sparkles('#9FE8DA', '#8F8EF4')}
     <div class="body">
       <div class="stack"><span class="label">Busiest month</span><span class="big">${esc(busiest)}</span></div>
       <div class="months">${months}</div>
-      <div class="stack"><span class="label">Favorite day</span><span class="big">${esc(fav)}</span></div>
+      <div class="stack fav"><span class="label">Favorite day</span><span class="big">${esc(fav)}</span></div>
       <div class="days">${days}</div>
       <p class="caption">Fuller bucket = more movies that day</p>
     </div>
@@ -85,7 +111,8 @@ function streaks(recap) {
     `<div class="box"><div>${chip ? `<span class="label chip">${chip}</span>` : ''}<span class="what">${what}</span></div><span class="num">${esc(n)}</span></div>`;
   return el('pc-streaks', `
     ${glow(1100, -500, 900, '255, 186, 120', 0.45)}
-    <img class="star" src="${A('starburst.webp')}" alt="">
+    <img class="popcorn" src="${A('popcorn-streaks.webp')}" alt="">
+    <img class="flames" src="${A('flames.webp')}" alt="">
     <h1 class="title">Streaks</h1>
     <div class="body">
       ${box('Most movies in one week', m.mostInOneWeek?.count ?? 0)}
@@ -145,13 +172,14 @@ function theater(recap) {
   if (t.oneTheater && t.home) {
     return el('pc-theater-fan', `
       ${glow(1200, -60, 420, CYAN, 0.3, 65)}
-      <h1 class="title">Your Theaters</h1>
-      <img class="cert" src="${A('certificate-blank.webp')}" alt="">
+      <h1 class="title">Your Theater</h1>
+      <img class="pin" src="${A('icon-pin.svg')}" alt="">
+      <div class="cert"></div>
       <div class="on-cert">
-        <span class="accent">#1 Fan</span>
+        <span class="num fan">#1 Fan</span>
         <span class="name">${esc(t.home.name)}</span>
         <div class="rule"></div>
-        <span class="num">${esc(t.home.visits)} ${t.home.visits === 1 ? 'visit' : 'visits'}</span>
+        <span class="visits">${esc(t.home.visits)} ${t.home.visits === 1 ? 'visit' : 'visits'}</span>
       </div>
       ${foot}`);
   }
@@ -165,8 +193,10 @@ function theater(recap) {
     : '';
   return el('pc-theaters', `
     ${glow(1000, 300, 280, '247, 37, 133', 0.38, 65)}
+    <img class="popcorn" src="${A('popcorn-theaters.webp')}" alt="">
+    <img class="pin p1" src="${A('icon-pin.svg')}" alt=""><img class="pin p2" src="${A('icon-pin.svg')}" alt=""><img class="pin p3" src="${A('icon-pin.svg')}" alt="">
     <div class="body">
-      <div class="head"><h1 class="title">Your Theaters</h1><img src="${A('icon-pin.webp')}" alt=""></div>
+      <h1 class="title">Your Theaters</h1>
       ${map}
       <div class="rows">${rows}</div>
       ${far}
@@ -190,8 +220,8 @@ function faves(recap) {
     ? `<div class="scores">${score(sc.tomatometer, 'average Tomatometer')}${score(sc.audienceScore, 'average audience score')}</div>`
     : '';
   return el('pc-faves', `
-    ${glow(900, 520, 1100, '255, 255, 255', 0.55)}
-    <img class="salt" src="${A('salt-shaker.webp')}" alt="">
+    ${glow(900, 520, 1100, '255, 255, 255', 0.12)}
+    ${star(785, 285, 55, 115, '#FF8FC7')}${star(815, 330, 110, 195, '#A0C4FF')}${star(915, 330, 60, 110, '#C3A6FF')}
     <div class="body">
       <h1 class="title">Your Faves</h1>
       ${most}
@@ -215,7 +245,7 @@ function genres(recap) {
     : '';
   return el('pc-genres', `
     ${glow(1000, -380, -300, CYAN, 0.22)}
-    <img class="sparkle" src="${A('sparkle.webp')}" alt="">
+    ${sparkles('#FF8FC7', '#C3A6FF')}
     <div class="body">
       <h1 class="title">Genres</h1>
       ${lead}
@@ -235,7 +265,6 @@ function special(recap) {
     (more > 0 ? `<div><span class="meta">+${more} more</span></div>` /* DRAFT */ : '');
   return el('pc-special', `
     ${glow(900, 500, -320, '255, 255, 255', 0.6)}
-    <img class="bucket" src="${A('bucket-full.webp')}" alt="">
     <div class="body">
       <div class="head"><h1 class="title" style="white-space:nowrap">Special<br>Showings</h1></div>
       <div class="boxes" style="grid-template-columns: repeat(${Math.max(1, types.length)}, minmax(0, 1fr))">${boxes}</div>
@@ -248,20 +277,25 @@ function special(recap) {
 function types(recap, { animated }) {
   const y = recap.cards.types;
   const badges = y.badges.length ? `<div class="badges">${y.badges.map((b) => `<span>${esc(b.label)}</span>`).join('')}</div>` : '';
-  // Long single words (¿Dónde está la biblioteca?) and 3+ badges get smaller text so nothing overlaps.
-  const longWord = Math.max(...y.type.name.split(/\s+/).map((w) => w.length)) >= 10;
+  // The type name shrinks until its widest word fits the card (Accessibility, biblioteca, Company);
+  // 3+ badges get smaller text so nothing overlaps.
+  const nameSize = fitSize(y.type.name, "800 128px Syne", 128, 900);
+  // The picture sits in the space between the text and the badges and shrinks to fit, so long
+  // names and texts never run into it.
   return el(`pc-types${y.badges.length >= 3 ? ' many' : ''}`, `
-    ${glow(900, -300, -200, PINK, 0.25)}${glow(800, 520, 1150, CYAN, 0.4)}
-    <div class="top">
-      <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
-      <span class="accent${longWord ? ' long' : ''}">${esc(y.type.name)}</span>
-      <p>${esc(y.type.text)}</p>
+    ${glow(900, -300, -200, PINK, 0.18)}${glow(800, 520, 1150, CYAN, 0.25)}
+    <div class="stack">
+      <div class="top">
+        <h1 class="title">${esc(recap.name ? `${recap.name}'s Profile` : 'Your Profile' /* DRAFT fallback */)}</h1>
+        <span class="accent" style="font-size:${nameSize}px">${esc(y.type.name)}</span>
+        <p>${esc(y.type.text)}</p>
+      </div>
+      <div class="art">${recap.typeArt
+        // One picture per type (web/type-art/<type id>.svg); the placeholders are meant to be replaced.
+        ? `<img class="type-art" src="type-art/${y.type.id ?? typeSlug(y.type.name)}.svg" alt="">`
+        : `<img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">`}</div>
+      ${badges}
     </div>
-    ${recap.typeArt
-      // One picture per type (web/type-art/<type id>.svg); the placeholders are meant to be replaced.
-      ? `<img class="type-art" src="type-art/${y.type.id ?? typeSlug(y.type.name)}.svg" alt="">`
-      : `<img class="guy" src="${A(animated ? 'popcorn-guy.webp' : 'popcorn-guy-still.webp')}" alt="">`}
-    ${badges}
     ${foot}`);
 }
 
@@ -272,7 +306,7 @@ export const CARD_NUMBERS = { title: '01', intro: '02', calendar: '03', streaks:
 // All cards in order. `animated` makes the popcorn guy move (on screen only; saved cards are still images).
 export function cardViews(recap, { animated = true } = {}) {
   const out = [
-    { id: 'title', make: () => titleCard() },
+    { id: 'title', make: (opts = { animated }) => titleCard(recap, opts) },
     { id: 'intro', make: () => intro(recap) },
     { id: 'calendar', make: () => calendar(recap) },
     { id: 'streaks', make: () => streaks(recap) },
