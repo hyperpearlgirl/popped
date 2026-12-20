@@ -18,7 +18,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const b64 = (f) => fs.readFileSync(path.join(ROOT, f)).toString('base64');
 const fontCss = fs.readFileSync(path.join(ROOT, 'fonts.css'), 'utf8')
   .replace(/url\('fonts\/([^']+)'\)/g, (_, f) => `url('data:font/woff2;base64,${b64('fonts/' + f)}')`);
-const cardCss = fs.readFileSync(path.join(ROOT, 'cards.css'), 'utf8');
+const cardCss = ['design-kit.css', 'cards.css'].map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 2000 } });

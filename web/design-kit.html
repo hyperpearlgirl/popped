@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popped design kit</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="design-kit.css">
+  <style>
+    body { margin: 0; padding: 24px; background: #1B1240; color: #FBF2F1; font-family: 'Work Sans', system-ui, sans-serif; }
+    h1 { font-family: 'Fraunces', serif; font-weight: 800; margin: 0 0 4px; }
+    p { margin: 0 0 24px; opacity: 0.8; max-width: 60ch; }
+    h2 { font-family: 'IBM Plex Mono', monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #9FE8DA; margin: 28px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .sw { border-radius: 12px; overflow: hidden; background: #fff; color: #1B1240; font-size: 12px; }
+    .sw div { height: 64px; background-image: linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%), linear-gradient(45deg, #ddd 25%, transparent 25%, transparent 75%, #ddd 75%); background-size: 12px 12px; background-position: 0 0, 6px 6px; position: relative; }
+    .sw div span { position: absolute; inset: 0; }
+    .sw b, .sw code { display: block; padding: 4px 8px 0; word-break: break-all; }
+    .sw code { padding-bottom: 8px; font-size: 11px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <h1>Popped design kit</h1>
+  <p>Every color and gradient on the cards. To change one, edit its line in <code>web/design-kit.css</code>; the cards and this page both update.</p>
+  <div id="kit"></div>
+  <script type="module">
+    // Lists the design kit's values, grouped by the comment headings in design-kit.css.
+    const css = await (await fetch('design-kit.css')).text();
+    const root = getComputedStyle(document.documentElement);
+    const out = document.getElementById('kit');
+    let grid = null;
+    for (const line of css.split('\n')) {
+      const head = line.match(/\/\* ---- (.+?) ---- \*\//);
+      if (head) {
+        const h = document.createElement('h2'); h.textContent = head[1];
+        grid = document.createElement('div'); grid.className = 'grid';
+        out.append(h, grid);
+        continue;
+      }
+      const v = line.match(/^\s*(--[\w-]+):\s*([^;]+);/);
+      if (!v || !grid || v[2].trim() === 'currentColor') continue;
+      const sw = document.createElement('div'); sw.className = 'sw';
+      const chip = document.createElement('div'); const fill = document.createElement('span');
+      fill.style.background = `var(${v[1]})`; chip.append(fill);
+      const name = document.createElement('b'); name.textContent = v[1].replace(/^--/, '');
+      const val = document.createElement('code'); val.textContent = root.getPropertyValue(v[1]).trim();
+      sw.append(chip, name, val); grid.append(sw);
+    }
+  </script>
+</body>
+</html>

@@ -83,7 +83,8 @@ export async function loadBasemap(view, base = 'data/basemap/') {
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 // ---------- drawing ----------
-const COLORS = { water: '#BFE6F2', land: '#FFF3DB', border: '#1B1240', major: '#F7AFCF', minor: '#FAD3E4' };
+// Map colors come from the design kit (design-kit.css).
+const COLORS = { water: 'var(--map-water)', land: 'var(--map-land)', border: 'var(--map-border)', major: 'var(--map-road-major)', minor: 'var(--map-road-minor)' };
 
 function pathOf(view, pts, close) {
   if (pts.length < 2) return '';
@@ -96,7 +97,7 @@ function pathOf(view, pts, close) {
 }
 
 export function basemapSvg(view, base) {
-  if (!base) return `<rect width="${MAP_W}" height="${MAP_H}" fill="${COLORS.land}"/>`;
+  if (!base) return `<rect width="${MAP_W}" height="${MAP_H}" style="fill:${COLORS.land}"/>`;
   const inView = (pts) => {
     const [x0, y0, x1, y1] = view.bounds;
     return pts.some(([x, y]) => x >= x0 - 0.5 && x <= x1 + 0.5 && y >= y0 - 0.5 && y <= y1 + 0.5);
@@ -105,10 +106,10 @@ export function basemapSvg(view, base) {
   const water = base.water.filter(inView).map((p) => pathOf(view, p, true)).join('');
   const borders = base.borders.filter(inView).map((p) => pathOf(view, p)).join('');
   const roads = (kind) => base.roads.filter((r) => r.kind === kind && inView(r.pts)).map((r) => pathOf(view, r.pts)).join('');
-  return `<rect width="${MAP_W}" height="${MAP_H}" fill="${COLORS.water}"/>
-    <path d="${land}" fill="${COLORS.land}"/>
-    <path d="${water}" fill="${COLORS.water}"/>
-    <path d="${roads(2)}" fill="none" stroke="${COLORS.minor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${roads(1)}" fill="none" stroke="${COLORS.major}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${borders}" fill="none" stroke="${COLORS.border}" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="10 9"/>`;
+  return `<rect width="${MAP_W}" height="${MAP_H}" style="fill:${COLORS.water}"/>
+    <path d="${land}" style="fill:${COLORS.land}"/>
+    <path d="${water}" style="fill:${COLORS.water}"/>
+    <path d="${roads(2)}" fill="none" style="stroke:${COLORS.minor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${roads(1)}" fill="none" style="stroke:${COLORS.major}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${borders}" fill="none" style="stroke:${COLORS.border}" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="10 9"/>`;
 }
